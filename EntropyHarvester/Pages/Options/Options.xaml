@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:options="clr-namespace:EntropyHarvester.Code.Options"
+             x:Class="EntropyHarvester.Pages.Options.Options"
+             x:DataType="options:OptionDict">
+    <Grid RowDefinitions="130,*">
+        <Grid Grid.Column="1" RowDefinitions="Auto,30" Margin="5,50,5,5">
+            <Label Grid.Row="0"
+                   Text="Options" 
+                   Style="{StaticResource Headline}" 
+                   HorizontalOptions="Center" 
+                   VerticalOptions="Center" />
+            <BoxView Grid.Row="1" HeightRequest="2" WidthRequest="350" />
+        </Grid>
+        <FlexLayout VerticalOptions="Start"
+                    HorizontalOptions="Fill"
+                    Direction="Row"
+                    Wrap="Wrap"
+                    AlignContent="Start"
+                    AlignItems="Start"
+                    JustifyContent="Center"
+                    Margin="5"
+                    Padding="0"
+                    BindableLayout.ItemsSource="{Binding Options}">
+
+            <BindableLayout.ItemTemplate>
+                <DataTemplate x:DataType="options:Option">
+                    <Border Margin="5" Padding="10" WidthRequest="200" HeightRequest="200" BackgroundColor="Transparent">
+                        <!--<Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding TapCommand}" />
+                        </Border.GestureRecognizers>-->
+                        <StackLayout VerticalOptions="Center" HorizontalOptions="Center">
+                            <Label Text="{Binding Name}" HorizontalTextAlignment="Center" />
+                            <Label Text="{Binding Value}" 
+                                   LineBreakMode="WordWrap"
+                                   HorizontalTextAlignment="Center" />
+                        </StackLayout>
+                    </Border>
+                </DataTemplate>
+            </BindableLayout.ItemTemplate>
+        </FlexLayout>
+    </Grid>
+</ContentPage>

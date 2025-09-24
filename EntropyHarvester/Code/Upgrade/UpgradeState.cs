@@ -1,0 +1,22 @@
+﻿using EntropyHarvester.Code.Gamedata;
+using EntropyHarvester.Code.Upgrade.ConcreteUpgrade;
+using System.Text.Json.Serialization;
+
+namespace EntropyHarvester.Code.Upgrade
+{
+    [method: JsonConstructor]
+    public class UpgradeState(Dictionary<string, UpgradeAmount>? ItemsSerialize = null) : GameState<UpgradeAmount>(ItemsSerialize)
+    {
+        [JsonIgnore]
+        public override Dictionary<string, UpgradeAmount> BASE_ITEMS => new()
+        {
+            { SymbioteAutobuyerUpgradeAmount.KEY, new SymbioteAutobuyerUpgradeAmount() },
+            { MetabolismUpgradeAmount.KEY, new MetabolismUpgradeAmount() },
+            { BiologicalMembraneUpgradeAmount.KEY, new BiologicalMembraneUpgradeAmount() },
+            { GeneticDriftUpgradeAmount.KEY, new GeneticDriftUpgradeAmount() },
+            { PreviousGenerationsUpgradeAmount.KEY, new PreviousGenerationsUpgradeAmount() },
+            { AdvGeneticCodeUpgradeAmount.KEY, new AdvGeneticCodeUpgradeAmount() },
+            { PunnetSquareUpgradeAmount.KEY, new PunnetSquareUpgradeAmount() },
+        };
+    }
+} 

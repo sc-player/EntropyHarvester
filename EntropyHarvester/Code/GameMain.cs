@@ -1,0 +1,66 @@
+﻿using EntropyHarvester.Code.Gamedata;
+using EntropyHarvester.Code.Interface;
+using EntropyHarvester.MainPage;
+using Microsoft.Maui.ApplicationModel.Communication;
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Linq;
+using System.Reflection;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace EntropyHarvester.Code
+{
+    public class GameMain
+    {
+        public string _saveFileName;
+
+        private readonly MainPageModel _model;
+        private readonly GameStateLoader _serializer;
+
+        private readonly Stopwatch _stopWatch = new();
+        private readonly GameStateContainer _state;
+        private readonly List<ITickable> _tickables = [];
+
+        public GameMain(MainPageModel model, string saveFileName)
+        {
+            _saveFileName = saveFileName;
+            _model = model;
+
+            _serializer = new GameStateLoader(saveFileName);
+            _state = Task.Run(async () => await _serializer.LoadAsync()).Result ?? new();
+            _state.Initialize();
+            _model.InitializeUpgrades(_state);
+
+            _tickables.Add(_state.Resources);
+            _tickables.Add(_state.AutoBuyers);
+            _tickables.Add(_state.Prestiges);
+        }
+
+        public void RestartTimer() => _stopWatch.Restart();
+
+        public async Task<bool> Loop()
+        {
+            var dt = _stopWatch.Elapsed.TotalSeconds;
+            RestartTimer();
+
+            foreach (ITickable t in _tickables)
+            {
+                t.Tick(_state, dt);
+            }
+
+            await _serializer.SaveAsync(_state);
+
+            UpdateModel(dt);
+
+            return true;
+        }
+
+        private void UpdateModel(double dt)
+        {
+            _model.ResourceDisplayString = _state.Resources.Display();
+            _model.UpdateUpgradeTemplates();
+        }
+    }
+}
