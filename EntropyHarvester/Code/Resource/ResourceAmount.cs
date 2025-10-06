@@ -58,6 +58,13 @@ namespace EntropyHarvester.Code.Resource
             return true;
         }
 
+        public override BigDouble BulkBuy(GameStateContainer state, BigDouble maxAmount)
+        {
+            BigDouble amt = base.BulkBuy(state, maxAmount);
+            state.Resources.ChangeAmount(CalculateResourceBought(state).Multiplier(amt));
+            return amt;
+        }
+
         protected abstract ResourceList CalculateResourceBought(GameStateContainer state);
         public virtual void CheckAmountEvents() { }
 

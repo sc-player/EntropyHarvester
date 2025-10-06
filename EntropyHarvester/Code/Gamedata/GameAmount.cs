@@ -5,6 +5,7 @@ using EntropyHarvester.Code.Prestige.ConcretePrestiges;
 using EntropyHarvester.Code.Resource;
 using EntropyHarvester.Code.Resource.ConcreteResources;
 using EntropyHarvester.Code.Upgrade.ConcreteUpgrade;
+using EntropyHarvester.lib.BreakEternity;
 using EntropyHarvester.MainPage.Templates;
 using System.Text.Json.Serialization;
 
@@ -38,5 +39,23 @@ namespace EntropyHarvester.Code.Gamedata
         public virtual UpgradeEnabledEvent? GetEnableEvent() { return null; }
         public virtual UpgradeDisabledEvent? GetDisableEvent() { return null; }
         public virtual bool ShowCost() => true;
+
+        public virtual BigDouble BulkBuy(GameStateContainer state, BigDouble maxAmount)
+        {
+            ResourceList singleCost = CalculateCost(state);
+            ResourceList totalCost = new ResourceList(singleCost).Multiplier(maxAmount); 
+
+            if (state.Resources.CanSpendResources(totalCost))
+            {
+                state.Resources.ChangeAmount(totalCost);
+                return maxAmount;
+            }
+            else
+            {
+                BigDouble affordable = totalCost.Mod(singleCost);
+                state.Resources.ChangeAmount(singleCost.Multiplier(affordable));
+                return affordable;
+            }
+        }
     }
 }

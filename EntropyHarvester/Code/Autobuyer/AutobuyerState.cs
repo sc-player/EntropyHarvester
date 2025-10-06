@@ -24,7 +24,7 @@ namespace EntropyHarvester.Code.Autobuyer
 
         public void Tick(GameStateContainer state, double dt)
         {
-            foreach(AutobuyerAmount amount in List().Where(u => u.AutobuyerCreated && u.AutobuyerEnabled))
+            foreach(AutobuyerAmount amount in List())
             {
                 amount.AutoBuy(state, dt);
             }

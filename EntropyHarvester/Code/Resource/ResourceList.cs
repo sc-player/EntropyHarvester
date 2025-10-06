@@ -1,4 +1,5 @@
 ﻿using EntropyHarvester.Code.Resource.ConcreteResources;
+using EntropyHarvester.lib.BreakEternity;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -18,25 +19,24 @@ namespace EntropyHarvester.Code.Resource
 
         public string Display() => string.Join(", ", Resources.Values.Select(r => r.Display()).Where(r => !string.IsNullOrWhiteSpace(r)));
 
-        public void ApplyAmountChange(Dictionary<string, ResourceAmount> items)
-        {
-            foreach(ResourceAmount r in items.Values)
-            {
-                if (Resources.TryGetValue(r.Key, out ResourceAmount? amount))
-                {
-                    amount.ChangeAmount(r.Amount);
-                }
-                else
-                {
-                    Resources.Add(r.Key, r);
-                }
-            }
-        }
-
         public ResourceAmount this[string key] => Resources.TryGetValue(key, out ResourceAmount? value) ? value : ResourceAmount.GetNewResourceAmountByKey(key, 0);
 
         public IEnumerator<ResourceAmount> GetEnumerator() => Resources.Values.GetEnumerator();
 
         IEnumerator IEnumerable.GetEnumerator() => ((IEnumerable)Resources.Values).GetEnumerator();
+
+        public ResourceList Multiplier(BigDouble factor)
+        {
+            foreach(ResourceAmount r in Resources.Values)
+            {
+                r.Multiplier(factor);
+            }
+            return this;
+        }
+
+        public BigDouble Mod(ResourceList singleCost)
+        {
+            return this.Select(a => a.Amount.mod(singleCost[a.Key].Amount)).Min();
+        }
     }
 }

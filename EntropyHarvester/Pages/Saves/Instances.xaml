@@ -2,20 +2,12 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:model="clr-namespace:EntropyHarvester.Pages.Saves"
-             xmlns:cntrls="clr-namespace:EntropyHarvester.Pages.Models.ReusableControls"
              x:Class="EntropyHarvester.Pages.Saves.Instances"
              x:DataType="model:InstancesModel">
     <Grid RowDefinitions="130,*">
-        <Grid WidthRequest="500" 
-              Grid.Row="0" 
-              Margin="5,50,5,5" 
-              ColumnDefinitions="*,Auto,*">
+        <Grid WidthRequest="500" Grid.Row="0" Margin="5,50,5,5" ColumnDefinitions="*,Auto,*">
             <Grid Grid.Column="1" RowDefinitions="Auto,30">
-                <Label Grid.Row="0"
-                       Text="Instances" 
-                       Style="{StaticResource Headline}" 
-                       HorizontalOptions="Center" 
-                       VerticalOptions="Center" />
+                <Label Grid.Row="0" Text="Instances" Style="{StaticResource Headline}" HorizontalOptions="Center" VerticalOptions="Center" />
                 <BoxView Grid.Row="1" HeightRequest="2" WidthRequest="350" />
             </Grid>
             <Button Grid.Column="2" 
@@ -30,21 +22,20 @@
                     Text="+"
                     Command="{Binding GoToNewSave}"
                     HorizontalOptions="End"
-                    VerticalOptions="Center"/>
+                    VerticalOptions="Center" />
         </Grid>
         <ScrollView Grid.Row="2">
             <CollectionView ItemsSource="{Binding SaveFiles}" Grid.Row="1">
                 <CollectionView.ItemTemplate>
-                    <DataTemplate x:DataType="cntrls:SaveFile">
-                        <Grid HorizontalOptions="Start"
-                              VerticalOptions="Start">
+                    <DataTemplate x:DataType="model:SaveFileModel">
+                        <Grid HorizontalOptions="Start" VerticalOptions="Start">
                             <Grid.GestureRecognizers>
                                 <TapGestureRecognizer Command="{Binding Command}" />
                             </Grid.GestureRecognizers>
-                            <StackLayout VerticalOptions="Center" HorizontalOptions="Center">
-                                <Label HorizontalTextAlignment="Center" Text="{Binding SaveFileDisplay}" Margin="0,0,0,10" />
+                            <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center">
+                                <Label HorizontalTextAlignment="Center" Text="{Binding Display}" Margin="0,0,0,10" />
                                 <BoxView HeightRequest="2" WidthRequest="250" Margin="0,0,0,10" />
-                            </StackLayout>
+                            </VerticalStackLayout>
                         </Grid>
                     </DataTemplate>
                 </CollectionView.ItemTemplate>

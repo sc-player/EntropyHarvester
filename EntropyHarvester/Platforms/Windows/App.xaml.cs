@@ -27,7 +27,7 @@ namespace EntropyHarvester.WinUI
         {
             base.OnLaunched(args);
 
-            var window = Microsoft.Maui.Controls.Application.Current?.Windows.FirstOrDefault();
+            var window = Microsoft.Maui.Controls.Application.Current?.Windows[0];
             if (window?.Handler?.PlatformView is Microsoft.UI.Xaml.Window winuiWindow)
             {
                 if (window.Page is MainPage.MainPage mainPage)

@@ -21,7 +21,6 @@ namespace EntropyHarvester.Code
 
         private readonly Stopwatch _stopWatch = new();
         private readonly GameStateContainer _state;
-        private readonly List<ITickable> _tickables = [];
 
         public GameMain(MainPageModel model, string saveFileName)
         {
@@ -29,13 +28,17 @@ namespace EntropyHarvester.Code
             _model = model;
 
             _serializer = new GameStateLoader(saveFileName);
-            _state = Task.Run(async () => await _serializer.LoadAsync()).Result ?? new();
-            _state.Initialize();
+            GameStateContainer? state = Task.Run(async () => await _serializer.LoadAsync()).Result;
+            if (state == null)
+            {
+                _state = new();
+                _state.Initialize();
+            }
+            else
+            {
+                _state = state;
+            }
             _model.InitializeUpgrades(_state);
-
-            _tickables.Add(_state.Resources);
-            _tickables.Add(_state.AutoBuyers);
-            _tickables.Add(_state.Prestiges);
         }
 
         public void RestartTimer() => _stopWatch.Restart();
@@ -45,16 +48,18 @@ namespace EntropyHarvester.Code
             var dt = _stopWatch.Elapsed.TotalSeconds;
             RestartTimer();
 
-            foreach (ITickable t in _tickables)
-            {
-                t.Tick(_state, dt);
-            }
+            Tick(dt);
 
             await _serializer.SaveAsync(_state);
 
             UpdateModel(dt);
 
             return true;
+        }
+
+        public void Tick(double dt)
+        {
+            _state.Tick(dt);
         }
 
         private void UpdateModel(double dt)

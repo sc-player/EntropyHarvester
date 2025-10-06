@@ -37,28 +37,23 @@ namespace EntropyHarvester.Code.Autobuyer.ConcreteAutobuyers
             _prestige = state.Prestiges[CellTreePrestige.KEY];
         }
 
-        public override UpgradeEnabledEvent GetEnableEvent()
-        {
-            return new UpgradeEnabledEvent()
+        public override UpgradeEnabledEvent GetEnableEvent() => 
+            new ()
             {
-                ResourceTrigger = new ResourceList(new Dictionary<string, ResourceAmount>()
+                ResourceTrigger = new (new Dictionary<string, ResourceAmount>()
                 {
                     { EntropyAmount.KEY, new EntropyAmount(100) }
                 })
             };
-        }
 
-        public override ResourceList CalculateCost(GameStateContainer state)
-        {
-            return new(new Dictionary<string, ResourceAmount>()
+        public override ResourceList CalculateCost(GameStateContainer state) => AutobuyerCreated ?
+            state.Resources[SymbioteAmount.KEY].CalculateCost(state) :
+            new(new Dictionary<string, ResourceAmount>()
             {
                 { EntropyAmount.KEY, new EntropyAmount(-500) }
             });
-        }
 
-        public override BigDouble CalculateRate(GameStateContainer state)
-        {
-            return BigDouble.fromDouble(1) / state.Upgrades[SymbioteAutobuyerUpgradeAmount.KEY].GetMultiplier(state);
-        }
+        public override BigDouble CalculateRate(GameStateContainer state) => 
+            BigDouble.fromDouble(1) / state.Upgrades[SymbioteAutobuyerUpgradeAmount.KEY].GetMultiplier(state);
     }
 }

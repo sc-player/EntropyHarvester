@@ -70,6 +70,9 @@
 	  <MauiXaml Update="Pages\Controls\ExceptionPopup.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
+	  <MauiXaml Update="Pages\Controls\SimulatePopup\SimulatePopup.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="Pages\Options\Options.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>

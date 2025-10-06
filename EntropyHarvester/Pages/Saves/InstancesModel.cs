@@ -1,5 +1,5 @@
 ﻿using EntropyHarvester.Code.Gamedata;
-using EntropyHarvester.Pages.Models.ReusableControls;
+using EntropyHarvester.Code.IO;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -11,8 +11,8 @@ namespace EntropyHarvester.Pages.Saves
 {
     public class InstancesModel
     {
-        public ObservableCollection<SaveFile>? _saveFiles;
-        public ObservableCollection<SaveFile> SaveFiles => _saveFiles ??= [.. GameStateLoader.GetSaveFiles().Select(f => new SaveFile(Path.GetFileNameWithoutExtension(f.Name), f.LastWriteTime))];
+        public ObservableCollection<SaveFileModel>? _saveFiles;
+        public ObservableCollection<SaveFileModel> SaveFiles => _saveFiles ??= [.. GameStateLoader.GetSaveFiles().Select(f => new SaveFileModel(f))];
         public Command GoToNewSave => new(async () => await Shell.Current.GoToAsync(nameof(Saves), true));
     }
 }

@@ -7,6 +7,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.Json.Serialization;
 using System.Threading.Tasks;
 
 namespace EntropyHarvester.Code.Gamedata
@@ -17,6 +18,8 @@ namespace EntropyHarvester.Code.Gamedata
         public AutobuyerState AutoBuyers { get; set; }
         public UpgradeState Upgrades { get; set; }
         public PrestigeState Prestiges { get; set; }
+        [JsonIgnore]
+        private readonly List<ITickable> _tickables = [];
 
         public GameStateContainer()
         {
@@ -33,6 +36,10 @@ namespace EntropyHarvester.Code.Gamedata
             Upgrades.Initialize();
             Prestiges.Initialize();
 
+            _tickables.Add(Resources);
+            _tickables.Add(AutoBuyers);
+            _tickables.Add(Prestiges);
+
             foreach (GameAmount amount in List())
             {
                 amount.InitGameState(this);
@@ -46,9 +53,14 @@ namespace EntropyHarvester.Code.Gamedata
             .. Prestiges.List().Cast<GameAmount>()
         ];
 
-        public GameAmount GetGameAmountByKey(string key)
+        public GameAmount GetGameAmountByKey(string key) => List().First(a => a.Key == key);
+
+        public void Tick(double dt)
         {
-            return List().First(a => a.Key == key);
+            foreach (ITickable t in _tickables)
+            {
+                t.Tick(this, dt);
+            }
         }
     }
 }

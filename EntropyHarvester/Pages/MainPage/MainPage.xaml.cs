@@ -1,29 +1,44 @@
-﻿using EntropyHarvester.Code;
+﻿using CommunityToolkit.Maui.Extensions;
+using EntropyHarvester.Code;
 using EntropyHarvester.Code.Gamedata;
 using EntropyHarvester.Code.IO;
+using EntropyHarvester.Pages.Controls.SimulatePopup;
 using EntropyHarvester.Pages.Saves;
 
 namespace EntropyHarvester.MainPage
 {
-    [QueryProperty(nameof(LoadFileName), "LoadFileName")]
     public partial class MainPage : ContentPage
     {
-        public string? LoadFileName { get; set; }
+        private static TimeSpan MIN_TIME_TO_SIMULATE => TimeSpan.FromMinutes(1);
 
         public readonly MainPageModel Model = new();
 
         private GameMain? _main;
 
+        private readonly IDispatcherTimer _timer;
+
         public MainPage()
         {
             InitializeComponent();
+            _timer = Dispatcher.CreateTimer();
+
+            _timer.Interval = TimeSpan.FromMilliseconds(5);
+            _timer.Tick += Loop;
+        }
+
+        private async void Loop(object? sender, EventArgs e)
+        {
+            if (_main != null)
+            {
+                await _main.Loop();
+            }
         }
 
         protected override async void OnAppearing()
         {
             base.OnAppearing();
 
-            FileInfo? lastFile = GameStateLoader.GetSaveFiles().FirstOrDefault();
+            SaveFile? lastFile = GameStateLoader.GetSaveFiles().FirstOrDefault();
 
             if (lastFile == null)
             {
@@ -32,25 +47,29 @@ namespace EntropyHarvester.MainPage
                 return;
             }
 
-            string fileName = LoadFileName ?? Path.GetFileNameWithoutExtension(lastFile.Name);
-
-            if (_main == null || _main._saveFileName != LoadFileName)
+            if (_main == null || _main._saveFileName != lastFile.SaveName)
             {
-                Load(fileName);
+                await Load(lastFile);
             }
         }
 
-        private void Load(string lastFile)
+        private async Task Load(SaveFile lastFile)
         {
-            _main = new GameMain(Model, lastFile);
+            _main = new GameMain(Model, lastFile.SaveName);
             BindingContext = Model;
+            TimeSpan timeToSimulate = lastFile.GetTimeSinceLastLoad();
 
-            var timer = Dispatcher.CreateTimer();
-            timer.Interval = TimeSpan.FromMilliseconds(5);
-            timer.Tick += async (s, e) => await _main.Loop();
+            if(timeToSimulate > MIN_TIME_TO_SIMULATE)
+            {
+                await this.ShowPopupAsync(new SimulatePopup(timeToSimulate, _main));
+            }
+            else
+            {
+                _main.Tick(timeToSimulate.TotalSeconds);
+            }
 
             _main.RestartTimer();
-            timer.Start();
+            _timer.Start();
         }
     }
 }

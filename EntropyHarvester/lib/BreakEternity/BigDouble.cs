@@ -2178,6 +2178,12 @@ using UnityEngine;
             return div(value);
         }
 
+        public BigDouble mod(BigDouble value)
+        {
+            BigDouble result = div(value).floor();
+            return this - result * value;
+        }
+
         public BigDouble recip()
         {
             if (mag == 0)

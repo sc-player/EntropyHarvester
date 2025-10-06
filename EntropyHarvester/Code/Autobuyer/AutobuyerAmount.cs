@@ -12,25 +12,17 @@ namespace EntropyHarvester.Code.Autobuyer
     {
         public bool AutobuyerCreated { get; set; } = false;
         public bool AutobuyerEnabled { get; set; } = false;
-        public DateTime LastBought { get; set; }
+
+        public BigDouble TimeSinceLastBought { get; set; } = BigDouble.dZero;
 
         [JsonIgnore]
         public abstract GameAmount AmountToBuy { get; }
 
         public abstract BigDouble CalculateRate(GameStateContainer state);
-        public override bool ShowCost() => !AutobuyerCreated;
 
-        public override UpgradeTemplate.UpgradeState GetUpgradeBGState(GameStateContainer state)
-        {
-            return AutobuyerCreated ? (
-                AutobuyerEnabled ?
-                    UpgradeTemplate.UpgradeState.AutobuyerEnabled :
-                    UpgradeTemplate.UpgradeState.AutobuyerDisabled
-                    ) : (
-                        state.Resources.CanSpendResources(CalculateCost(state)) ?
-                            UpgradeTemplate.UpgradeState.CanAfford :
-                            UpgradeTemplate.UpgradeState.CantAfford);
-        }
+        public override UpgradeTemplate.UpgradeState GetUpgradeBGState(GameStateContainer state) => AutobuyerCreated ? 
+            (AutobuyerEnabled ? UpgradeTemplate.UpgradeState.AutobuyerEnabled : UpgradeTemplate.UpgradeState.AutobuyerDisabled) : 
+            (state.Resources.CanSpendResources(CalculateCost(state)) ? UpgradeTemplate.UpgradeState.CanAfford : UpgradeTemplate.UpgradeState.CantAfford);
 
         public override bool ButtonClicked(GameStateContainer state)
         {
@@ -41,6 +33,7 @@ namespace EntropyHarvester.Code.Autobuyer
                     return false;
                 }
                 AutobuyerCreated = true;
+                TimeSinceLastBought = CalculateRate(state);
             }
             AutobuyerEnabled = !AutobuyerEnabled;
             return true;
@@ -48,12 +41,14 @@ namespace EntropyHarvester.Code.Autobuyer
 
         public void AutoBuy(GameStateContainer state, double dt)
         {
-            DateTime now = DateTime.Now;
-            if ((now - LastBought).TotalSeconds > CalculateRate(state))
+            TimeSinceLastBought += dt;                         
+            if (AutobuyerCreated && AutobuyerEnabled)
             {
-                if (AmountToBuy.ButtonClicked(state))
+                BigDouble times = TimeSinceLastBought / CalculateRate(state);
+                if (times > 0 && state.Resources.CanSpendResources(CalculateCost(state)))
                 {
-                    LastBought = now;
+                    AmountToBuy.BulkBuy(state, times);
+                    TimeSinceLastBought = BigDouble.dZero;
                 }
             }
         }

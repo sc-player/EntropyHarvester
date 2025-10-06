@@ -14,7 +14,7 @@ namespace EntropyHarvester.Code.Gamedata
     {
         private static string SavePath => Path.Combine(FileSystem.AppDataDirectory, "saves");
 
-        public static List<FileInfo> GetSaveFiles()
+        public static IEnumerable<SaveFile> GetSaveFiles()
         {
             if(!Directory.Exists(SavePath))
             {
@@ -22,7 +22,7 @@ namespace EntropyHarvester.Code.Gamedata
             }
 
             DirectoryInfo directory = new (SavePath);
-            return [.. directory.GetFiles().OrderByDescending(f => f.LastWriteTime)];
+            return directory.GetFiles().OrderByDescending(f => f.LastWriteTime).Select(f => new SaveFile(f));
         }
         
         private readonly TimeSpan MIN_SAVE_TIME = TimeSpan.FromSeconds(1);
