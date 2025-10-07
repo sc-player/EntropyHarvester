@@ -22,20 +22,6 @@ namespace EntropyHarvester.WinUI
         }
 
         protected override MauiApp CreateMauiApp() => MauiProgram.CreateMauiApp();
-
-        protected override void OnLaunched(LaunchActivatedEventArgs args)
-        {
-            base.OnLaunched(args);
-
-            var window = Microsoft.Maui.Controls.Application.Current?.Windows[0];
-            if (window?.Handler?.PlatformView is Microsoft.UI.Xaml.Window winuiWindow)
-            {
-                if (window.Page is MainPage.MainPage mainPage)
-                {
-                    winuiWindow.Closed += (sender, e) => BaseModel.InitiateShutdown();
-                }
-            }
-        }
     }
 
 }

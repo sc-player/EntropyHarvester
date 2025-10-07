@@ -1,44 +1,28 @@
-﻿using EntropyHarvester.Code.Events;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using EntropyHarvester.Code.Events;
 using EntropyHarvester.Code.Gamedata;
+using EntropyHarvester.Pages.Models;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 
 namespace EntropyHarvester.MainPage.Templates
 {
-    public partial class UpgradeTemplate(GameAmount amount, GameStateContainer state) : INotifyPropertyChanged
+    public partial class UpgradeTemplate(GameAmount amount, GameStateContainer state) : ObservableObject
     {
         private readonly GameAmount _amount = amount;
         private readonly GameStateContainer _state = state;
         private Color _bgcolor = Colors.Red;
-        public string _costDisplay = "";
+
+        [ObservableProperty]
+        public partial string CostDisplay { get; set; }
+
+        [ObservableProperty]
+        public partial Color BGColor { get; set; }
 
         public string Key => _amount.Key;
         public string Name => _amount.Name;
         public string Description => _amount.Description;
-        public string CostDisplay{
-            get => _costDisplay;
-            set
-            {
-                if(_costDisplay != value)
-                {
-                    _costDisplay = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
 
-        public Color BGColor
-        {
-            get => _bgcolor;
-            set
-            {
-                if (_bgcolor != value)
-                {
-                    _bgcolor = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
         public UpgradeEnabledEvent? EnableEvent = amount.GetEnableEvent();
         public UpgradeDisabledEvent? DisableEvent = amount.GetDisableEvent();
 
@@ -62,11 +46,6 @@ namespace EntropyHarvester.MainPage.Templates
         {
             _amount.ButtonClicked(_state);
         });
-
-        public event PropertyChangedEventHandler? PropertyChanged;
-
-        public void OnPropertyChanged([CallerMemberName] string name = "") =>
-                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
 
         private static Color GetBGColor(UpgradeState state)
         {

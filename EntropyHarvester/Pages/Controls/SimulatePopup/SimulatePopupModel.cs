@@ -1,69 +1,35 @@
-﻿using EntropyHarvester.Code;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using EntropyHarvester.Code;
 using EntropyHarvester.Pages.Models;
 
 namespace EntropyHarvester.Pages.Controls.SimulatePopup
 {
-    public partial class SimulatePopupModel(TimeSpan startingTimeSpan, GameMain main) : BaseModel
+    public partial class SimulatePopupModel(TimeSpan startingTimeSpan, GameMain main) : ObservableObject
     {
         private const string BASE_TITLE = "Simulating";
         private const int MAX_DOTS = 3;
         private const int SIMULATION_DIVISOR = 15; 
 
-        private string _title = BASE_TITLE;
         private readonly GameMain _main = main;
-
-        public string Title
-        {
-            get => _title;
-            set
-            {
-                if (_title != value)
-                {
-                    _title = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-
         private readonly TimeSpan _totalTimeSpan = startingTimeSpan;
-        public string TotalTimeSpan => $"{_totalTimeSpan:hh\\:mm\\:ss}" +
-            (_totalTimeSpan.TotalDays > 0 ? $" ({(int)_totalTimeSpan.TotalDays} Days)" : "");
 
-        private TimeSpan _simulationTimeSpanLeft = startingTimeSpan;
-        public TimeSpan SimulationTimeSpanLeft 
-        { 
-            get => _simulationTimeSpanLeft;
-            private set
-            {
-                if (_simulationTimeSpanLeft != value)
-                {
-                    _simulationTimeSpanLeft = value < TimeSpan.Zero ? TimeSpan.Zero : value;
-                    OnPropertyChanged();
-                    OnPropertyChanged(nameof(SimulationTimeDisplay));
-                    OnPropertyChanged(nameof(Progress));
-                }
-            }
-        } 
+        [ObservableProperty]
+        public partial string Title { get; set; } = BASE_TITLE;
+
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(SimulationTimeDisplay))]
+        [NotifyPropertyChangedFor(nameof(Progress))]
+        public partial TimeSpan SimulationTimeSpanLeft { get; set; } = startingTimeSpan;
+
+        [ObservableProperty]
+        public partial double Speed { get; set; } = .5;
 
         public string SimulationTimeDisplay => $"{SimulationTimeSpanLeft:hh\\:mm\\:ss}" + 
             (SimulationTimeSpanLeft.TotalDays >= 1 ? $" ({(int)SimulationTimeSpanLeft.TotalDays} Days)" : "") + " / " + TotalTimeSpan;
 
+        public string TotalTimeSpan => $"{_totalTimeSpan:hh\\:mm\\:ss}" + (_totalTimeSpan.TotalDays > 0 ? $" ({(int)_totalTimeSpan.TotalDays} Days)" : "");
+
         public double Progress => (_totalTimeSpan - SimulationTimeSpanLeft).TotalSeconds / _totalTimeSpan.TotalSeconds;
-
-
-        private double _speed = .5;
-        public double Speed 
-        { 
-            get => _speed;
-            set
-            {
-                if (_speed != value)
-                {
-                    _speed = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
 
         public void Simulate()
         {
@@ -80,14 +46,13 @@ namespace EntropyHarvester.Pages.Controls.SimulatePopup
 
             _main.Tick(dt.TotalSeconds);
             SimulationTimeSpanLeft = timeLeft + TimeSpan.FromSeconds(0.5);
-
         }
 
         public Command SkipCommand => new(OnSimulationEnded);
 
-        private void OnSimulationEnded()
+        private async void OnSimulationEnded()
         {
-            _main.Tick(SimulationTimeSpanLeft.TotalSeconds);
+            await _main.Loop(SimulationTimeSpanLeft.TotalSeconds);
             SimulationEnded?.Invoke(this, EventArgs.Empty);
         }
 

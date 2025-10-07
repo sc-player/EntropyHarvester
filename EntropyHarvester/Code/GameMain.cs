@@ -43,9 +43,9 @@ namespace EntropyHarvester.Code
 
         public void RestartTimer() => _stopWatch.Restart();
 
-        public async Task<bool> Loop()
+        public async Task<bool> Loop(double? simulate = null)
         {
-            var dt = _stopWatch.Elapsed.TotalSeconds;
+            var dt = simulate ?? _stopWatch.Elapsed.TotalSeconds;
             RestartTimer();
 
             Tick(dt);

@@ -1,4 +1,5 @@
-﻿using EntropyHarvester.Pages.Models;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using EntropyHarvester.Pages.Models;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -9,21 +10,9 @@ using System.Threading.Tasks;
 
 namespace EntropyHarvester.Pages.Saves
 {
-    public partial class NewSaveModel : BaseModel
+    public partial class NewSaveModel : ObservableObject
     {
-        private string _saveFileName = "";
-
-        public string SaveFileName 
-        {
-            get => _saveFileName;
-            set
-            {
-                if (_saveFileName != value)
-                {
-                    _saveFileName = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        public partial string SaveFileName { get; set; }
     }
 }

@@ -1,4 +1,5 @@
-﻿using EntropyHarvester.Code.Autobuyer.ConcreteAutobuyers;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using EntropyHarvester.Code.Autobuyer.ConcreteAutobuyers;
 using EntropyHarvester.Code.Gamedata;
 using EntropyHarvester.Code.Resource.ConcreteResources;
 using EntropyHarvester.Code.Upgrade.ConcreteUpgrade;
@@ -11,7 +12,7 @@ using System.Collections.ObjectModel;
 
 namespace EntropyHarvester.MainPage
 {
-    public partial class MainPageModel : BaseModel
+    public partial class MainPageModel : ObservableObject
     {
         public static List<string> Buttons =
         [
@@ -26,20 +27,13 @@ namespace EntropyHarvester.MainPage
             PunnetSquareUpgradeAmount.KEY
         ];
 
+        [ObservableProperty]
+        public partial string ResourceDisplayString { get; set; } = "";
 
-        private string _resourceDisplayString = "";
-        public string ResourceDisplayString 
-        { 
-            get => _resourceDisplayString;
-            set
-            {
-                if (_resourceDisplayString != value)
-                {
-                    _resourceDisplayString = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        private List<UpgradeTemplate> Upgrades { get; set; } = [];
+        public ObservableCollection<UpgradeTemplate> EnabledUpgrades { get; set; } = [];
+
+        //TODO: Move to new model
         public ObservableCollection<TabItem> Tabs =>
         [
             new TabItem("Protean Life",GoToPrestige),
@@ -47,9 +41,6 @@ namespace EntropyHarvester.MainPage
             new TabItem("Options", GoToOptionsPage),
             new TabItem("Exit", Exit)
         ];
-
-        private List<UpgradeTemplate> Upgrades { get; set; } = [];
-        public ObservableCollection<UpgradeTemplate> EnabledUpgrades { get; set; } = [];
 
         public Command GoToPrestige => new(() =>
         {

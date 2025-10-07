@@ -20,10 +20,10 @@ namespace EntropyHarvester.MainPage
         public MainPage()
         {
             InitializeComponent();
-            _timer = Dispatcher.CreateTimer();
+            BindingContext = Model;
 
+            _timer = Dispatcher.CreateTimer();
             _timer.Interval = TimeSpan.FromMilliseconds(5);
-            _timer.Tick += Loop;
         }
 
         private async void Loop(object? sender, EventArgs e)
@@ -49,17 +49,12 @@ namespace EntropyHarvester.MainPage
 
             if (_main == null || _main._saveFileName != lastFile.SaveName)
             {
-                await Load(lastFile);
+                _main = new GameMain(Model, lastFile.SaveName);
             }
-        }
 
-        private async Task Load(SaveFile lastFile)
-        {
-            _main = new GameMain(Model, lastFile.SaveName);
-            BindingContext = Model;
             TimeSpan timeToSimulate = lastFile.GetTimeSinceLastLoad();
 
-            if(timeToSimulate > MIN_TIME_TO_SIMULATE)
+            if (timeToSimulate > MIN_TIME_TO_SIMULATE)
             {
                 await this.ShowPopupAsync(new SimulatePopup(timeToSimulate, _main));
             }
@@ -69,7 +64,15 @@ namespace EntropyHarvester.MainPage
             }
 
             _main.RestartTimer();
+            _timer.Tick += Loop;
             _timer.Start();
+        }
+
+        protected override void OnDisappearing()
+        {
+            base.OnDisappearing();
+            _timer.Stop();
+            _timer.Tick -= Loop;
         }
     }
 }
