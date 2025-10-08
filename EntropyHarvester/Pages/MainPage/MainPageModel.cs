@@ -4,6 +4,7 @@ using EntropyHarvester.Code.Gamedata;
 using EntropyHarvester.Code.Resource.ConcreteResources;
 using EntropyHarvester.Code.Upgrade.ConcreteUpgrade;
 using EntropyHarvester.MainPage.Templates;
+using EntropyHarvester.Pages.MainPage;
 using EntropyHarvester.Pages.Models;
 using EntropyHarvester.Pages.Models.ReusableControls;
 using EntropyHarvester.Pages.Options;
@@ -30,35 +31,13 @@ namespace EntropyHarvester.MainPage
         [ObservableProperty]
         public partial string ResourceDisplayString { get; set; } = "";
 
+        public MainNavModel NavModel => _navModel;
+
+        private readonly MainNavModel _navModel = new();
+
         private List<UpgradeTemplate> Upgrades { get; set; } = [];
         public ObservableCollection<UpgradeTemplate> EnabledUpgrades { get; set; } = [];
 
-        //TODO: Move to new model
-        public ObservableCollection<TabItem> Tabs =>
-        [
-            new TabItem("Protean Life",GoToPrestige),
-            new TabItem("Instances", GoToLoadPage),
-            new TabItem("Options", GoToOptionsPage),
-            new TabItem("Exit", Exit)
-        ];
-
-        public Command GoToPrestige => new(() =>
-        {
-            
-        });
-
-        public Command GoToLoadPage => new(async () =>
-        {
-            await Shell.Current.GoToAsync(nameof(Instances), true);
-        });
-
-        public Command GoToOptionsPage => new(async () =>
-        {
-            await Shell.Current.GoToAsync(nameof(Options), true);
-        });
-
-        private Command? _exitCommand;
-        public Command Exit => _exitCommand ??= new Command(() => Application.Current?.Quit());
 
         public void InitializeUpgrades(GameStateContainer state)
         {

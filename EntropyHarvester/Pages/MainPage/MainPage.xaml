@@ -26,7 +26,7 @@
                 <BoxView HeightRequest="2" WidthRequest="150" Margin="0,0,0,10" />
             </VerticalStackLayout>
             <CollectionView Grid.Row="1"
-                ItemsSource="{Binding Tabs}"
+                ItemsSource="{Binding NavModel.Tabs}"
                 SelectionMode="Single">
                 <CollectionView.ItemTemplate>
                     <DataTemplate x:DataType="cntrls:TabItem">

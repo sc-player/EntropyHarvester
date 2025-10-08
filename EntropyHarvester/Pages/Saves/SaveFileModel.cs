@@ -13,7 +13,7 @@ namespace EntropyHarvester.Pages.Saves
         public Command Command => _command ??= new(async () =>
         {
             File.LastWriteTime = DateTime.Now;
-            await Shell.Current.GoToAsync($"///{nameof(MainPage.MainPage)}", true);
+            await Shell.Current.GoToAsync($"///{nameof(MainPage)}", true);
         });
 
         public string Display => $"{SaveName} - {CreationTime}";

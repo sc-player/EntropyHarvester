@@ -18,7 +18,7 @@ public partial class Saves : ContentPage
 	{
 		if (!string.IsNullOrWhiteSpace(Model.SaveFileName))
 		{
-            await Shell.Current.GoToAsync($"///{nameof(MainPage.MainPage)}", true);
+            await Shell.Current.GoToAsync($"///{nameof(MainPage)}", true);
         }
     }
 }
