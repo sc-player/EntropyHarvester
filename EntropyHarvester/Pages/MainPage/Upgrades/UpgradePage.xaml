@@ -6,14 +6,7 @@
              x:Class="EntropyHarvester.Pages.MainPage.Upgrades.UpgradePage"
              x:DataType="model:UpgradePageModel">
     
-    <ScrollView Grid.Column="1">
-        <VerticalStackLayout Margin="20">
-            <Label Text="{Binding ResourceDisplayString}"
-           Style="{StaticResource Headline}"
-           TextColor="{StaticResource White}"
-           SemanticProperties.HeadingLevel="Level1" />
-
-            <FlexLayout VerticalOptions="Start"
+    <FlexLayout VerticalOptions="Start"
                 HorizontalOptions="Fill"
                 Direction="Row"
                 Wrap="Wrap"
@@ -24,28 +17,26 @@
                 Padding="0"
                 BindableLayout.ItemsSource="{Binding EnabledUpgrades}">
 
-                <BindableLayout.ItemTemplate>
-                    <DataTemplate x:DataType="template:UpgradeTemplate">
-                        <Border Margin="5" Padding="10" WidthRequest="200" HeightRequest="200" BackgroundColor="{Binding BGColor}">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="10" />
-                            </Border.StrokeShape>
-                            <Border.GestureRecognizers>
-                                <TapGestureRecognizer Command="{Binding TapCommand}" />
-                            </Border.GestureRecognizers>
-                            <StackLayout VerticalOptions="Center" HorizontalOptions="Center">
-                                <Label Text="{Binding Name}" HorizontalTextAlignment="Center" />
-                                <Label Text="{Binding Description}"
-                                   LineBreakMode="WordWrap"
-                                   HorizontalTextAlignment="Center" />
-                                <Label Text="{Binding CostDisplay}"
-                                   LineBreakMode="WordWrap"
-                                   HorizontalTextAlignment="Center" />
-                            </StackLayout>
-                        </Border>
-                    </DataTemplate>
-                </BindableLayout.ItemTemplate>
-            </FlexLayout>
-        </VerticalStackLayout>
-    </ScrollView>
+        <BindableLayout.ItemTemplate>
+            <DataTemplate x:DataType="template:UpgradeTemplate">
+                <Border Margin="5" Padding="10" WidthRequest="200" HeightRequest="200" BackgroundColor="{Binding BGColor}">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="10" />
+                    </Border.StrokeShape>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding TapCommand}" />
+                    </Border.GestureRecognizers>
+                    <StackLayout VerticalOptions="Center" HorizontalOptions="Center">
+                        <Label Text="{Binding Name}" HorizontalTextAlignment="Center" />
+                        <Label Text="{Binding Description}"
+                       LineBreakMode="WordWrap"
+                       HorizontalTextAlignment="Center" />
+                        <Label Text="{Binding CostDisplay}"
+                       LineBreakMode="WordWrap"
+                       HorizontalTextAlignment="Center" />
+                    </StackLayout>
+                </Border>
+            </DataTemplate>
+        </BindableLayout.ItemTemplate>
+    </FlexLayout>
 </ContentView>

@@ -23,9 +23,6 @@ namespace EntropyHarvester.Pages.MainPage.Upgrades
             PunnetSquareUpgradeAmount.KEY
         ];
 
-        [ObservableProperty]
-        public partial string ResourceDisplayString { get; set; } = "";
-
         private List<UpgradeTemplate> Upgrades { get; set; } = [];
         public ObservableCollection<UpgradeTemplate> EnabledUpgrades { get; set; } = [];
 
@@ -40,29 +37,6 @@ namespace EntropyHarvester.Pages.MainPage.Upgrades
             {
                 EnabledUpgrades.Add(u);
             }
-        }
-        public void UpdateModel(GameStateContainer state)
-        {
-            ResourceDisplayString = state.Resources.Display();
-            UpdateUpgradeTemplates();
-        }
-
-        public void EnableUpgrade(string key)
-        {
-            UpgradeTemplate? template = Upgrades?.FirstOrDefault(u => u.Key == key);
-            if (template == null)
-            {
-                return;
-            }
-            EnabledUpgrades?.Add(template);
-            template.Enable(true);
-        }
-
-        public void DisableUpgrade(string key)
-        {
-            UpgradeTemplate template = EnabledUpgrades.First(u => u.Key == key);
-            EnabledUpgrades.Remove(template);
-            template.Enable(false);
         }
 
         public void UpdateUpgradeTemplates()
@@ -85,6 +59,24 @@ namespace EntropyHarvester.Pages.MainPage.Upgrades
                     }
                 }
             }
+        }
+
+        public void EnableUpgrade(string key)
+        {
+            UpgradeTemplate? template = Upgrades?.FirstOrDefault(u => u.Key == key);
+            if (template == null)
+            {
+                return;
+            }
+            EnabledUpgrades?.Add(template);
+            template.Enable(true);
+        }
+
+        public void DisableUpgrade(string key)
+        {
+            UpgradeTemplate template = EnabledUpgrades.First(u => u.Key == key);
+            EnabledUpgrades.Remove(template);
+            template.Enable(false);
         }
     }
 }

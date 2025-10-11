@@ -5,10 +5,18 @@
              xmlns:nav="clr-namespace:EntropyHarvester.Pages.MainPage.Nav"
              xmlns:upgrades="clr-namespace:EntropyHarvester.Pages.MainPage.Upgrades"
              x:Class="EntropyHarvester.Pages.MainPage.MainPage"
-             x:DataType="mainPage:MainPage">
+             x:DataType="mainPage:MainPageModel">
 
     <Grid ColumnDefinitions="180, *">
         <nav:MainNavBar Grid.Column="0" x:Name="Nav" />
-        <upgrades:UpgradePage Grid.Column="1" x:Name="Upgrades" />
+        <ScrollView Grid.Column="1">
+            <VerticalStackLayout Margin="20">
+                <Label Text="{Binding ResourceDisplayString}"
+                       Style="{StaticResource Headline}"
+                       TextColor="{StaticResource White}"
+                       SemanticProperties.HeadingLevel="Level1" />
+                <upgrades:UpgradePage Grid.Column="1" x:Name="Upgrades" />
+            </VerticalStackLayout>
+        </ScrollView>
     </Grid>
 </ContentPage>

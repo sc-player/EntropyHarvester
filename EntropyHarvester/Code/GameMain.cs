@@ -44,12 +44,9 @@ namespace EntropyHarvester.Code
 
             await _serializer.SaveAsync(_state);
 
-            _model.UpgradeModel.UpdateModel(_state);
+            _model.UpdateModel(_state);
         }
 
-        public void Tick(double dt)
-        {
-            _state.Tick(dt);
-        }
+        public void Tick(double dt) => _state.Tick(dt);
     }
 }

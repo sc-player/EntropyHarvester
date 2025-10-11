@@ -4,6 +4,7 @@ public partial class UpgradePage : ContentView
 {
     public UpgradePageModel Model => _model;
     private readonly UpgradePageModel _model = new();
+
     public UpgradePage()
 	{
 		InitializeComponent();

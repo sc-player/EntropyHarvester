@@ -12,7 +12,6 @@ public partial class MainPage : ContentPage, IQueryAttributable
     private static TimeSpan MIN_TIME_TO_SIMULATE => TimeSpan.FromMinutes(1);
 
     public readonly MainPageModel Model;
-
     private GameMain? _main;
 
     private readonly IDispatcherTimer _timer;
