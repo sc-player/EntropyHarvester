@@ -2,7 +2,7 @@
 using EntropyHarvester.Code.Resource;
 using EntropyHarvester.Code.Resource.ConcreteResources;
 using EntropyHarvester.Code.Upgrade.ConcreteUpgrade;
-using EntropyHarvester.MainPage.Templates;
+using EntropyHarvester.Pages.MainPage.Upgrades.Template;
 
 namespace EntropyHarvester.Code.Prestige.ConcretePrestiges
 {

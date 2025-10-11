@@ -3,87 +3,85 @@ using EntropyHarvester.Code;
 using EntropyHarvester.Code.Gamedata;
 using EntropyHarvester.Code.IO;
 using EntropyHarvester.Pages.Controls.SimulatePopup;
-using EntropyHarvester.Pages.Saves;
 
-namespace EntropyHarvester.MainPage
+namespace EntropyHarvester.Pages.MainPage;
+
+public partial class MainPage : ContentPage, IQueryAttributable
 {
-    public partial class MainPage : ContentPage, IQueryAttributable
+    public string? NewSaveName { get; set; }
+    private static TimeSpan MIN_TIME_TO_SIMULATE => TimeSpan.FromMinutes(1);
+
+    public readonly MainPageModel Model;
+
+    private GameMain? _main;
+
+    private readonly IDispatcherTimer _timer;
+
+    public MainPage()
     {
-        public string? NewSaveName { get; set; }
-        private static TimeSpan MIN_TIME_TO_SIMULATE => TimeSpan.FromMinutes(1);
+        InitializeComponent();
+        Model = new(Nav.Model, Upgrades.Model);
+        BindingContext = Model;
+        _timer = Dispatcher.CreateTimer();
+        _timer.Interval = TimeSpan.FromMilliseconds(5);
+    }
 
-        public readonly MainPageModel Model = new();
-
-        private GameMain? _main;
-
-        private readonly IDispatcherTimer _timer;
-
-        public MainPage()
+    private async void Loop(object? sender, EventArgs e)
+    {
+        if (_main != null)
         {
-            InitializeComponent();
-            BindingContext = Model;
+            await _main.Loop();
+        }
+    }
 
-            _timer = Dispatcher.CreateTimer();
-            _timer.Interval = TimeSpan.FromMilliseconds(5);
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+
+        SaveFile? lastFile = GameStateLoader.GetSaveFiles().FirstOrDefault();
+
+        string? fileName = lastFile?.SaveName ?? NewSaveName;
+
+        if (fileName == null)
+        {
+            await Task.Delay(100);
+            await Shell.Current.GoToAsync(nameof(Saves), true);
+            return;
         }
 
-        private async void Loop(object? sender, EventArgs e)
+        if (_main == null || _main._saveFileName != fileName)
         {
-            if (_main != null)
-            {
-                await _main.Loop();
-            }
+            _main = new GameMain(Model, fileName);
         }
 
-        protected override async void OnAppearing()
+        TimeSpan timeToSimulate = lastFile?.GetTimeSinceLastLoad() ?? TimeSpan.Zero;
+
+        if (timeToSimulate > MIN_TIME_TO_SIMULATE)
         {
-            base.OnAppearing();
-
-            SaveFile? lastFile = GameStateLoader.GetSaveFiles().FirstOrDefault();
-
-            string? fileName = lastFile?.SaveName ?? NewSaveName;
-
-            if (fileName == null)
-            {
-                await Task.Delay(100);
-                await Shell.Current.GoToAsync(nameof(Saves), true);
-                return;
-            }
-
-            if (_main == null || _main._saveFileName != fileName)
-            {
-                _main = new GameMain(Model, fileName);
-            }
-
-            TimeSpan timeToSimulate = lastFile?.GetTimeSinceLastLoad() ?? TimeSpan.Zero;
-
-            if (timeToSimulate > MIN_TIME_TO_SIMULATE)
-            {
-                await this.ShowPopupAsync(new SimulatePopup(timeToSimulate, _main));
-            }
-            else
-            {
-                _main.Tick(timeToSimulate.TotalSeconds);
-            }
-
-            _main.RestartTimer();
-            _timer.Tick += Loop;
-            _timer.Start();
+            await this.ShowPopupAsync(new SimulatePopup(timeToSimulate, _main));
+        }
+        else
+        {
+            _main.Tick(timeToSimulate.TotalSeconds);
         }
 
-        protected override void OnDisappearing()
-        {
-            base.OnDisappearing();
-            _timer.Stop();
-            _timer.Tick -= Loop;
-        }
+        _main.RestartTimer();
+        _timer.Tick += Loop;
+        _timer.Start();
+    }
 
-        public void ApplyQueryAttributes(IDictionary<string, object> query)
+    protected override void OnDisappearing()
+    {
+        base.OnDisappearing();
+        _timer.Stop();
+        _timer.Tick -= Loop;
+    }
+
+    public void ApplyQueryAttributes(IDictionary<string, object> query)
+    {
+        if (query.TryGetValue("NewSave", out object? q))
         {
-            if (query.TryGetValue("NewSave", out object? q))
-            {
-                NewSaveName = q as string;
-            }
+            NewSaveName = q as string;
         }
     }
 }

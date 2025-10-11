@@ -87,6 +87,9 @@
 	  <MauiXaml Update="Pages\MainPage\Nav\MainNavBar.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
+	  <MauiXaml Update="Pages\MainPage\Upgrades\UpgradePage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="Pages\Options\Options.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>

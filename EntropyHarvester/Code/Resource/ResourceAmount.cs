@@ -1,14 +1,8 @@
 ﻿using EntropyHarvester.Code.Gamedata;
 using EntropyHarvester.Code.Resource.ConcreteResources;
 using EntropyHarvester.lib.BreakEternity;
-using EntropyHarvester.MainPage.Templates;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Resources;
-using System.Text;
+using EntropyHarvester.Pages.MainPage.Upgrades.Template;
 using System.Text.Json.Serialization;
-using System.Threading.Tasks;
 
 namespace EntropyHarvester.Code.Resource
 {

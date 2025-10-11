@@ -1,57 +1,14 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
-             xmlns:mainPage="clr-namespace:EntropyHarvester.MainPage"
+             xmlns:mainPage="clr-namespace:EntropyHarvester.Pages.MainPage"
              xmlns:nav="clr-namespace:EntropyHarvester.Pages.MainPage.Nav"
-             xmlns:upgradeTemplate="clr-namespace:EntropyHarvester.MainPage.Templates"
-             x:Class="EntropyHarvester.MainPage.MainPage"
-             x:DataType="mainPage:MainPageModel">
+             xmlns:upgrades="clr-namespace:EntropyHarvester.Pages.MainPage.Upgrades"
+             x:Class="EntropyHarvester.Pages.MainPage.MainPage"
+             x:DataType="mainPage:MainPage">
 
     <Grid ColumnDefinitions="180, *">
-        <nav:MainNavBar Grid.Column="0" />
-
-        <ScrollView Grid.Column="1">
-            <VerticalStackLayout Margin="20">
-                <Label Text="{Binding ResourceDisplayString}"
-                   Style="{StaticResource Headline}"
-                   TextColor="{StaticResource White}"
-                   SemanticProperties.HeadingLevel="Level1" />
-
-                <FlexLayout VerticalOptions="Start"
-                        HorizontalOptions="Fill"
-                        Direction="Row"
-                        Wrap="Wrap"
-                        AlignContent="Start"
-                        AlignItems="Start"
-                        JustifyContent="Center"
-                        Margin="5"
-                        Padding="0"
-                        BindableLayout.ItemsSource="{Binding EnabledUpgrades}">
-
-                    <BindableLayout.ItemTemplate>
-                        <DataTemplate x:DataType="upgradeTemplate:UpgradeTemplate">
-                            <Border Margin="5" Padding="10" WidthRequest="200" HeightRequest="200" BackgroundColor="{Binding BGColor}">
-                                <Border.StrokeShape>
-                                    <RoundRectangle CornerRadius="10" />
-                                </Border.StrokeShape>
-                                <Border.GestureRecognizers>
-                                    <TapGestureRecognizer Command="{Binding TapCommand}" />
-                                </Border.GestureRecognizers>
-                                <StackLayout VerticalOptions="Center" HorizontalOptions="Center">
-                                    <Label Text="{Binding Name}" HorizontalTextAlignment="Center" />
-                                    <Label Text="{Binding Description}"
-                                           LineBreakMode="WordWrap"
-                                           HorizontalTextAlignment="Center" />
-                                    <Label Text="{Binding CostDisplay}"
-                                           LineBreakMode="WordWrap"
-                                           HorizontalTextAlignment="Center" />
-                                </StackLayout>
-                            </Border>
-                        </DataTemplate>
-                    </BindableLayout.ItemTemplate>
-                </FlexLayout>
-            </VerticalStackLayout>
-        </ScrollView>
+        <nav:MainNavBar Grid.Column="0" x:Name="Nav" />
+        <upgrades:UpgradePage Grid.Column="1" x:Name="Upgrades" />
     </Grid>
 </ContentPage>

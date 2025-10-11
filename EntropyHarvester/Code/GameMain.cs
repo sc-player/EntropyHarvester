@@ -1,14 +1,6 @@
 ﻿using EntropyHarvester.Code.Gamedata;
-using EntropyHarvester.Code.Interface;
-using EntropyHarvester.MainPage;
-using Microsoft.Maui.ApplicationModel.Communication;
-using System;
-using System.Collections.Generic;
+using EntropyHarvester.Pages.MainPage;
 using System.Diagnostics;
-using System.Linq;
-using System.Reflection;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace EntropyHarvester.Code
 {
@@ -38,12 +30,12 @@ namespace EntropyHarvester.Code
             {
                 _state = state;
             }
-            _model.InitializeUpgrades(_state);
+            _model.UpgradeModel.InitializeUpgrades(_state);
         }
 
         public void RestartTimer() => _stopWatch.Restart();
 
-        public async Task<bool> Loop(double? simulate = null)
+        public async Task Loop(double? simulate = null)
         {
             var dt = simulate ?? _stopWatch.Elapsed.TotalSeconds;
             RestartTimer();
@@ -52,20 +44,12 @@ namespace EntropyHarvester.Code
 
             await _serializer.SaveAsync(_state);
 
-            UpdateModel(dt);
-
-            return true;
+            _model.UpgradeModel.UpdateModel(_state);
         }
 
         public void Tick(double dt)
         {
             _state.Tick(dt);
-        }
-
-        private void UpdateModel(double dt)
-        {
-            _model.ResourceDisplayString = _state.Resources.Display();
-            _model.UpdateUpgradeTemplates();
         }
     }
 }

@@ -1,17 +1,13 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using EntropyHarvester.Code.Events;
 using EntropyHarvester.Code.Gamedata;
-using EntropyHarvester.Pages.Models;
-using System.ComponentModel;
-using System.Runtime.CompilerServices;
 
-namespace EntropyHarvester.MainPage.Templates
+namespace EntropyHarvester.Pages.MainPage.Upgrades.Template
 {
     public partial class UpgradeTemplate(GameAmount amount, GameStateContainer state) : ObservableObject
     {
         private readonly GameAmount _amount = amount;
         private readonly GameStateContainer _state = state;
-        private Color _bgcolor = Colors.Red;
 
         [ObservableProperty]
         public partial string CostDisplay { get; set; }

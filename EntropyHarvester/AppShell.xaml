@@ -7,7 +7,7 @@
     Title="EntropyHarvester">
 
     <ShellContent
-        ContentTemplate="{DataTemplate local:MainPage.MainPage}"
+        ContentTemplate="{DataTemplate local:Pages.MainPage.MainPage}"
         Route="MainPage" /> 
 
 </Shell>

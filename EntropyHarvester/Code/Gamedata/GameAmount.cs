@@ -1,12 +1,8 @@
-﻿using EntropyHarvester.Code.Autobuyer.ConcreteAutobuyers;
-using EntropyHarvester.Code.Events;
+﻿using EntropyHarvester.Code.Events;
 using EntropyHarvester.Code.Prestige;
-using EntropyHarvester.Code.Prestige.ConcretePrestiges;
 using EntropyHarvester.Code.Resource;
-using EntropyHarvester.Code.Resource.ConcreteResources;
-using EntropyHarvester.Code.Upgrade.ConcreteUpgrade;
 using EntropyHarvester.lib.BreakEternity;
-using EntropyHarvester.MainPage.Templates;
+using EntropyHarvester.Pages.MainPage.Upgrades.Template;
 using System.Text.Json.Serialization;
 
 namespace EntropyHarvester.Code.Gamedata

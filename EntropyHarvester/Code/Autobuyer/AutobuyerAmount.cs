@@ -1,7 +1,7 @@
 ﻿using EntropyHarvester.Code.Autobuyer.ConcreteAutobuyers;
 using EntropyHarvester.Code.Gamedata;
 using EntropyHarvester.lib.BreakEternity;
-using EntropyHarvester.MainPage.Templates;
+using EntropyHarvester.Pages.MainPage.Upgrades.Template;
 using System.Text.Json.Serialization;
 
 namespace EntropyHarvester.Code.Autobuyer
