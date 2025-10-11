@@ -21,7 +21,9 @@ namespace EntropyHarvester.Code.Resource
             { SymbioteAmount.KEY, new SymbioteAmount() },
         };
 
-        public string Display() => new ResourceList(Items).Display();
+        public ResourceList ToResourceList() => new (Items);
+
+        public string Display() => ToResourceList().Display();
 
         public void Tick(GameStateContainer state, double dt)
         {
@@ -42,7 +44,7 @@ namespace EntropyHarvester.Code.Resource
 
         public bool CanSpendResources(ResourceList cost)
         {
-            return !Items.Values.Any(i => cost[i.Key].Amount.abs() > i.Amount);
+            return !cost.Any(c => c.Amount.abs() > Items[c.Key].Amount);
         }
 
         internal void SetAmount(ResourceList prestigeAmount)

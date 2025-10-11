@@ -7,8 +7,9 @@ using EntropyHarvester.Pages.Saves;
 
 namespace EntropyHarvester.MainPage
 {
-    public partial class MainPage : ContentPage
+    public partial class MainPage : ContentPage, IQueryAttributable
     {
+        public string? NewSaveName { get; set; }
         private static TimeSpan MIN_TIME_TO_SIMULATE => TimeSpan.FromMinutes(1);
 
         public readonly MainPageModel Model = new();
@@ -40,19 +41,21 @@ namespace EntropyHarvester.MainPage
 
             SaveFile? lastFile = GameStateLoader.GetSaveFiles().FirstOrDefault();
 
-            if (lastFile == null)
+            string? fileName = lastFile?.SaveName ?? NewSaveName;
+
+            if (fileName == null)
             {
                 await Task.Delay(100);
                 await Shell.Current.GoToAsync(nameof(Saves), true);
                 return;
             }
 
-            if (_main == null || _main._saveFileName != lastFile.SaveName)
+            if (_main == null || _main._saveFileName != fileName)
             {
-                _main = new GameMain(Model, lastFile.SaveName);
+                _main = new GameMain(Model, fileName);
             }
 
-            TimeSpan timeToSimulate = lastFile.GetTimeSinceLastLoad();
+            TimeSpan timeToSimulate = lastFile?.GetTimeSinceLastLoad() ?? TimeSpan.Zero;
 
             if (timeToSimulate > MIN_TIME_TO_SIMULATE)
             {
@@ -73,6 +76,14 @@ namespace EntropyHarvester.MainPage
             base.OnDisappearing();
             _timer.Stop();
             _timer.Tick -= Loop;
+        }
+
+        public void ApplyQueryAttributes(IDictionary<string, object> query)
+        {
+            if (query.TryGetValue("NewSave", out object? q))
+            {
+                NewSaveName = q as string;
+            }
         }
     }
 }

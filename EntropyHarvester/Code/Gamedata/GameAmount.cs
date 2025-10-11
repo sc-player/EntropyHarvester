@@ -43,7 +43,7 @@ namespace EntropyHarvester.Code.Gamedata
         public virtual BigDouble BulkBuy(GameStateContainer state, BigDouble maxAmount)
         {
             ResourceList singleCost = CalculateCost(state);
-            ResourceList totalCost = new ResourceList(singleCost).Multiplier(maxAmount); 
+            ResourceList totalCost = CalculateCost(state).Multiplier(maxAmount); 
 
             if (state.Resources.CanSpendResources(totalCost))
             {
@@ -52,7 +52,7 @@ namespace EntropyHarvester.Code.Gamedata
             }
             else
             {
-                BigDouble affordable = totalCost.Mod(singleCost);
+                BigDouble affordable = state.Resources.ToResourceList().MinTimesAffordable(singleCost);
                 state.Resources.ChangeAmount(singleCost.Multiplier(affordable));
                 return affordable;
             }

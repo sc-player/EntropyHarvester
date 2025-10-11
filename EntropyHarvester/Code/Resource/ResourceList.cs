@@ -34,9 +34,13 @@ namespace EntropyHarvester.Code.Resource
             return this;
         }
 
-        public BigDouble Mod(ResourceList singleCost)
+        public BigDouble MinTimesAffordable(ResourceList singleCost)
         {
-            return this.Select(a => a.Amount.mod(singleCost[a.Key].Amount)).Min();
+            return this.Where(a => singleCost[a.Key] is not null && singleCost[a.Key].Amount != 0)
+                .Select(a => a.Amount.div(singleCost[a.Key].Amount)
+                .floor())
+                .Min()
+                .abs();
         }
     }
 }

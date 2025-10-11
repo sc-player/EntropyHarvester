@@ -7,18 +7,23 @@ namespace EntropyHarvester.Pages.Saves;
 public partial class Saves : ContentPage
 {
 	public NewSaveModel Model { get; } = new NewSaveModel();
-
     public Saves()
 	{
 		InitializeComponent();
 		BindingContext = Model;
     }
 
-	private async void OnStartButtonClicked(object sender, EventArgs e)
+    protected override void OnAppearing()
+	{
+        SaveFileEntry.Focus();
+    }
+
+
+    private async void OnStartButtonClicked(object sender, EventArgs e)
 	{
 		if (!string.IsNullOrWhiteSpace(Model.SaveFileName))
 		{
-            await Shell.Current.GoToAsync($"///{nameof(MainPage)}", true);
+            await Shell.Current.GoToAsync($"///{nameof(MainPage)}", true, [.. new Dictionary<string, object>() { { "NewSave", Model.SaveFileName } }]);
         }
     }
 }

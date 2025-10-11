@@ -35,6 +35,10 @@ namespace EntropyHarvester.Code.Autobuyer
                 AutobuyerCreated = true;
                 TimeSinceLastBought = CalculateRate(state);
             }
+            else if (!AutobuyerEnabled)
+            {
+                TimeSinceLastBought = BigDouble.min(CalculateRate(state), TimeSinceLastBought);
+            }
             AutobuyerEnabled = !AutobuyerEnabled;
             return true;
         }
@@ -44,7 +48,7 @@ namespace EntropyHarvester.Code.Autobuyer
             TimeSinceLastBought += dt;                         
             if (AutobuyerCreated && AutobuyerEnabled)
             {
-                BigDouble times = TimeSinceLastBought / CalculateRate(state);
+                BigDouble times = (TimeSinceLastBought / CalculateRate(state)).floor();
                 if (times > 0 && state.Resources.CanSpendResources(CalculateCost(state)))
                 {
                     AmountToBuy.BulkBuy(state, times);

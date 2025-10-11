@@ -17,7 +17,8 @@
                 Style="{StaticResource Headline}"
                 SemanticProperties.HeadingLevel="Level1" />
             <Entry Text="{Binding SaveFileName}"
-                Placeholder="Name ..." />
+                   Placeholder="Name ..."
+                   x:Name="SaveFileEntry" />
             <Button
                 x:Name="StartButton"
                 Text="Start"
