@@ -1,32 +1,29 @@
 ﻿using EntropyHarvester.Code.Gamedata;
-using EntropyHarvester.Code.Prestige.ConcretePrestiges;
 using EntropyHarvester.Code.Resource;
 using EntropyHarvester.lib.BreakEternity;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Text.Json.Serialization;
-using System.Threading.Tasks;
+using EntropyHarvester.Pages.MainPage.Upgrades.Template;
+using EntropyHarvester.Pages.Models.ReusableControls;
+using Newtonsoft.Json;
 
-namespace EntropyHarvester.Code.Prestige
+namespace EntropyHarvester.Code.Prestige;
+
+public abstract partial class PrestigeAmount : GameAmount
 {
-    [JsonPolymorphic(TypeDiscriminatorPropertyName = "$type")]
-    [JsonDerivedType(typeof(CellTreePrestige), "CellTreePrestige")]
-    public abstract class PrestigeAmount : GameAmount
+
+    public override bool IsChildrenVisible => true;
+
+    public BigDouble TimeInPrestige { get; set; } = 0;
+    public abstract ResourceList GetPrestigeAmount(GameStateContainer state);
+    public abstract UpgradeTemplateModel GetUpgrades(GameStateContainer state, PrestigeTemplateModel prestige);
+
+    public void AddTime(double dt)
     {
-        public BigDouble TimeInPrestige { get; set; } = 0;
-        public abstract ResourceList GetPrestigeAmount(GameStateContainer state);
+        TimeInPrestige += BigDouble.fromDouble(dt);
+    }
 
-        internal void AddTime(double dt)
-        {
-            TimeInPrestige += BigDouble.fromDouble(dt);
-        }
-
-        internal void ActivatePrestige(GameStateContainer state)
-        {
-            state.Resources.SetAmount(GetPrestigeAmount(state));
-            TimeInPrestige = 0;
-        }
+    public void ActivatePrestige(GameStateContainer state)
+    {
+        state.Resources.SetAmount(GetPrestigeAmount(state));
+        TimeInPrestige = 0;
     }
 }

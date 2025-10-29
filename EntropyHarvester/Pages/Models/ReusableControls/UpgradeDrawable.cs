@@ -1,0 +1,53 @@
+﻿namespace EntropyHarvester.Pages.Models.ReusableControls;
+
+public class UpgradeDrawable(VisualElement source, Layout container) : IDrawable
+{
+    private const int LINE_MARGIN = 20;
+
+    private readonly VisualElement _source = source ?? throw new ArgumentNullException(nameof(source));
+    private readonly Layout _container = container ?? throw new ArgumentNullException(nameof(container));
+
+    public void Draw(ICanvas canvas, RectF dirtyRect)
+    {
+        if (_source.Width <= 0 || _source.Height <= 0 || _container.Children.Count == 0)
+        {
+            return;
+        }
+
+        canvas.StrokeColor = Colors.White;
+        canvas.StrokeSize = 10;
+
+        VisualElement relativeRoot = _source.Parent as VisualElement ?? _source;
+
+        Point sourceCenter = new (_source.X + _source.Width / 2.0, _source.Y + _source.Height);
+
+        canvas.DrawLine((float)sourceCenter.X, (float)sourceCenter.Y, (float)sourceCenter.X, (float)sourceCenter.Y + LINE_MARGIN);
+
+        IEnumerable<Point> centers = _container.Children
+            .OfType<VisualElement>()
+            .Where(c => c.Width > 0 & c.Height > 0 && c.IsVisible)
+            .Select(c => GetAbsoluteCenter(c, relativeRoot));
+
+        foreach (Point center in centers)
+        {
+            canvas.DrawLine((float)sourceCenter.X, (float)sourceCenter.Y + LINE_MARGIN, (float)center.X, (float)sourceCenter.Y + LINE_MARGIN);
+            canvas.DrawLine((float)center.X, (float)sourceCenter.Y + LINE_MARGIN, (float)center.X, (float)center.Y + LINE_MARGIN);
+        }
+    }
+
+    private static Point GetAbsoluteCenter(VisualElement view, VisualElement relativeTo)
+    {
+        double x = view.X;
+        double y = view.Y;
+        VisualElement? parent = view.Parent as VisualElement;
+
+        while (parent != null && parent != relativeTo)
+        {
+            x += parent.X;
+            y += parent.Y;
+            parent = parent.Parent as VisualElement;
+        }
+
+        return new (x + view.Width / 2.0, y - 10);
+    }
+}

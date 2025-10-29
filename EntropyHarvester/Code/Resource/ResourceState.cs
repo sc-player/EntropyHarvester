@@ -2,57 +2,53 @@
 using EntropyHarvester.Code.Interface;
 using EntropyHarvester.Code.Prestige;
 using EntropyHarvester.Code.Resource.ConcreteResources;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Text.Json.Serialization;
-using System.Threading.Tasks;
+using Newtonsoft.Json;
 
-namespace EntropyHarvester.Code.Resource
+
+namespace EntropyHarvester.Code.Resource;
+
+[method: JsonConstructor]
+[JsonObject]
+public partial class ResourceState(Dictionary<string, ResourceAmount>? ItemsSerialize = null) : GameState<ResourceAmount>(ItemsSerialize), ITickable
 {
-    [method: JsonConstructor]
-    public class ResourceState(Dictionary<string, ResourceAmount>? ItemsSerialize = null) : GameState<ResourceAmount>(ItemsSerialize), ITickable
+    [JsonIgnore]
+    public override Dictionary<string, ResourceAmount> BASE_ITEMS => new()
     {
-        [JsonIgnore]
-        public override Dictionary<string, ResourceAmount> BASE_ITEMS => new()
+        { EntropyAmount.KEY, new EntropyAmount(10) },
+        { SymbioteAmount.KEY, new SymbioteAmount() },
+    };
+
+    public ResourceList ToResourceList() => new (Items);
+
+    public string Display() => ToResourceList().Display();
+
+    public void Tick(GameStateContainer state, double dt)
+    {
+        foreach (ResourceAmount resource in this)
         {
-            { EntropyAmount.KEY, new EntropyAmount(10) },
-            { SymbioteAmount.KEY, new SymbioteAmount() },
-        };
-
-        public ResourceList ToResourceList() => new (Items);
-
-        public string Display() => ToResourceList().Display();
-
-        public void Tick(GameStateContainer state, double dt)
-        {
-            foreach (ResourceAmount resource in List())
-            {
-                resource.CalculateResourceGain(state, dt);
-                resource.CheckAmountEvents();
-            }
+            resource.CalculateResourceGain(state, dt);
+            resource.CheckAmountEvents();
         }
+    }
 
-        public void ChangeAmount(ResourceList amounts)
+    public void ChangeAmount(ResourceList amounts)
+    {
+        foreach(ResourceAmount r in amounts)
         {
-            foreach(ResourceAmount r in amounts)
-            {
-                Items[r.Key].ChangeAmount(r.Amount);
-            }
+            Items[r.Key].ChangeAmount(r.Amount);
         }
+    }
 
-        public bool CanSpendResources(ResourceList cost)
-        {
-            return !cost.Any(c => c.Amount.abs() > Items[c.Key].Amount);
-        }
+    public bool CanSpendResources(ResourceList cost)
+    {
+        return !cost.Any(c => c.Amount.abs() > Items[c.Key].Amount);
+    }
 
-        internal void SetAmount(ResourceList prestigeAmount)
+    public void SetAmount(ResourceList prestigeAmount)
+    {
+        foreach (ResourceAmount r in prestigeAmount)
         {
-            foreach (ResourceAmount r in prestigeAmount)
-            {
-                Items[r.Key].Set(r.Amount);
-            }
+            Items[r.Key].Set(r.Amount);
         }
     }
 }

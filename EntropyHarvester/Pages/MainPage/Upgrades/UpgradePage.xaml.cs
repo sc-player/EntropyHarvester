@@ -1,3 +1,5 @@
+using EntropyHarvester.Pages.MainPage.Upgrades.Template;
+
 namespace EntropyHarvester.Pages.MainPage.Upgrades;
 
 public partial class UpgradePage : ContentView

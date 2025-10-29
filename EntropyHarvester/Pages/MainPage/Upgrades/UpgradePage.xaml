@@ -5,38 +5,11 @@
              xmlns:template="clr-namespace:EntropyHarvester.Pages.MainPage.Upgrades.Template"
              x:Class="EntropyHarvester.Pages.MainPage.Upgrades.UpgradePage"
              x:DataType="model:UpgradePageModel">
-    
-    <FlexLayout VerticalOptions="Start"
-                HorizontalOptions="Fill"
-                Direction="Row"
-                Wrap="Wrap"
-                AlignContent="Start"
-                AlignItems="Start"
-                JustifyContent="Center"
-                Margin="5"
-                Padding="0"
-                BindableLayout.ItemsSource="{Binding EnabledUpgrades}">
-
-        <BindableLayout.ItemTemplate>
-            <DataTemplate x:DataType="template:UpgradeTemplate">
-                <Border Margin="5" Padding="10" WidthRequest="200" HeightRequest="200" BackgroundColor="{Binding BGColor}">
-                    <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="10" />
-                    </Border.StrokeShape>
-                    <Border.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding TapCommand}" />
-                    </Border.GestureRecognizers>
-                    <StackLayout VerticalOptions="Center" HorizontalOptions="Center">
-                        <Label Text="{Binding Name}" HorizontalTextAlignment="Center" />
-                        <Label Text="{Binding Description}"
-                       LineBreakMode="WordWrap"
-                       HorizontalTextAlignment="Center" />
-                        <Label Text="{Binding CostDisplay}"
-                       LineBreakMode="WordWrap"
-                       HorizontalTextAlignment="Center" />
-                    </StackLayout>
-                </Border>
+    <CollectionView x:Name="Prestiges" ItemsSource="{Binding EnabledTemplates}">
+        <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="template:UpgradeTemplateModel">
+                <template:PrestigePage Grid.Row="0" HorizontalOptions="Center" IsVisible="{Binding Enabled}"/>
             </DataTemplate>
-        </BindableLayout.ItemTemplate>
-    </FlexLayout>
+        </CollectionView.ItemTemplate>
+    </CollectionView>
 </ContentView>

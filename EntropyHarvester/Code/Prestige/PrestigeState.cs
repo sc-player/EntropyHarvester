@@ -1,26 +1,25 @@
-﻿using EntropyHarvester.Code.Autobuyer.ConcreteAutobuyers;
-using EntropyHarvester.Code.Gamedata;
+﻿using EntropyHarvester.Code.Gamedata;
 using EntropyHarvester.Code.Interface;
 using EntropyHarvester.Code.Prestige.ConcretePrestiges;
-using System.Text.Json.Serialization;
+using Newtonsoft.Json;
 
-namespace EntropyHarvester.Code.Prestige
+namespace EntropyHarvester.Code.Prestige;
+
+[method: JsonConstructor]
+[JsonObject]
+public partial class PrestigeState(Dictionary<string, PrestigeAmount>? ItemsSerialize = null) : GameState<PrestigeAmount>(ItemsSerialize), ITickable
 {
-    [method: JsonConstructor]
-    public class PrestigeState(Dictionary<string, PrestigeAmount>? ItemsSerialize = null) : GameState<PrestigeAmount>(ItemsSerialize), ITickable
+    [JsonIgnore]
+    public override Dictionary<string, PrestigeAmount> BASE_ITEMS => new()
     {
-        [JsonIgnore]
-        public override Dictionary<string, PrestigeAmount> BASE_ITEMS => new()
-        {
-            { CellTreePrestige.KEY, new CellTreePrestige() }
-        };
+        { CellTreePrestige.KEY, new CellTreePrestige() }
+    };
 
-        public void Tick(GameStateContainer state, double dt)
+    public void Tick(GameStateContainer state, double dt)
+    {
+        foreach(PrestigeAmount amount in this)
         {
-            foreach(PrestigeAmount amount in List())
-            {
-                amount.AddTime(dt);
-            }
+            amount.AddTime(dt);
         }
     }
 }

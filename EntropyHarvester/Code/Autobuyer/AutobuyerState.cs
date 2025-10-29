@@ -1,33 +1,25 @@
 ﻿using EntropyHarvester.Code.Autobuyer.ConcreteAutobuyers;
 using EntropyHarvester.Code.Gamedata;
 using EntropyHarvester.Code.Interface;
-using EntropyHarvester.Code.Resource.ConcreteResources;
-using EntropyHarvester.Code.Upgrade;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Resources;
-using System.Text;
-using System.Text.Json.Serialization;
-using System.Threading.Tasks;
+using Newtonsoft.Json;
 
-namespace EntropyHarvester.Code.Autobuyer
+namespace EntropyHarvester.Code.Autobuyer;
+
+[method: JsonConstructor]
+[JsonObject]
+public partial class AutobuyerState(Dictionary<string, AutobuyerAmount>? ItemsSerialize = null) : GameState<AutobuyerAmount>(ItemsSerialize), ITickable
 {
-    [method: JsonConstructor]
-    public class AutobuyerState(Dictionary<string, AutobuyerAmount>? ItemsSerialize = null) : GameState<AutobuyerAmount>(ItemsSerialize), ITickable
+    [JsonIgnore]
+    public override Dictionary<string, AutobuyerAmount> BASE_ITEMS => new ()
     {
-        [JsonIgnore]
-        public override Dictionary<string, AutobuyerAmount> BASE_ITEMS => new ()
-        {
-            { SymbioteAutobuyerAmount.KEY, new SymbioteAutobuyerAmount() }
-        };
+        { SymbioteAutobuyerAmount.KEY, new SymbioteAutobuyerAmount() }
+    };
 
-        public void Tick(GameStateContainer state, double dt)
+    public void Tick(GameStateContainer state, double dt)
+    {
+        foreach(AutobuyerAmount amount in this)
         {
-            foreach(AutobuyerAmount amount in List())
-            {
-                amount.AutoBuy(state, dt);
-            }
+            amount.AutoBuy(state, dt);
         }
     }
 }

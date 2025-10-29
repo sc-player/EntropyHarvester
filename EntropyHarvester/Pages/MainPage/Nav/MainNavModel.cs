@@ -9,7 +9,7 @@ public partial class MainNavModel : ObservableObject
 {
     public ObservableCollection<TabItem> Tabs =>
     [
-        new TabItem("Protean Life",GoToPrestige),
+        new TabItem("Protean Life", GoToPrestige),
         new TabItem("Instances", GoToLoadPage),
         new TabItem("Options", GoToOptionsPage),
         new TabItem("Exit", Exit)

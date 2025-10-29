@@ -1,40 +1,45 @@
-﻿using EntropyHarvester.Code.Autobuyer;
-using EntropyHarvester.Code.Autobuyer.ConcreteAutobuyers;
-using EntropyHarvester.Code.Gamedata;
-using EntropyHarvester.Code.Interface;
-using EntropyHarvester.Code.Resource;
-using EntropyHarvester.Code.Resource.ConcreteResources;
-using EntropyHarvester.Code.Upgrade;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Resources;
-using System.Text;
-using System.Text.Json.Serialization;
-using System.Threading.Tasks;
+﻿using System.Collections;
+using Newtonsoft.Json;
 
-namespace EntropyHarvester.Code.Gamedata
+namespace EntropyHarvester.Code.Gamedata;
+
+[method: JsonConstructor]
+public abstract class GameState<TAmount>(Dictionary<string, TAmount>? items) : IEnumerable<TAmount>, ICollection<TAmount> where TAmount : GameAmount
 {
-    [method: JsonConstructor]
-    public abstract class GameState<TAmount>(Dictionary<string, TAmount>? items) where TAmount : GameAmount
+    public Dictionary<string, TAmount> ItemsSerialize => Items;
+    [JsonIgnore]
+    protected Dictionary<string, TAmount> Items { get; set; } = items ?? [];
+    public TAmount this[string key] => Items[key];
+    
+    [JsonIgnore]
+    public abstract Dictionary<string, TAmount> BASE_ITEMS { get; }
+
+    public int Count => Items.Count;
+
+    public bool IsReadOnly => false;
+
+    public void Initialize()
     {
-        [JsonInclude]
-        public Dictionary<string, TAmount> ItemsSerialize => Items;
-        protected Dictionary<string, TAmount> Items { get; set; } = items ?? [];
-        public TAmount this[string key] => Items[key];
-        public virtual List<TAmount> List() => [.. Items.Values];
-
-        public abstract Dictionary<string, TAmount> BASE_ITEMS { get; }
-
-        public void Initialize()
+        foreach(TAmount amount in BASE_ITEMS.Values)
         {
-            foreach(TAmount amount in BASE_ITEMS.Values)
+            if(!Items.ContainsKey(amount.Key))
             {
-                if(!Items.ContainsKey(amount.Key))
-                {
-                    Items[amount.Key] = amount;
-                }
+                Add(amount);
             }
         }
     }
+
+    public IEnumerator<TAmount> GetEnumerator() => Items.Values.GetEnumerator();
+
+    IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+
+    public void Add(TAmount item) => Items[item.Key] = item;
+
+    public void Clear() => Items.Clear();
+
+    public bool Contains(TAmount item) => Items.ContainsKey(item.Key);
+
+    public void CopyTo(TAmount[] array, int arrayIndex) => Items.Values.CopyTo(array, arrayIndex);
+
+    public bool Remove(TAmount item) => Items.Remove(item.Key);
 }

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:model="clr-namespace:EntropyHarvester.Pages.MainPage.Upgrades.Template"
+             xmlns:cntrls="clr-namespace:EntropyHarvester.Pages.Models.ReusableControls"
+             x:Class="EntropyHarvester.Pages.MainPage.Upgrades.Template.UpgradeTemplate"
+             x:DataType="model:UpgradeTemplateModel">
+
+    <Grid RowDefinitions="Auto,*"
+          VerticalOptions="Fill"
+          HorizontalOptions="Fill"
+          Margin="5"
+          Padding="0">
+        <GraphicsView x:Name="ConnectionsView"
+                    Drawable="{x:Null}"
+                    HorizontalOptions="Fill"
+                    VerticalOptions="Fill"
+                    Grid.RowSpan="2"
+                    Grid.Row="0"
+                    InputTransparent="True" />
+        
+        <Border Grid.Row="0"
+                Margin="5,5,5,30" 
+                Padding="10" 
+                WidthRequest="150" 
+                HeightRequest="150" 
+                BackgroundColor="{Binding BGColor}"
+                x:Name="ParentNode">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="10" />
+            </Border.StrokeShape>
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding TapCommand}" />
+            </Border.GestureRecognizers>
+            <StackLayout VerticalOptions="Center" HorizontalOptions="Center">
+                <Label Text="{Binding Name}" HorizontalTextAlignment="Center" />
+                <Label Text="{Binding Description}" LineBreakMode="WordWrap" HorizontalTextAlignment="Center" />
+                <Label Text="{Binding CostDisplay}" LineBreakMode="WordWrap" HorizontalTextAlignment="Center" />
+            </StackLayout>
+        </Border>
+        
+        <Grid HorizontalOptions="Fill" Grid.Row="1">
+            <HorizontalStackLayout BindableLayout.ItemsSource="{Binding Children}" HorizontalOptions="Center" x:Name="ChildNodes">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="model:UpgradeTemplateModel">
+                        <Grid IsVisible="{Binding Enabled}">
+                            <model:UpgradeTemplate />
+                        </Grid>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </HorizontalStackLayout>
+        </Grid>
+    </Grid>
+</ContentView>

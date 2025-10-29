@@ -16,9 +16,9 @@ public partial class MainPageModel(MainNavModel nav, UpgradePageModel upg) : Obs
     private readonly UpgradePageModel _upgradeModel = upg;
     public UpgradePageModel UpgradeModel => _upgradeModel;
 
-    internal void UpdateModel(GameStateContainer state)
+    public void UpdateModel(GameStateContainer state)
     {
         ResourceDisplayString = state.Resources.Display();
-        UpgradeModel.UpdateUpgradeTemplates();
+        UpgradeModel.UpdateUpgradeTemplates(state);
     }
 }
