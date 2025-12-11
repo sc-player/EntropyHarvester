@@ -15,8 +15,9 @@ public partial class PrestigeTemplateModel : ObservableObject
     {
         Key = key;
         BaseUpgrade = state
-            .Prestiges[Key]
+            .Prestiges[Key] 
             .GetUpgrades(state, this);
+        BaseUpgrade.Enabled = true;
     }
 
     public void UpdateUpgradeTemplates()
@@ -25,10 +26,5 @@ public partial class PrestigeTemplateModel : ObservableObject
         {
             u.UpdateTemplateValues();
         }
-    }
-
-    internal void DisableUpgrade(string key)
-    {
-        BaseUpgrade.FirstOrDefault(u => u.Key == key)?.Enabled = false;
     }
 }

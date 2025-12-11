@@ -9,7 +9,7 @@
 
     <Grid ColumnDefinitions="180, *">
         <nav:MainNavBar Grid.Column="0" x:Name="Nav" />
-        <ScrollView Grid.Column="1">
+        <ScrollView Grid.Column="1" Orientation="Both">
             <VerticalStackLayout Margin="20">
                 <Label Text="{Binding ResourceDisplayString}"
                        Style="{StaticResource Headline}"

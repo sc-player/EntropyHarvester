@@ -27,7 +27,14 @@ public partial class UpgradeTemplateModel(GameAmount amount, GameStateContainer 
     [ObservableProperty]
     public partial UpgradeTemplateModel? NodeParent { get; set; }
 
-    public ObservableCollection<UpgradeTemplateModel> Children { get; } = [];
+    [ObservableProperty]
+    public partial UpgradeTemplateModel LeftBranch { get; set; }
+
+    [ObservableProperty]
+    public partial UpgradeTemplateModel ChildNode { get; set; }
+
+    [ObservableProperty]
+    public partial UpgradeTemplateModel RightBranch { get; set; }
 
     [ObservableProperty]
     public partial string CostDisplay { get; set; }
@@ -51,10 +58,7 @@ public partial class UpgradeTemplateModel(GameAmount amount, GameStateContainer 
     {
         if (_amount.ButtonClicked(_state))
         {
-            foreach (UpgradeTemplateModel node in Children)
-            {
-                node.Enabled = true;
-            }
+            EnableChildren();
         }
     }
 
@@ -64,19 +68,20 @@ public partial class UpgradeTemplateModel(GameAmount amount, GameStateContainer 
         CostDisplay = _amount.ShowCost() ? _amount.CalculateCost(_state)?.Display() ?? "" : "";
         if (_amount.IsChildrenVisible)
         {
-            foreach(UpgradeTemplateModel node in Children)
-            {
-                node.Enabled = true;
-            }
+            EnableChildren();
         }
     }
 
-    public UpgradeTemplateModel Add(UpgradeTemplateModel node)
+    private void EnableChildren()
     {
-        node.NodeParent = this;
-        Children.Add(node);
-        return node;
+        foreach (UpgradeTemplateModel node in GetChildren())
+        {
+            node.Enabled = true;
+        }
     }
+
+    private IEnumerable<UpgradeTemplateModel> GetChildren() => 
+        new List<UpgradeTemplateModel>() { LeftBranch, ChildNode, RightBranch }.Where(c => c is not null);
 
     public IEnumerator<UpgradeTemplateModel> GetEnumerator()
     {
@@ -87,7 +92,7 @@ public partial class UpgradeTemplateModel(GameAmount amount, GameStateContainer 
             UpgradeTemplateModel curr = stack.Pop();
             yield return curr;
 
-            foreach (UpgradeTemplateModel node in Enumerable.Reverse(curr.Children))
+            foreach (UpgradeTemplateModel node in curr.GetChildren())
             {
                 stack.Push(node);
             }

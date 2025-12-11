@@ -25,12 +25,16 @@ public class UpgradeDrawable(VisualElement source, Layout container) : IDrawable
 
         IEnumerable<Point> centers = _container.Children
             .OfType<VisualElement>()
-            .Where(c => c.Width > 0 & c.Height > 0 && c.IsVisible)
-            .Select(c => GetAbsoluteCenter(c, relativeRoot));
+            .Select(c => (c is LazyPresenter lp && lp.Content is VisualElement inner) ? inner : null)
+            .Where(v => v is not null && v.Width > 0 && v.Height > 0 && v.IsVisible)
+            .Select(v => GetAbsoluteCenter(v!, relativeRoot));
 
         foreach (Point center in centers)
         {
-            canvas.DrawLine((float)sourceCenter.X, (float)sourceCenter.Y + LINE_MARGIN, (float)center.X, (float)sourceCenter.Y + LINE_MARGIN);
+            if(sourceCenter.X != center.X)
+            {
+                canvas.DrawLine((float)sourceCenter.X, (float)sourceCenter.Y + LINE_MARGIN, (float)center.X, (float)sourceCenter.Y + LINE_MARGIN);
+            }
             canvas.DrawLine((float)center.X, (float)sourceCenter.Y + LINE_MARGIN, (float)center.X, (float)center.Y + LINE_MARGIN);
         }
     }
@@ -48,6 +52,6 @@ public class UpgradeDrawable(VisualElement source, Layout container) : IDrawable
             parent = parent.Parent as VisualElement;
         }
 
-        return new (x + view.Width / 2.0, y - 10);
+        return new (x + view.Width / 2.0, y);
     }
 }

@@ -12,6 +12,7 @@ public abstract class ResourceAmount(BigDouble amount = default) : GameAmount
 
     [JsonIgnore]
     protected abstract string DisplayNamePlural { get; }
+
     [JsonIgnore]
     public abstract double DecimalPlaces { get; }
 

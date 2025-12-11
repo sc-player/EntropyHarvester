@@ -11,19 +11,29 @@ namespace EntropyHarvester.Code.Prestige.ConcretePrestiges;
 
 public class CellTreePrestige : PrestigeAmount
 {
-    public override UpgradeTemplateModel GetUpgrades(GameStateContainer state, PrestigeTemplateModel prestige)
-    {
-        UpgradeTemplateModel root = new(state.GetGameAmountByKey(SymbioteAmount.KEY), state, prestige);
-            root.Add(new (state.GetGameAmountByKey(SymbioteAutobuyerAmount.KEY), state, prestige))
-                .Add(new (state.GetGameAmountByKey(SymbioteAutobuyerUpgradeAmount.KEY), state, prestige))
-                    .Add(new (state.GetGameAmountByKey(MetabolismUpgradeAmount.KEY), state, prestige))
-                        .Add(new (state.GetGameAmountByKey(BiologicalMembraneUpgradeAmount.KEY), state, prestige))
-                            .Add(new (state.GetGameAmountByKey(GeneticDriftUpgradeAmount.KEY), state, prestige))
-                                .Add(new (state.GetGameAmountByKey(PreviousGenerationsUpgradeAmount.KEY), state, prestige))
-                                    .Add(new (state.GetGameAmountByKey(AdvGeneticCodeUpgradeAmount.KEY), state, prestige))
-                                        .Add(new (state.GetGameAmountByKey(PunnetSquareUpgradeAmount.KEY), state, prestige));
-        return root;
-    }
+    public override UpgradeTemplateModel GetUpgrades(GameStateContainer state, PrestigeTemplateModel prestige) => 
+        new(state.GetGameAmountByKey(SymbioteAmount.KEY), state, prestige)
+        {
+            ChildNode = new(state.GetGameAmountByKey(SymbioteAutobuyerAmount.KEY), state, prestige)
+            {
+                ChildNode = new(state.GetGameAmountByKey(MetabolismUpgradeAmount.KEY), state, prestige)
+                {
+                    ChildNode = new(state.GetGameAmountByKey(BiologicalMembraneUpgradeAmount.KEY), state, prestige)
+                    {
+                        ChildNode = new(state.GetGameAmountByKey(GeneticDriftUpgradeAmount.KEY), state, prestige)
+                        {
+                            ChildNode = new(state.GetGameAmountByKey(PreviousGenerationsUpgradeAmount.KEY), state, prestige)
+                            {
+                                ChildNode = new(state.GetGameAmountByKey(AdvGeneticCodeUpgradeAmount.KEY), state, prestige)
+                                {
+                                    ChildNode = new(state.GetGameAmountByKey(PunnetSquareUpgradeAmount.KEY), state, prestige)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        };
 
     public static string KEY => "Cell Tree";
     public override string Key => KEY;

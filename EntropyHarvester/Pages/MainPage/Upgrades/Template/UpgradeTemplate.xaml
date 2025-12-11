@@ -1,31 +1,45 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              xmlns:model="clr-namespace:EntropyHarvester.Pages.MainPage.Upgrades.Template"
              xmlns:cntrls="clr-namespace:EntropyHarvester.Pages.Models.ReusableControls"
              x:Class="EntropyHarvester.Pages.MainPage.Upgrades.Template.UpgradeTemplate"
              x:DataType="model:UpgradeTemplateModel">
 
+    <ContentView.Resources>
+        <ResourceDictionary>
+            <DataTemplate x:Key="UpgradeTemplateSlot" x:DataType="model:UpgradeTemplateModel">
+                <model:UpgradeTemplate IsVisible="{Binding Enabled}" />
+            </DataTemplate>
+        </ResourceDictionary>
+    </ContentView.Resources>
+
     <Grid RowDefinitions="Auto,*"
+          ColumnDefinitions="Auto,*,Auto"
           VerticalOptions="Fill"
-          HorizontalOptions="Fill"
-          Margin="5"
-          Padding="0">
+          x:Name="UpgradeTemplateGrid">
+        
         <GraphicsView x:Name="ConnectionsView"
-                    Drawable="{x:Null}"
-                    HorizontalOptions="Fill"
-                    VerticalOptions="Fill"
-                    Grid.RowSpan="2"
-                    Grid.Row="0"
-                    InputTransparent="True" />
+                      Drawable="{x:Null}"
+                      HorizontalOptions="Fill"
+                      VerticalOptions="Fill"
+                      Grid.RowSpan="2"
+                      Grid.ColumnSpan="3"
+                      Grid.Row="0"
+                      Grid.Column="0"
+                      InputTransparent="True"
+                      ZIndex="0" />
         
         <Border Grid.Row="0"
-                Margin="5,5,5,30" 
-                Padding="10" 
-                WidthRequest="150" 
-                HeightRequest="150" 
+                Grid.Column="1"
+                Margin="0,0,0,30"
+                WidthRequest="150"
+                HeightRequest="150"
                 BackgroundColor="{Binding BGColor}"
-                x:Name="ParentNode">
+                x:Name="ParentNode"
+                HorizontalOptions="Center">
+
             <Border.StrokeShape>
                 <RoundRectangle CornerRadius="10" />
             </Border.StrokeShape>
@@ -39,16 +53,34 @@
             </StackLayout>
         </Border>
         
-        <Grid HorizontalOptions="Fill" Grid.Row="1">
-            <HorizontalStackLayout BindableLayout.ItemsSource="{Binding Children}" HorizontalOptions="Center" x:Name="ChildNodes">
-                <BindableLayout.ItemTemplate>
-                    <DataTemplate x:DataType="model:UpgradeTemplateModel">
-                        <Grid IsVisible="{Binding Enabled}">
-                            <model:UpgradeTemplate />
-                        </Grid>
-                    </DataTemplate>
-                </BindableLayout.ItemTemplate>
-            </HorizontalStackLayout>
+        <Grid x:Name="ChildNodes"
+              Grid.Column="0"
+              Grid.ColumnSpan="3"
+              HorizontalOptions="Fill"
+              VerticalOptions="Center"
+              ColumnDefinitions="*,Auto,*"
+              ColumnSpacing="0"
+              Grid.Row="1">
+
+            <cntrls:LazyPresenter Item="{Binding LeftBranch}" 
+                                  Template="{StaticResource UpgradeTemplateSlot}" 
+                                  HorizontalOptions="End"
+                                  Grid.Column="0"
+                                  Branch="Left"
+                                  x:Name="LeftPresenter" />
+            <cntrls:LazyPresenter Item="{Binding ChildNode}" 
+                                  Template="{StaticResource UpgradeTemplateSlot}" 
+                                  HorizontalOptions="Center" 
+                                  Grid.Column="1"
+                                  Branch="Center"
+                                  x:Name="CenterPresenter" />
+            <cntrls:LazyPresenter Item="{Binding RightBranch}" 
+                                  Template="{StaticResource UpgradeTemplateSlot}" 
+                                  HorizontalOptions="Start" 
+                                  Grid.Column="2"
+                                  Branch="Right"
+                                  x:Name="RightPresenter" />
+
         </Grid>
     </Grid>
 </ContentView>

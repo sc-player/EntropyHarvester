@@ -2,10 +2,24 @@
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:model="clr-namespace:EntropyHarvester.Pages.MainPage.Upgrades.Template"
+             xmlns:crtls="clr-namespace:EntropyHarvester.Pages.Models.ReusableControls"
              x:Class="EntropyHarvester.Pages.MainPage.Upgrades.Template.PrestigePage"
              x:DataType="model:PrestigeTemplateModel">
-    <Grid RowDefinitions="*,Auto">
-        <model:UpgradeTemplate BindingContext="{Binding BaseUpgrade}"/>
+    <ContentView.Resources>
+        <ResourceDictionary>
+            <DataTemplate x:Key="UpgradeTemplateSlot" x:DataType="model:UpgradeTemplateModel">
+                <model:UpgradeTemplate IsVisible="{Binding Enabled}" />
+            </DataTemplate>
+        </ResourceDictionary>
+    </ContentView.Resources>
+
+    <Grid RowDefinitions="*,Auto" HorizontalOptions="Fill">
+        <crtls:LazyPresenter Item="{Binding BaseUpgrade}"
+                             Template="{StaticResource UpgradeTemplateSlot}" 
+                             HorizontalOptions="Center" 
+                             Grid.Row="0"
+                             Branch="Center"
+                             x:Name="CenterPresenter" />
         <BoxView x:Name="BottomBorder" HeightRequest="1" HorizontalOptions="Fill" Grid.Row="1"/>
     </Grid>
 </ContentView>
