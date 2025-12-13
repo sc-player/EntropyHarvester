@@ -19,16 +19,18 @@ public class EntropyAmount(BigDouble amount = default) : ResourceAmount(amount)
     {
         BigDouble multiplier = (state.Upgrades[MetabolismUpgradeAmount.KEY].GetMultiplier(state) *
             state.Upgrades[BiologicalMembraneUpgradeAmount.KEY].GetMultiplier(state) *
-            state.Upgrades[GeneticDriftUpgradeAmount.KEY].GetMultiplier(state)
+            state.Upgrades[GeneticDriftUpgradeAmount.KEY].GetMultiplier(state) *
+            state.Upgrades[EpigeneticModificationUpgradeAmount.KEY].GetMultiplier(state)
             ).pow(state.Upgrades[PunnetSquareUpgradeAmount.KEY].GetMultiplier(state));
-        Amount += state.Resources[SymbioteAmount.KEY].Amount * 
+        Amount += state.Resources[SymbioteAmount.KEY].Amount *
             multiplier *
             dt;
     }
 
-    public override void CheckAmountEvents()
+    public override void Set(BigDouble amount, GameStateContainer state)
     {
-        
+        state.Resources[HarvestedEntropyAmount.KEY].Add(Amount);
+        base.Set(amount, state);
     }
 
     protected override ResourceList CalculateResourceBought(GameStateContainer state)

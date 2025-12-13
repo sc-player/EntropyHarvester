@@ -15,7 +15,7 @@ public class GeneticDriftUpgradeAmount() : UpgradeAmount
     public override string Key => KEY;
     public override string Description => "Increase Entropy Gain Based on time since last cell tree reset";
 
-    private PrestigeAmount _prestige = new CellTreePrestige();
+    private PrestigeAmount? _prestige;
     [JsonIgnore]
     public override PrestigeAmount? Prestige => _prestige;
 
@@ -34,11 +34,7 @@ public class GeneticDriftUpgradeAmount() : UpgradeAmount
 
     public override BigDouble GetMultiplier(GameStateContainer state)
     {
-        if(Level <= 0)
-        {
-            return BigDouble.fromDouble(1);
-        }
         BigDouble time = state.Prestiges[CellTreePrestige.KEY].TimeInPrestige;
-        return time > 0 ? BigDouble.fromDouble(1) + (time / time.pow(BigDouble.fromDouble(1) / (BigDouble.fromDouble(1) + Level))).div(BigDouble.fromDouble(10)) : 1;
+        return time > 0 || Level <= 0 ? BigDouble.fromDouble(1) + (time / time.pow(BigDouble.fromDouble(1) / (BigDouble.fromDouble(1) + Level))).div(BigDouble.fromDouble(10)) : BigDouble.fromDouble(1);
     }
 }

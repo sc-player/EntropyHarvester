@@ -15,6 +15,7 @@ public partial class ResourceState(Dictionary<string, ResourceAmount>? ItemsSeri
     public override Dictionary<string, ResourceAmount> BASE_ITEMS => new()
     {
         { EntropyAmount.KEY, new EntropyAmount(10) },
+        { HarvestedEntropyAmount.KEY, new HarvestedEntropyAmount() },
         { SymbioteAmount.KEY, new SymbioteAmount() },
     };
 
@@ -27,7 +28,6 @@ public partial class ResourceState(Dictionary<string, ResourceAmount>? ItemsSeri
         foreach (ResourceAmount resource in this)
         {
             resource.CalculateResourceGain(state, dt);
-            resource.CheckAmountEvents();
         }
     }
 
@@ -44,11 +44,11 @@ public partial class ResourceState(Dictionary<string, ResourceAmount>? ItemsSeri
         return !cost.Any(c => c.Amount.abs() > Items[c.Key].Amount);
     }
 
-    public void SetAmount(ResourceList prestigeAmount)
+    public void SetAmount(ResourceList prestigeAmount, GameStateContainer state)
     {
         foreach (ResourceAmount r in prestigeAmount)
         {
-            Items[r.Key].Set(r.Amount);
+            Items[r.Key].Set(r.Amount, state);
         }
     }
 }

@@ -16,7 +16,7 @@ public class MetabolismUpgradeAmount : UpgradeAmount
     public override string Key => KEY;
     public override string Description => "Increase symbiote entropy production based on bought upgrades";
 
-    private PrestigeAmount _prestige = new CellTreePrestige();
+    private PrestigeAmount? _prestige;
     [JsonIgnore]
     public override PrestigeAmount? Prestige => _prestige;
 
@@ -33,7 +33,8 @@ public class MetabolismUpgradeAmount : UpgradeAmount
         _prestige = state.Prestiges[CellTreePrestige.KEY];
     }
 
-    public override ResourceList CalculateCost(GameStateContainer state) => new(new Dictionary<string, ResourceAmount>()
+    public override ResourceList CalculateCost(GameStateContainer state) => 
+        new(new Dictionary<string, ResourceAmount>()
         {
             { EntropyAmount.KEY, new EntropyAmount(-5000) }
         });

@@ -1,0 +1,38 @@
+﻿using EntropyHarvester.Code.Gamedata;
+using EntropyHarvester.Code.Prestige;
+using EntropyHarvester.Code.Prestige.ConcretePrestiges;
+using EntropyHarvester.Code.Resource;
+using EntropyHarvester.Code.Resource.ConcreteResources;
+using EntropyHarvester.lib.BreakEternity;
+using Newtonsoft.Json;
+
+namespace EntropyHarvester.Code.Upgrade.ConcreteUpgrade;
+
+public class GeneticArmsRaceUgradeAmount : UpgradeAmount
+{
+    public const string KEY = "Genetic Arms Race";
+    public override string Name => KEY;
+    public override string Key => KEY;
+    public override string Description => "Lifetime entropy improves Previous Generations";
+
+    private PrestigeAmount? _prestige;
+    [JsonIgnore]
+    public override PrestigeAmount? Prestige => _prestige;
+
+    public GeneticArmsRaceUgradeAmount()
+    {
+        MaxLevel = 1;
+    }
+
+    public override void InitGameState(GameStateContainer state)
+    {
+        _prestige = state.Prestiges[CellTreePrestige.KEY];
+    }
+
+    public override ResourceList CalculateCost(GameStateContainer state) => new(new Dictionary<string, ResourceAmount>()
+        {
+            { EntropyAmount.KEY, new EntropyAmount(BigDouble.fromDouble(1e20)) }
+        });
+
+    public override BigDouble GetMultiplier(GameStateContainer state) => BigDouble.dOne;
+}

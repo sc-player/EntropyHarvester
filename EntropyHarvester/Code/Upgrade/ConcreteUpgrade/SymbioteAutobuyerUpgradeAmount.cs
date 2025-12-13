@@ -30,7 +30,8 @@ public class SymbioteAutobuyerUpgradeAmount : UpgradeAmount
         _prestige = state.Prestiges[CellTreePrestige.KEY];
     }
 
-    public override ResourceList CalculateCost(GameStateContainer state) => new(new Dictionary<string, ResourceAmount>()
+    public override ResourceList CalculateCost(GameStateContainer state) => 
+        new(new Dictionary<string, ResourceAmount>()
         {
             { EntropyAmount.KEY, new EntropyAmount(-1000).Multiplier(BigDouble.fromDouble(10).pow(Level)) }
         });

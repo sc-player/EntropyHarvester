@@ -15,7 +15,7 @@ public class BiologicalMembraneUpgradeAmount : UpgradeAmount
     public override string Key => KEY;
     public override string Description => "Double Symbiote Entropy Production";
 
-    private PrestigeAmount _prestige = new CellTreePrestige();
+    private PrestigeAmount? _prestige;
     [JsonIgnore]
     public override PrestigeAmount? Prestige => _prestige;
 

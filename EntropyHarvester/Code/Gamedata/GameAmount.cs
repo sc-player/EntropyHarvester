@@ -17,6 +17,8 @@ public abstract class GameAmount
     [JsonIgnore]
     public virtual PrestigeAmount? Prestige { get; }
 
+    public virtual bool IsVisible { get; set; } = true;
+
     [JsonIgnore]
     public abstract bool IsChildrenVisible { get; }
 

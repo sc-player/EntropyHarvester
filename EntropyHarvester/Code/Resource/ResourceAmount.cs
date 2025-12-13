@@ -20,7 +20,12 @@ public abstract class ResourceAmount(BigDouble amount = default) : GameAmount
 
     public abstract void CalculateResourceGain(GameStateContainer state, double dt);
 
-    public void Set(BigDouble amount) => Amount = amount;
+    public virtual void Set(BigDouble amount, GameStateContainer state) => Amount = amount;
+
+    public void Add(BigDouble amount)
+    {
+        Amount += amount;
+    }
 
     public ResourceAmount ChangeAmount(BigDouble amount)
     {
@@ -34,7 +39,7 @@ public abstract class ResourceAmount(BigDouble amount = default) : GameAmount
         return this;
     }
 
-    public string Display() => Amount == BigDouble.dZero ? "" : Amount.abs().toStringWithdecPlaces(DecimalPlaces) + " " + (Amount.abs() == 1 ? Name : DisplayNamePlural);
+    public string Display() => Amount.abs().toStringWithdecPlaces(DecimalPlaces) + " " + (Amount.abs() == 1 ? Name : DisplayNamePlural);
 
     public override bool ButtonClicked(GameStateContainer state)
     {
@@ -54,7 +59,6 @@ public abstract class ResourceAmount(BigDouble amount = default) : GameAmount
     }
 
     protected abstract ResourceList CalculateResourceBought(GameStateContainer state);
-    public virtual void CheckAmountEvents() { }
 
     public override UpgradeTemplateModel.UpgradeState GetUpgradeBGState(GameStateContainer state) => 
         state.Resources.CanSpendResources(CalculateCost(state)) ? UpgradeTemplateModel.UpgradeState.CanAfford : UpgradeTemplateModel.UpgradeState.CantAfford;
@@ -63,6 +67,7 @@ public abstract class ResourceAmount(BigDouble amount = default) : GameAmount
     {
         EntropyAmount.KEY => new EntropyAmount(amount),
         SymbioteAmount.KEY => new SymbioteAmount(amount),
+        HarvestedEntropyAmount.KEY => new HarvestedEntropyAmount(amount),
         _ => throw new ArgumentOutOfRangeException(nameof(key)),
     };
 }

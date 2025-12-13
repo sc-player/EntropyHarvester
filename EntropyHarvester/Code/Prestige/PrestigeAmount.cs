@@ -23,7 +23,7 @@ public abstract partial class PrestigeAmount : GameAmount
 
     public void ActivatePrestige(GameStateContainer state)
     {
-        state.Resources.SetAmount(GetPrestigeAmount(state));
+        state.Resources.SetAmount(GetPrestigeAmount(state), state);
         TimeInPrestige = 0;
     }
 }

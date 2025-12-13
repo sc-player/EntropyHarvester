@@ -29,7 +29,8 @@ public class PunnetSquareUpgradeAmount : UpgradeAmount
         _prestige = state.Prestiges[CellTreePrestige.KEY];
     }
 
-    public override ResourceList CalculateCost(GameStateContainer state) => new(new Dictionary<string, ResourceAmount>()
+    public override ResourceList CalculateCost(GameStateContainer state) => 
+        new(new Dictionary<string, ResourceAmount>()
         {
             { EntropyAmount.KEY, new EntropyAmount(BigDouble.fromDouble(1e15)) }
         });

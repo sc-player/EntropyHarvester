@@ -16,6 +16,7 @@ public class PreviousGenerationsUpgradeAmount : UpgradeAmount
     public override string Description => "Start with symbiotes";
 
     private PrestigeAmount? _prestige;
+
     [JsonIgnore]
     public override PrestigeAmount? Prestige => _prestige;
 
@@ -29,10 +30,13 @@ public class PreviousGenerationsUpgradeAmount : UpgradeAmount
         _prestige = state.Prestiges[CellTreePrestige.KEY];
     }
 
-    public override ResourceList CalculateCost(GameStateContainer state) => new(new Dictionary<string, ResourceAmount>()
+    public override ResourceList CalculateCost(GameStateContainer state) => 
+        new(new Dictionary<string, ResourceAmount>()
         {
             { EntropyAmount.KEY, new EntropyAmount(BigDouble.fromDouble(3e6)) }
         });
 
-    public override BigDouble GetMultiplier(GameStateContainer state) => BigDouble.fromDouble(10);
+    public override BigDouble GetMultiplier(GameStateContainer state) => BigDouble.fromDouble(10) * (BigDouble.dOne + ( 
+        state.Upgrades[GeneticArmsRaceUgradeAmount.KEY].LevelMaxed ?
+            state.Resources[HarvestedEntropyAmount.KEY].Amount.log(BigDouble.fromDouble(5)) * BigDouble.fromBigDouble(10) : BigDouble.dZero));
 }

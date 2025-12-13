@@ -21,13 +21,16 @@ public class UpgradeDrawable(VisualElement source, Layout container) : IDrawable
 
         Point sourceCenter = new (_source.X + _source.Width / 2.0, _source.Y + _source.Height);
 
-        canvas.DrawLine((float)sourceCenter.X, (float)sourceCenter.Y, (float)sourceCenter.X, (float)sourceCenter.Y + LINE_MARGIN);
-
         IEnumerable<Point> centers = _container.Children
             .OfType<VisualElement>()
-            .Select(c => (c is LazyPresenter lp && lp.Content is VisualElement inner) ? inner : null)
+            .Select(c => (c is LazyPresenter lp && lp.Content is VisualElement inner && lp.IsVisible) ? inner : null)
             .Where(v => v is not null && v.Width > 0 && v.Height > 0 && v.IsVisible)
             .Select(v => GetAbsoluteCenter(v!, relativeRoot));
+
+        if (centers.Any())
+        {
+            canvas.DrawLine((float)sourceCenter.X, (float)sourceCenter.Y, (float)sourceCenter.X, (float)sourceCenter.Y + LINE_MARGIN);
+        }
 
         foreach (Point center in centers)
         {
