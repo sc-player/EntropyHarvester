@@ -19,21 +19,13 @@ public class BiologicalMembraneUpgradeAmount : UpgradeAmount
     [JsonIgnore]
     public override PrestigeAmount? Prestige => _prestige;
 
-    public override void InitGameState(GameStateContainer state)
-    {
-        _prestige = state.Prestiges[CellTreePrestige.KEY];
-    }
+    public override void InitGameState(GameStateContainer state) => _prestige = state.Prestiges[CellTreePrestige.KEY];
 
-    public override ResourceList CalculateCost(GameStateContainer state)
-    {
-        return new(new Dictionary<string, ResourceAmount>()
+    public override ResourceList CalculateCost(GameStateContainer state) => 
+        new(new Dictionary<string, ResourceAmount>()
         {
-            { EntropyAmount.KEY, new EntropyAmount(BigDouble.fromDouble(1.5e4)).Multiplier(BigDouble.fromDouble(20).pow(Level)) }
+            { EntropyAmount.KEY, new EntropyAmount(BigDouble.fromDouble(1e3)).Multiplier(BigDouble.fromDouble(10).pow(Level)) }
         });
-    }
 
-    public override BigDouble GetMultiplier(GameStateContainer state)
-    {
-        return Math.Pow(2, Level);
-    }
+    public override BigDouble GetMultiplier(GameStateContainer state) => Math.Pow(2, Level);
 }

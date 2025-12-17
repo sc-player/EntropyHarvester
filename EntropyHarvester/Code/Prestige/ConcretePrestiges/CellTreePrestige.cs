@@ -17,11 +17,11 @@ public class CellTreePrestige : PrestigeAmount
         {
             ChildNode = new(state.GetGameAmountByKey(SymbioteAutobuyerAmount.KEY), state, prestige)
             {
-                ChildNode = new(state.GetGameAmountByKey(SymbioteAutobuyerUpgradeAmount.KEY), state, prestige)
+                ChildNode = new(state.GetGameAmountByKey(BiologicalMembraneUpgradeAmount.KEY), state, prestige)
                 {
                     ChildNode = new(state.GetGameAmountByKey(MetabolismUpgradeAmount.KEY), state, prestige)
                     {
-                        ChildNode = new(state.GetGameAmountByKey(BiologicalMembraneUpgradeAmount.KEY), state, prestige)
+                        ChildNode = new(state.GetGameAmountByKey(SymbioteAutobuyerUpgradeAmount.KEY), state, prestige)
                         {
                             ChildNode = new(state.GetGameAmountByKey(GeneticDriftUpgradeAmount.KEY), state, prestige)
                             {
