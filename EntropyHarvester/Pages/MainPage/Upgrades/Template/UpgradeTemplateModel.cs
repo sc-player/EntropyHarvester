@@ -1,5 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using EntropyHarvester.Code.Gamedata;
+using EntropyHarvester.Code.Upgrade;
+using EntropyHarvester.lib.BreakEternity;
 using System.Collections;
 using System.Collections.ObjectModel;
 
@@ -45,6 +47,16 @@ public partial class UpgradeTemplateModel(GameAmount amount, GameStateContainer 
 
     private readonly GameAmount _amount = amount;
     private readonly GameStateContainer _state = state;
+
+    public BigDouble Level => (_amount as UpgradeAmount)?.Level ?? BigDouble.dOne;
+    public bool ShowLevel
+    {
+        get
+        {
+            UpgradeAmount? amt = _amount as UpgradeAmount;
+            return amt is not null && !amt.LevelMaxed && amt.Level > 0;
+        }
+    }
 
     public string Key => _amount.Key;
     public string Name => _amount.Name;

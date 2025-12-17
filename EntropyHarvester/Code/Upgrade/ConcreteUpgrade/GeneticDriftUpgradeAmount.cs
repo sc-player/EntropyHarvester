@@ -8,7 +8,7 @@ using Newtonsoft.Json;
 
 namespace EntropyHarvester.Code.Upgrade.ConcreteUpgrade;
 
-public class GeneticDriftUpgradeAmount() : UpgradeAmount
+public class GeneticDriftUpgradeAmount : UpgradeAmount
 {
     public const string KEY = "Genetic Drift";
     public override string Name => KEY;
@@ -18,6 +18,11 @@ public class GeneticDriftUpgradeAmount() : UpgradeAmount
     private PrestigeAmount? _prestige;
     [JsonIgnore]
     public override PrestigeAmount? Prestige => _prestige;
+
+    public GeneticDriftUpgradeAmount()
+    {
+        MaxLevel = -1;
+    }
 
     public override void InitGameState(GameStateContainer state)
     {

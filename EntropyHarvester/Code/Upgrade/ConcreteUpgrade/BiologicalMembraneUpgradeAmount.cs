@@ -19,6 +19,11 @@ public class BiologicalMembraneUpgradeAmount : UpgradeAmount
     [JsonIgnore]
     public override PrestigeAmount? Prestige => _prestige;
 
+    public BiologicalMembraneUpgradeAmount() 
+    { 
+        MaxLevel = -1;
+    }
+
     public override void InitGameState(GameStateContainer state) => _prestige = state.Prestiges[CellTreePrestige.KEY];
 
     public override ResourceList CalculateCost(GameStateContainer state) => 

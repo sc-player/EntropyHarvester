@@ -4,6 +4,7 @@ using EntropyHarvester.Code.Resource;
 using EntropyHarvester.Code.Resource.ConcreteResources;
 using EntropyHarvester.Code.Upgrade;
 using EntropyHarvester.Code.Upgrade.ConcreteUpgrade;
+using EntropyHarvester.lib.BreakEternity;
 using EntropyHarvester.Pages.MainPage.Upgrades.Template;
 using EntropyHarvester.Pages.Models.ReusableControls;
 using Newtonsoft.Json;
@@ -63,4 +64,9 @@ public class CellTreePrestige : PrestigeAmount
     }
 
     public override UpgradeTemplateModel.UpgradeState GetUpgradeBGState(GameStateContainer state) => throw new NotImplementedException();
+
+    public override BigDouble GetCurrentMaxLevel(GameStateContainer state)
+    {
+        return BigDouble.dOne;
+    }
 }

@@ -19,6 +19,11 @@ public class EpigeneticModificationUpgradeAmount : UpgradeAmount
     [JsonIgnore]
     public override PrestigeAmount? Prestige => _prestige;
 
+    public EpigeneticModificationUpgradeAmount()
+    {
+        MaxLevel = -1;
+    }
+
     public override void InitGameState(GameStateContainer state)
     {
         _prestige = state.Prestiges[CellTreePrestige.KEY];

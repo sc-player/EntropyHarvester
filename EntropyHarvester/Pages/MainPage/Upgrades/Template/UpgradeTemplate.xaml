@@ -46,11 +46,27 @@
             <Border.GestureRecognizers>
                 <TapGestureRecognizer Command="{Binding TapCommand}" />
             </Border.GestureRecognizers>
+            <Grid>
             <StackLayout VerticalOptions="Center" HorizontalOptions="Center">
                 <Label Text="{Binding Name}" HorizontalTextAlignment="Center" />
                 <Label Text="{Binding Description}" LineBreakMode="WordWrap" HorizontalTextAlignment="Center" />
                 <Label Text="{Binding CostDisplay}" LineBreakMode="WordWrap" HorizontalTextAlignment="Center" />
             </StackLayout>
+                <Border BackgroundColor="Black"
+                    WidthRequest="22"
+                    HeightRequest="22"
+                    StrokeShape="RoundRectangle 40"
+                    HorizontalOptions="End"
+                    VerticalOptions="End"
+                    Margin="6"
+                    IsVisible="{Binding ShowLevel}">
+                    <Label Text="{Binding Level}"
+                       FontSize="12"
+                       TextColor="White"
+                       HorizontalTextAlignment="Center"
+                       VerticalTextAlignment="Center" />
+                </Border>
+            </Grid>
         </Border>
         
         <Grid x:Name="ChildNodes"
