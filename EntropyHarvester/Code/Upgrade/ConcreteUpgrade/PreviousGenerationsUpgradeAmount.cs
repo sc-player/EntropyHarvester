@@ -20,15 +20,9 @@ public class PreviousGenerationsUpgradeAmount : UpgradeAmount
     [JsonIgnore]
     public override PrestigeAmount? Prestige => _prestige;
 
-    public PreviousGenerationsUpgradeAmount()
-    {
-        MaxLevel = 1;
-    }
+    public override void InitGameState(GameStateContainer state) => _prestige = state.Prestiges[CellTreePrestige.KEY];
 
-    public override void InitGameState(GameStateContainer state)
-    {
-        _prestige = state.Prestiges[CellTreePrestige.KEY];
-    }
+    public override BigDouble GetMaxLevel(GameStateContainer state) => BigDouble.fromDouble(1);
 
     public override ResourceList CalculateCost(GameStateContainer state) => 
         new(new Dictionary<string, ResourceAmount>()
@@ -37,6 +31,6 @@ public class PreviousGenerationsUpgradeAmount : UpgradeAmount
         });
 
     public override BigDouble GetMultiplier(GameStateContainer state) => BigDouble.fromDouble(10) * (BigDouble.dOne + ( 
-        state.Upgrades[GeneticArmsRaceUgradeAmount.KEY].LevelMaxed ?
+        state.Upgrades[GeneticArmsRaceUgradeAmount.KEY].IsMaxLevel(state) ?
             state.Resources[HarvestedEntropyAmount.KEY].Amount.log(BigDouble.fromDouble(5)) * BigDouble.fromBigDouble(10) : BigDouble.dZero));
 }

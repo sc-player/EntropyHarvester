@@ -19,15 +19,10 @@ public class GeneticArmsRaceUgradeAmount : UpgradeAmount
     [JsonIgnore]
     public override PrestigeAmount? Prestige => _prestige;
 
-    public GeneticArmsRaceUgradeAmount()
-    {
-        MaxLevel = 1;
-    }
-
-    public override void InitGameState(GameStateContainer state)
-    {
+    public override void InitGameState(GameStateContainer state) => 
         _prestige = state.Prestiges[CellTreePrestige.KEY];
-    }
+
+    public override BigDouble GetMaxLevel(GameStateContainer state) => BigDouble.fromDouble(1);
 
     public override ResourceList CalculateCost(GameStateContainer state) => new(new Dictionary<string, ResourceAmount>()
         {

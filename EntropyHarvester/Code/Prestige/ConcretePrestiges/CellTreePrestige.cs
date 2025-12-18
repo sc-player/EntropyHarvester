@@ -35,6 +35,9 @@ public class CellTreePrestige : PrestigeAmount
                                             ChildNode = new(state.GetGameAmountByKey(GeneticArmsRaceUgradeAmount.KEY), state, prestige)
                                             {
                                                 ChildNode = new(state.GetGameAmountByKey(EpigeneticModificationUpgradeAmount.KEY), state, prestige)
+                                                {
+                                                    ChildNode = new(state.GetGameAmountByKey(PuncuatedEquilibriumUpgradeAmount.KEY), state, prestige)
+                                                }
                                             }
                                         }
                                     }
@@ -64,9 +67,4 @@ public class CellTreePrestige : PrestigeAmount
     }
 
     public override UpgradeTemplateModel.UpgradeState GetUpgradeBGState(GameStateContainer state) => throw new NotImplementedException();
-
-    public override BigDouble GetCurrentMaxLevel(GameStateContainer state)
-    {
-        return BigDouble.dOne;
-    }
 }

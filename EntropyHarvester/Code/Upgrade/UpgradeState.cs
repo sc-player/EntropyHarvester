@@ -20,5 +20,6 @@ public partial class UpgradeState(Dictionary<string, UpgradeAmount>? ItemsSerial
         { PunnetSquareUpgradeAmount.KEY, new PunnetSquareUpgradeAmount() },
         { GeneticArmsRaceUgradeAmount.KEY, new GeneticArmsRaceUgradeAmount() },
         { EpigeneticModificationUpgradeAmount.KEY, new EpigeneticModificationUpgradeAmount() },
+        { PuncuatedEquilibriumUpgradeAmount.KEY, new PuncuatedEquilibriumUpgradeAmount() },
     };
 }

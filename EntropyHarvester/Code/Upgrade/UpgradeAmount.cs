@@ -8,18 +8,14 @@ namespace EntropyHarvester.Code.Upgrade;
 public abstract class UpgradeAmount : GameAmount
 {
     public int Level { get; set; }
-    public int MaxLevel { get; set; }
-
-    [JsonIgnore]
-    public bool LevelMaxed => MaxLevel > 0 && Level >= MaxLevel;
 
     public override bool IsChildrenVisible => Level > 0;
 
-    public override bool ShowCost() => !LevelMaxed;
+    public override bool ShowCost(GameStateContainer state) => !IsMaxLevel(state);
 
     public override bool ButtonClicked(GameStateContainer state)
     {
-        if (LevelMaxed || !base.ButtonClicked(state))
+        if (IsMaxLevel(state) || !base.ButtonClicked(state))
         {
             return false;
         }
@@ -27,9 +23,19 @@ public abstract class UpgradeAmount : GameAmount
         return true;
     }
 
+    public virtual bool IsMaxLevel(GameStateContainer state)
+    {
+        return Level >= GetMaxLevel(state);
+    }
+
+    public virtual BigDouble GetMaxLevel(GameStateContainer state)
+    {
+        return BigDouble.dInf;
+    }
+
     public abstract BigDouble GetMultiplier(GameStateContainer state);
 
     public override UpgradeTemplateModel.UpgradeState GetUpgradeBGState(GameStateContainer state) => 
-        LevelMaxed ? UpgradeTemplateModel.UpgradeState.MaxLevel :
+        IsMaxLevel(state) ? UpgradeTemplateModel.UpgradeState.MaxLevel :
             (state.Resources.CanSpendResources(CalculateCost(state)) ? UpgradeTemplateModel.UpgradeState.CanAfford : UpgradeTemplateModel.UpgradeState.CantAfford);
 }

@@ -19,15 +19,9 @@ public class PunnetSquareUpgradeAmount : UpgradeAmount
     [JsonIgnore]
     public override PrestigeAmount? Prestige => _prestige;
 
-    public PunnetSquareUpgradeAmount()
-    {
-        MaxLevel = 1;
-    }
+    public override void InitGameState(GameStateContainer state) => _prestige = state.Prestiges[CellTreePrestige.KEY];
 
-    public override void InitGameState(GameStateContainer state)
-    {
-        _prestige = state.Prestiges[CellTreePrestige.KEY];
-    }
+    public override BigDouble GetMaxLevel(GameStateContainer state) => BigDouble.fromDouble(1);
 
     public override ResourceList CalculateCost(GameStateContainer state) => 
         new(new Dictionary<string, ResourceAmount>()

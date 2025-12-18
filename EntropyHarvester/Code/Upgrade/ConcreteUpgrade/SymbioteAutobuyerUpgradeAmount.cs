@@ -20,15 +20,12 @@ public class SymbioteAutobuyerUpgradeAmount : UpgradeAmount
     [JsonIgnore]
     public override PrestigeAmount? Prestige => _prestige;
 
-    public SymbioteAutobuyerUpgradeAmount()
-    {
-        MaxLevel = -1;
-    }
+    public override void InitGameState(GameStateContainer state) => _prestige = state.Prestiges[CellTreePrestige.KEY];
 
-    public override void InitGameState(GameStateContainer state)
-    {
-        _prestige = state.Prestiges[CellTreePrestige.KEY];
-    }
+    public override BigDouble GetMaxLevel(GameStateContainer state) =>
+        state.Upgrades[PuncuatedEquilibriumUpgradeAmount.KEY].Level > 0 ?
+            BigDouble.dInf :
+            BigDouble.fromDouble(25);
 
     public override ResourceList CalculateCost(GameStateContainer state) => 
         new(new Dictionary<string, ResourceAmount>()

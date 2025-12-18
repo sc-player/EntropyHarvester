@@ -20,17 +20,12 @@ public class MetabolismUpgradeAmount : UpgradeAmount
     [JsonIgnore]
     public override PrestigeAmount? Prestige => _prestige;
 
-    private readonly string[] metabolismAutobuyerKeys = [SymbioteAutobuyerAmount.KEY];
-    private readonly string[] metabolismUpgradeKeys = [SymbioteAutobuyerUpgradeAmount.KEY, KEY];
-
-    public MetabolismUpgradeAmount()
-    {
-        MaxLevel = 1;
-    }
-
-    public override void InitGameState(GameStateContainer state)
-    {
+    public override void InitGameState(GameStateContainer state) => 
         _prestige = state.Prestiges[CellTreePrestige.KEY];
+
+    public override BigDouble GetMaxLevel(GameStateContainer state)
+    {
+        return BigDouble.fromDouble(1);
     }
 
     public override ResourceList CalculateCost(GameStateContainer state) => 
@@ -45,7 +40,9 @@ public class MetabolismUpgradeAmount : UpgradeAmount
         {
             return BigDouble.fromDouble(1);
         }
-        int autobuyers = metabolismAutobuyerKeys.Count(a => state.AutoBuyers[a].AutobuyerCreated);
+        IEnumerable<string> metabolismAutoBuyerKeys = state.AutoBuyers.Select(x => x.Key);
+        IEnumerable<string> metabolismUpgradeKeys = state.Upgrades.Select(x => x.Key);
+        int autobuyers = metabolismAutoBuyerKeys.Count(a => state.AutoBuyers[a].AutobuyerCreated);
         int upgrades = metabolismUpgradeKeys.Sum(u => state.Upgrades[u].Level);
         return BigDouble.fromDouble(1) + BigDouble.fromDouble(autobuyers + upgrades) * BigDouble.fromBigDouble(.25);
     }

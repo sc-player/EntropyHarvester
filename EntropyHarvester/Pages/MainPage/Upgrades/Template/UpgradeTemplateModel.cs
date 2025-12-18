@@ -3,20 +3,17 @@ using EntropyHarvester.Code.Gamedata;
 using EntropyHarvester.Code.Upgrade;
 using EntropyHarvester.lib.BreakEternity;
 using System.Collections;
-using System.Collections.ObjectModel;
 
 namespace EntropyHarvester.Pages.MainPage.Upgrades.Template;
 
 public partial class UpgradeTemplateModel(GameAmount amount, GameStateContainer state, PrestigeTemplateModel parent) : ObservableObject, IEnumerable<UpgradeTemplateModel>
 {
-    private const bool VISUAL_DEBUG = false;
-
     public enum UpgradeState
     {
         CanAfford, CantAfford, MaxLevel, AutobuyerEnabled, AutobuyerDisabled
     }
 
-    private static Color GetBGColor(UpgradeState state) => VISUAL_DEBUG ? Colors.Transparent : state switch
+    private static Color GetBGColor(UpgradeState state) => state switch
     {
         UpgradeState.CanAfford => Colors.Green,
         UpgradeState.CantAfford => Colors.Red,
@@ -48,15 +45,10 @@ public partial class UpgradeTemplateModel(GameAmount amount, GameStateContainer 
     private readonly GameAmount _amount = amount;
     private readonly GameStateContainer _state = state;
 
-    public BigDouble Level => (_amount as UpgradeAmount)?.Level ?? BigDouble.dOne;
-    public bool ShowLevel
-    {
-        get
-        {
-            UpgradeAmount? amt = _amount as UpgradeAmount;
-            return amt is not null && !amt.LevelMaxed && amt.Level > 0;
-        }
-    }
+    [ObservableProperty]
+    public partial BigDouble Level { get; set; }
+    [ObservableProperty]
+    public partial bool ShowLevel { get; set; }
 
     public string Key => _amount.Key;
     public string Name => _amount.Name;
@@ -77,7 +69,10 @@ public partial class UpgradeTemplateModel(GameAmount amount, GameStateContainer 
     public void UpdateTemplateValues()
     {
         BGColor = GetBGColor(_amount.GetUpgradeBGState(_state));
-        CostDisplay = _amount.ShowCost() ? _amount.CalculateCost(_state)?.Display() ?? "" : "";
+        CostDisplay = _amount.ShowCost(_state) ? _amount.CalculateCost(_state)?.Display() ?? "" : "";
+        Level = _amount is UpgradeAmount amt ? amt.Level : BigDouble.dOne;
+        ShowLevel = _amount is UpgradeAmount amount && !amount.IsMaxLevel(_state) && amount.Level > 0;
+
         if (_amount.IsChildrenVisible)
         {
             EnableChildren();
@@ -111,8 +106,5 @@ public partial class UpgradeTemplateModel(GameAmount amount, GameStateContainer 
         }
     }
 
-    IEnumerator IEnumerable.GetEnumerator()
-    {
-        return GetEnumerator();
-    }
+    IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 }

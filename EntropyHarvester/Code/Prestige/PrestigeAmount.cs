@@ -14,7 +14,6 @@ public abstract partial class PrestigeAmount : GameAmount
 
     public BigDouble TimeInPrestige { get; set; } = 0;
     public abstract ResourceList GetPrestigeAmount(GameStateContainer state);
-    public abstract BigDouble GetCurrentMaxLevel(GameStateContainer state);
     public abstract UpgradeTemplateModel GetUpgrades(GameStateContainer state, PrestigeTemplateModel prestige);
 
     public void AddTime(double dt) => TimeInPrestige += BigDouble.fromDouble(dt);

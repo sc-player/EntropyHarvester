@@ -35,7 +35,7 @@ public abstract class GameAmount
         return false;
     }
     public virtual void InitGameState(GameStateContainer state) { }
-    public virtual bool ShowCost() => true;
+    public virtual bool ShowCost(GameStateContainer state) => true;
 
     public virtual BigDouble BulkBuy(GameStateContainer state, BigDouble maxAmount)
     {
