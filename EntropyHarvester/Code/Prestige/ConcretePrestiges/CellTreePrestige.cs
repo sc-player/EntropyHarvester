@@ -8,6 +8,7 @@ using EntropyHarvester.lib.BreakEternity;
 using EntropyHarvester.Pages.MainPage.Upgrades.Template;
 using EntropyHarvester.Pages.Models.ReusableControls;
 using Newtonsoft.Json;
+using System.Runtime.CompilerServices;
 
 namespace EntropyHarvester.Code.Prestige.ConcretePrestiges;
 
@@ -32,7 +33,7 @@ public class CellTreePrestige : PrestigeAmount
                                     {
                                         ChildNode = new(state.GetGameAmountByKey(PunnetSquareUpgradeAmount.KEY), state, prestige)
                                         {
-                                            ChildNode = new(state.GetGameAmountByKey(GeneticArmsRaceUgradeAmount.KEY), state, prestige)
+                                            ChildNode = new(state.GetGameAmountByKey(GeneticArmsRaceUpgradeAmount.KEY), state, prestige)
                                             {
                                                 ChildNode = new(state.GetGameAmountByKey(EpigeneticModificationUpgradeAmount.KEY), state, prestige)
                                                 {
@@ -53,10 +54,14 @@ public class CellTreePrestige : PrestigeAmount
     public override string Key => KEY;
     public override string Name => "Protean Life";
     public override string Description => "The Origin of Life Started Slowly";
+    public override void InitGameState(GameStateContainer state)
+    {
+        IsVisible = true;
+    }
 
     public override ResourceList CalculateCost(GameStateContainer state) => throw new NotImplementedException();
 
-    public override ResourceList GetPrestigeAmount(GameStateContainer state)
+    public override ResourceList GetPrestigeResources(GameStateContainer state)
     {
         UpgradeAmount amt = state.Upgrades[PreviousGenerationsUpgradeAmount.KEY];
         return new(new Dictionary<string, ResourceAmount>()

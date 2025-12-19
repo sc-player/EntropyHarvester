@@ -8,7 +8,7 @@ using Newtonsoft.Json;
 
 namespace EntropyHarvester.Code.Upgrade.ConcreteUpgrade;
 
-public class GeneticArmsRaceUgradeAmount : UpgradeAmount
+public class GeneticArmsRaceUpgradeAmount : UpgradeAmount
 {
     public const string KEY = "Genetic Arms Race";
     public override string Name => KEY;

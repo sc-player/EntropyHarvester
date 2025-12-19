@@ -32,5 +32,9 @@ public class AdvGeneticCodeUpgradeAmount : UpgradeAmount
             { EntropyAmount.KEY, new EntropyAmount(BigDouble.fromDouble(1e7)).Multiplier(BigDouble.fromDouble(5e3).pow(Level)) }
         });
 
-    public override BigDouble GetMultiplier(GameStateContainer state) => BigDouble.fromDouble(1.5);
+    public override BigDouble GetMultiplier(GameStateContainer state)
+    {
+        UpgradeAmount speciationUpgrade = state.Upgrades[SpeciationUpgradeAmount.KEY];
+        return (BigDouble.fromDouble(1.5) * (speciationUpgrade.Level > 0 ? speciationUpgrade.GetMultiplier(state) : BigDouble.dOne)).pow(Level);
+    }
 }

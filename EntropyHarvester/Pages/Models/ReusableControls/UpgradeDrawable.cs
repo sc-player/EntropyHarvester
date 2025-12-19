@@ -1,11 +1,15 @@
-﻿namespace EntropyHarvester.Pages.Models.ReusableControls;
+﻿using EntropyHarvester.Code.Prestige;
+using EntropyHarvester.Pages.MainPage.Upgrades.Template;
 
-public class UpgradeDrawable(VisualElement source, Layout container) : IDrawable
+namespace EntropyHarvester.Pages.Models.ReusableControls;
+
+public class UpgradeDrawable(VisualElement source, Layout container, PrestigeAmount? nextPrestige = null) : IDrawable
 {
     private const int LINE_MARGIN = 20;
 
     private readonly VisualElement _source = source ?? throw new ArgumentNullException(nameof(source));
     private readonly Layout _container = container ?? throw new ArgumentNullException(nameof(container));
+    private readonly PrestigeAmount? _nextPrestige = nextPrestige;
 
     public void Draw(ICanvas canvas, RectF dirtyRect)
     {
@@ -31,10 +35,14 @@ public class UpgradeDrawable(VisualElement source, Layout container) : IDrawable
         {
             canvas.DrawLine((float)sourceCenter.X, (float)sourceCenter.Y, (float)sourceCenter.X, (float)sourceCenter.Y + LINE_MARGIN);
         }
+        else if (_nextPrestige is not null)
+        {
+            canvas.DrawLine((float)sourceCenter.X, (float)sourceCenter.Y, (float)sourceCenter.X, (float)sourceCenter.Y + LINE_MARGIN * 2);
+        }
 
         foreach (Point center in centers)
         {
-            if(sourceCenter.X != center.X)
+            if (sourceCenter.X != center.X)
             {
                 canvas.DrawLine((float)sourceCenter.X, (float)sourceCenter.Y + LINE_MARGIN, (float)center.X, (float)sourceCenter.Y + LINE_MARGIN);
             }

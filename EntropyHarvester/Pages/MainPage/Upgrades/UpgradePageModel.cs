@@ -10,16 +10,17 @@ namespace EntropyHarvester.Pages.MainPage.Upgrades;
 public partial class UpgradePageModel : ObservableObject
 {
     private readonly List<string> _prestiges = [
-        CellTreePrestige.KEY
+        CellTreePrestige.KEY,  
+        ComplexLifePrestige.KEY,
     ];
 
     public ObservableCollection<PrestigeTemplateModel> EnabledTemplates { get; set; } = [];
 
     public void UpdateUpgradeTemplates(GameStateContainer state)
     {
-        foreach (string template in _prestiges)
+        foreach (string template in _prestiges.Where(p => state.Prestiges[p].IsVisible))
         {
-            PrestigeTemplateModel? prestige = EnabledTemplates.FirstOrDefault(t => t.Key == template) ?? AddNewPrestigeTemplate(state, template);
+            PrestigeTemplateModel prestige = EnabledTemplates.FirstOrDefault(t => t.Key == template) ?? AddNewPrestigeTemplate(state, template);
 
             prestige.UpdateUpgradeTemplates();
         }

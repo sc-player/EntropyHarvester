@@ -30,4 +30,14 @@ public class PuncuatedEquilibriumUpgradeAmount : UpgradeAmount
         });
 
     public override BigDouble GetMultiplier(GameStateContainer state) => BigDouble.fromDouble(Level > 0 ? 2 : 1);
+
+    public override bool ButtonClicked(GameStateContainer state)
+    {
+        if (base.ButtonClicked(state))
+        {
+            state.Prestiges[ComplexLifePrestige.KEY].IsVisible = true;
+            return true;
+        }
+        return false;
+    }
 }

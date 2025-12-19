@@ -12,7 +12,8 @@ public partial class PrestigeState(Dictionary<string, PrestigeAmount>? ItemsSeri
     [JsonIgnore]
     public override Dictionary<string, PrestigeAmount> BASE_ITEMS => new()
     {
-        { CellTreePrestige.KEY, new CellTreePrestige() }
+        { CellTreePrestige.KEY, new CellTreePrestige() },
+        { ComplexLifePrestige.KEY, new ComplexLifePrestige() },
     };
 
     public void Tick(GameStateContainer state, double dt)

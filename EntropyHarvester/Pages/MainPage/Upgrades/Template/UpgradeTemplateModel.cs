@@ -72,6 +72,7 @@ public partial class UpgradeTemplateModel(GameAmount amount, GameStateContainer 
         CostDisplay = _amount.ShowCost(_state) ? _amount.CalculateCost(_state)?.Display() ?? "" : "";
         Level = _amount is UpgradeAmount amt ? amt.Level : BigDouble.dOne;
         ShowLevel = _amount is UpgradeAmount amount && !amount.IsMaxLevel(_state) && amount.Level > 0;
+        Enabled = _amount.IsVisible;
 
         if (_amount.IsChildrenVisible)
         {

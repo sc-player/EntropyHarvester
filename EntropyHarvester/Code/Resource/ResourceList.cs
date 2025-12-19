@@ -20,6 +20,22 @@ public partial class ResourceList(Dictionary<string, ResourceAmount> resources) 
 
     IEnumerator IEnumerable.GetEnumerator() => ((IEnumerable)Resources.Values).GetEnumerator();
 
+    public ResourceList Add(ResourceList amt)
+    {
+        foreach (ResourceAmount r in amt)
+        {
+            if(Resources.TryGetValue(r.Key, out ResourceAmount? value))
+            {
+                value.Add(r.Amount);
+            }
+            else
+            {
+                Resources[r.Key] = r;
+            }
+        }
+        return this;
+    }
+
     public ResourceList Multiplier(BigDouble factor)
     {
         foreach(ResourceAmount r in Resources.Values)

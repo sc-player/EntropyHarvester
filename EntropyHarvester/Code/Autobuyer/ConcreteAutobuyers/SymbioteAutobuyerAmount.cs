@@ -20,7 +20,7 @@ public class SymbioteAutobuyerAmount : AutobuyerAmount
     [JsonIgnore]
     public override GameAmount AmountToBuy => _amountToBuy;
 
-    private PrestigeAmount _prestige = new CellTreePrestige();
+    private PrestigeAmount? _prestige;
     [JsonIgnore]
     public override PrestigeAmount? Prestige => _prestige;
 

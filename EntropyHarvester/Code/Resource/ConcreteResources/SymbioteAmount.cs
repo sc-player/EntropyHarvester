@@ -1,5 +1,6 @@
 ﻿using EntropyHarvester.Code.Autobuyer.ConcreteAutobuyers;
 using EntropyHarvester.Code.Gamedata;
+using EntropyHarvester.Code.Upgrade;
 using EntropyHarvester.Code.Upgrade.ConcreteUpgrade;
 using EntropyHarvester.lib.BreakEternity;
 using Newtonsoft.Json;
@@ -35,9 +36,10 @@ public class SymbioteAmount(BigDouble amount = default) : ResourceAmount(amount)
 
     protected override ResourceList CalculateResourceBought(GameStateContainer state)
     {
+        UpgradeAmount advGeneticCode = state.Upgrades[AdvGeneticCodeUpgradeAmount.KEY];
         return new(new Dictionary<string, ResourceAmount>()
         {
-            {Key, new SymbioteAmount(BigDouble.fromDouble(1.5).pow(BigDouble.fromDouble(state.Upgrades[AdvGeneticCodeUpgradeAmount.KEY].Level))) }
+            {Key, new SymbioteAmount(advGeneticCode.Level > 0 ? advGeneticCode.GetMultiplier(state) : BigDouble.dOne) }
         });
     }
 }

@@ -18,8 +18,17 @@ public partial class UpgradeState(Dictionary<string, UpgradeAmount>? ItemsSerial
         { PreviousGenerationsUpgradeAmount.KEY, new PreviousGenerationsUpgradeAmount() },
         { AdvGeneticCodeUpgradeAmount.KEY, new AdvGeneticCodeUpgradeAmount() },
         { PunnetSquareUpgradeAmount.KEY, new PunnetSquareUpgradeAmount() },
-        { GeneticArmsRaceUgradeAmount.KEY, new GeneticArmsRaceUgradeAmount() },
+        { GeneticArmsRaceUpgradeAmount.KEY, new GeneticArmsRaceUpgradeAmount() },
         { EpigeneticModificationUpgradeAmount.KEY, new EpigeneticModificationUpgradeAmount() },
         { PuncuatedEquilibriumUpgradeAmount.KEY, new PuncuatedEquilibriumUpgradeAmount() },
+        { SpeciationUpgradeAmount.KEY, new SpeciationUpgradeAmount() },
     };
+
+    public void SetUpgrades(IEnumerable<string> upgradeKeys)
+    {
+        foreach(string key in upgradeKeys)
+        {
+            this[key].Level = 0;
+        }
+    }
 }

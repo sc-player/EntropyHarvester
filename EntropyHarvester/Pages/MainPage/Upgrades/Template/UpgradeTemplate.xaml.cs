@@ -120,7 +120,7 @@ public partial class UpgradeTemplate : ContentView
 
     private void AttachDrawableAndWireEvents()
     {
-        _drawable = new UpgradeDrawable(ParentNode, ChildNodes);
+        _drawable = new UpgradeDrawable(ParentNode, ChildNodes, _model.Prestige.NextPrestige);
         ConnectionsView.Drawable = _drawable;
 
         if (ChildNodes?.BindingContext is UpgradeTemplateModel upgrade && upgrade is not null)

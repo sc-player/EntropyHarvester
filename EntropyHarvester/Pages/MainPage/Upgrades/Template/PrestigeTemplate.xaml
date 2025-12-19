@@ -20,6 +20,6 @@
                              Grid.Row="0"
                              Branch="Center"
                              x:Name="CenterPresenter" />
-        <BoxView x:Name="BottomBorder" HeightRequest="1" HorizontalOptions="Fill" Grid.Row="1"/>
+        <BoxView x:Name="BottomBorder" HeightRequest="1" HorizontalOptions="Fill" Grid.Row="1" />
     </Grid>
 </ContentView>
