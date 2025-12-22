@@ -10,8 +10,8 @@ public partial class ResourceList(Dictionary<string, ResourceAmount> resources) 
 
     public ResourceList(ResourceList old) : this(old.Resources) {}
 
-    public string Display() => string.Join(", ", Resources.Values
-        .Where(r => r.IsVisible && r.Amount != BigDouble.dZero)
+    public string Display(bool checkVisibility = false) => string.Join(", ", Resources.Values
+        .Where(r => (r.IsVisible || !checkVisibility) && r.Amount != BigDouble.dZero)
         .Select(r => r.Display()));
 
     public ResourceAmount this[string key] => Resources.TryGetValue(key, out ResourceAmount? value) ? value : ResourceAmount.GetNewResourceAmountByKey(key, 0);

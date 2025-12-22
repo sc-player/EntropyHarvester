@@ -35,7 +35,7 @@ public class UpgradeDrawable(VisualElement source, Layout container, PrestigeAmo
         {
             canvas.DrawLine((float)sourceCenter.X, (float)sourceCenter.Y, (float)sourceCenter.X, (float)sourceCenter.Y + LINE_MARGIN);
         }
-        else if (_nextPrestige is not null)
+        else if (_nextPrestige is not null && _nextPrestige.IsVisible)
         {
             canvas.DrawLine((float)sourceCenter.X, (float)sourceCenter.Y, (float)sourceCenter.X, (float)sourceCenter.Y + LINE_MARGIN * 2);
         }

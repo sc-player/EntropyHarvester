@@ -1,5 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using EntropyHarvester.Code.Gamedata;
+using EntropyHarvester.Code.Prestige;
 using EntropyHarvester.Code.Upgrade;
 using EntropyHarvester.lib.BreakEternity;
 using System.Collections;
@@ -43,7 +44,7 @@ public partial class UpgradeTemplateModel(GameAmount amount, GameStateContainer 
     public Command TapCommand => new(ButtonClicked);
 
     private readonly GameAmount _amount = amount;
-    private readonly GameStateContainer _state = state;
+    private readonly GameStateContainer? _state = state;
 
     [ObservableProperty]
     public partial BigDouble Level { get; set; }
@@ -58,21 +59,28 @@ public partial class UpgradeTemplateModel(GameAmount amount, GameStateContainer 
     public partial bool Enabled { get; set; }
     public PrestigeTemplateModel Prestige { get; } = parent;
 
+    public event EventHandler? OnButtonClicked;
+
     private void ButtonClicked()
     {
-        if (_amount.ButtonClicked(_state))
+        if (_state is not null && _amount.ButtonClicked(_state))
         {
-            EnableChildren();
+            OnButtonClicked?.Invoke(this, new());
         }
     }
 
     public void UpdateTemplateValues()
     {
+        if (_state is null)
+        {
+            return;
+        }
+
         BGColor = GetBGColor(_amount.GetUpgradeBGState(_state));
         CostDisplay = _amount.ShowCost(_state) ? _amount.CalculateCost(_state)?.Display() ?? "" : "";
         Level = _amount is UpgradeAmount amt ? amt.Level : BigDouble.dOne;
         ShowLevel = _amount is UpgradeAmount amount && !amount.IsMaxLevel(_state) && amount.Level > 0;
-        Enabled = _amount.IsVisible;
+        _amount.IsVisible = Enabled;
 
         if (_amount.IsChildrenVisible)
         {
@@ -82,9 +90,18 @@ public partial class UpgradeTemplateModel(GameAmount amount, GameStateContainer 
 
     private void EnableChildren()
     {
-        foreach (UpgradeTemplateModel node in GetChildren())
+        IEnumerable<UpgradeTemplateModel> children = GetChildren();
+        if (children.Any())
         {
-            node.Enabled = true;
+            foreach (UpgradeTemplateModel node in GetChildren())
+            {
+                node.Enabled = true;
+                node._amount.IsVisible = true;
+            }
+        }
+        else
+        {
+            Prestige.NextPrestige?.IsVisible = true;
         }
     }
 

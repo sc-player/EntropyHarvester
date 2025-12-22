@@ -39,4 +39,7 @@ public class SymbioteAutobuyerAmount : AutobuyerAmount
 
     public override BigDouble CalculateRate(GameStateContainer state) => 
         BigDouble.fromDouble(1) / state.Upgrades[SymbioteAutobuyerUpgradeAmount.KEY].GetMultiplier(state);
+
+    public override BigDouble GetBulkBuyAmount(GameStateContainer state) =>
+        BigDouble.fromDouble(1) * (state.Resources[ProducerAmount.KEY].Amount + BigDouble.dOne);
 }

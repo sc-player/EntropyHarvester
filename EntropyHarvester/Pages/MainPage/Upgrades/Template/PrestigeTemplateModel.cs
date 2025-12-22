@@ -12,8 +12,6 @@ public partial class PrestigeTemplateModel : ObservableObject
 
     public PrestigeAmount? NextPrestige { get; set; }
 
-    public bool Enabled => BaseUpgrade.Enabled;
-
     public PrestigeTemplateModel(GameStateContainer state, string key)
     {
         Key = key;
@@ -21,7 +19,7 @@ public partial class PrestigeTemplateModel : ObservableObject
             .Prestiges[Key]
             .GetUpgrades(state, this);
         NextPrestige = state.Prestiges.FirstOrDefault(p => p.PreviousPrestige?.Key == Key);
-        BaseUpgrade.Enabled = state.Prestiges[key].IsVisible;
+        BaseUpgrade.Enabled = true;
     }
 
     public void UpdateUpgradeTemplates()

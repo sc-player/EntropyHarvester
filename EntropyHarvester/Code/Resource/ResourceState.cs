@@ -17,11 +17,12 @@ public partial class ResourceState(Dictionary<string, ResourceAmount>? ItemsSeri
         { EntropyAmount.KEY, new EntropyAmount(10) },
         { HarvestedEntropyAmount.KEY, new HarvestedEntropyAmount() },
         { SymbioteAmount.KEY, new SymbioteAmount() },
+        { ProducerAmount.KEY, new ProducerAmount() },
     };
 
     public ResourceList ToResourceList() => new (Items);
 
-    public string Display() => ToResourceList().Display();
+    public string Display() => ToResourceList().Display(true);
 
     public void Tick(GameStateContainer state, double dt)
     {

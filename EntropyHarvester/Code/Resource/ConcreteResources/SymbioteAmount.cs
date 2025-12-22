@@ -17,17 +17,17 @@ public class SymbioteAmount(BigDouble amount = default) : ResourceAmount(amount)
     public override double DecimalPlaces => 0;
     public override string Description => "";
 
-    public override void CalculateResourceGain(GameStateContainer state, double dt)
-    {
-    }
+    public override void InitGameState(GameStateContainer state) => IsVisible = true;
 
     public override ResourceList CalculateCost(GameStateContainer state)
     {
-        EntropyAmount cost = new (-10);
+        EntropyAmount cost = new(BigDouble.fromDouble(-10));
+
         if (Amount >= 1e4)
         {
-            cost.ChangeAmount(-(Amount.pow(1.5)/1e4 - 100));
+            cost.ChangeAmount(-(Amount.pow(1.5) / 1e4 - 100));
         }
+
         return new(new Dictionary<string, ResourceAmount>()
         {
             { EntropyAmount.KEY, cost }
@@ -39,7 +39,7 @@ public class SymbioteAmount(BigDouble amount = default) : ResourceAmount(amount)
         UpgradeAmount advGeneticCode = state.Upgrades[AdvGeneticCodeUpgradeAmount.KEY];
         return new(new Dictionary<string, ResourceAmount>()
         {
-            {Key, new SymbioteAmount(advGeneticCode.Level > 0 ? advGeneticCode.GetMultiplier(state) : BigDouble.dOne) }
+            { Key, new SymbioteAmount(advGeneticCode.GetMultiplier(state)) }
         });
     }
 }

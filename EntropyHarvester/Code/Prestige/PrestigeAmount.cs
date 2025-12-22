@@ -9,6 +9,7 @@ namespace EntropyHarvester.Code.Prestige;
 
 public abstract partial class PrestigeAmount : GameAmount
 {
+    [JsonIgnore]
     public PrestigeAmount? PreviousPrestige { get; protected set; }
     public override bool IsChildrenVisible => true;
 
@@ -22,18 +23,18 @@ public abstract partial class PrestigeAmount : GameAmount
     public void ActivatePrestige(GameStateContainer state)
     {
         PrestigeAmount? prev = PreviousPrestige;
-        ResourceList newResources = GetPrestigeResources(state);
+        state.Resources.SetAmount(GetPrestigeResources(state), state);
         state.Upgrades.SetUpgrades(GetPrestigeUpgrades(state));
+        TimeInPrestige = 0;
 
         while (prev is not null)
         {
             state.Upgrades.SetUpgrades(prev.GetPrestigeUpgrades(state));
-            newResources.Add(prev.GetPrestigeResources(state));
+            state.Resources.SetAmount(prev.GetPrestigeResources(state), state);
             prev.TimeInPrestige = 0;
             prev = prev.PreviousPrestige;
         }
 
-        state.Resources.SetAmount(newResources, state);
-        TimeInPrestige = 0;
+        state.AutoBuyers.ResetAllAutoBuyers(state);
     }
 }

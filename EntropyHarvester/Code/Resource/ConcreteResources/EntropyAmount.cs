@@ -15,6 +15,8 @@ public class EntropyAmount(BigDouble amount = default) : ResourceAmount(amount)
     public override double DecimalPlaces => 2;
     public override string Description => "Entropy";
 
+    public override void InitGameState(GameStateContainer state) => IsVisible = true;
+
     public override void CalculateResourceGain(GameStateContainer state, double dt)
     {
         BigDouble multiplier = (state.Upgrades[MetabolismUpgradeAmount.KEY].GetMultiplier(state) *

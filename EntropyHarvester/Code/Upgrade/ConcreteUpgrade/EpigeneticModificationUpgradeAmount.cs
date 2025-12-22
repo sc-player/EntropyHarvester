@@ -20,7 +20,7 @@ public class EpigeneticModificationUpgradeAmount : UpgradeAmount
     public override PrestigeAmount? Prestige => _prestige;
 
     public override void InitGameState(GameStateContainer state) => 
-        _prestige = state.Prestiges[CellTreePrestige.KEY];
+        _prestige = state.Prestiges[ComplexLifePrestige.KEY];
 
     public override BigDouble GetMaxLevel(GameStateContainer state) =>
         state.Upgrades[PuncuatedEquilibriumUpgradeAmount.KEY].Level > 0 ?

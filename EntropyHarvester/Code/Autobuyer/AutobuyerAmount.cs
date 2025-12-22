@@ -20,6 +20,8 @@ public abstract class AutobuyerAmount : GameAmount
 
     public abstract BigDouble CalculateRate(GameStateContainer state);
 
+    public virtual BigDouble GetBulkBuyAmount(GameStateContainer state) => BigDouble.fromDouble(1);
+
     public override UpgradeTemplateModel.UpgradeState GetUpgradeBGState(GameStateContainer state) => AutobuyerCreated ? 
         (AutobuyerEnabled ? UpgradeTemplateModel.UpgradeState.AutobuyerEnabled : UpgradeTemplateModel.UpgradeState.AutobuyerDisabled) : 
         (state.Resources.CanSpendResources(CalculateCost(state)) ? UpgradeTemplateModel.UpgradeState.CanAfford : UpgradeTemplateModel.UpgradeState.CantAfford);
@@ -53,7 +55,7 @@ public abstract class AutobuyerAmount : GameAmount
             BigDouble times = (TimeSinceLastBought / CalculateRate(state)).floor();
             if (times > 0 && state.Resources.CanSpendResources(CalculateCost(state)))
             {
-                AmountToBuy.BulkBuy(state, times);
+                AmountToBuy.BulkBuy(state, times.times(GetBulkBuyAmount(state)));
                 TimeSinceLastBought = BigDouble.dZero;
             }
         }

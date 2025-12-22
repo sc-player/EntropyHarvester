@@ -22,4 +22,12 @@ public partial class AutobuyerState(Dictionary<string, AutobuyerAmount>? ItemsSe
             amount.AutoBuy(state, dt);
         }
     }
+
+    public void ResetAllAutoBuyers(GameStateContainer state)
+    {
+        foreach(AutobuyerAmount amt in this)
+        {
+            amt.TimeSinceLastBought = amt.CalculateRate(state);
+        }
+    }
 }

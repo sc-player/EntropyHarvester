@@ -20,7 +20,8 @@ public partial class UpgradePageModel : ObservableObject
     {
         foreach (string template in _prestiges.Where(p => state.Prestiges[p].IsVisible))
         {
-            PrestigeTemplateModel prestige = EnabledTemplates.FirstOrDefault(t => t.Key == template) ?? AddNewPrestigeTemplate(state, template);
+            PrestigeTemplateModel prestige = EnabledTemplates.FirstOrDefault(t => t.Key == template) ?? 
+                AddNewPrestigeTemplate(state, template);
 
             prestige.UpdateUpgradeTemplates();
         }

@@ -33,4 +33,14 @@ public class PreviousGenerationsUpgradeAmount : UpgradeAmount
     public override BigDouble GetMultiplier(GameStateContainer state) => BigDouble.fromDouble(10) * (BigDouble.dOne + ( 
         state.Upgrades[GeneticArmsRaceUpgradeAmount.KEY].IsMaxLevel(state) ?
             state.Resources[HarvestedEntropyAmount.KEY].Amount.log(BigDouble.fromDouble(5)) * BigDouble.fromBigDouble(10) : BigDouble.dZero));
+
+    public override bool ButtonClicked(GameStateContainer state)
+    {
+        if (base.ButtonClicked(state))
+        {
+            state.Resources[SymbioteAmount.KEY].Add(GetMultiplier(state));
+            return true;
+        }
+        return false;
+    }
 }

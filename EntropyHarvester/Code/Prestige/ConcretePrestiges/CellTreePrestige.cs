@@ -4,11 +4,7 @@ using EntropyHarvester.Code.Resource;
 using EntropyHarvester.Code.Resource.ConcreteResources;
 using EntropyHarvester.Code.Upgrade;
 using EntropyHarvester.Code.Upgrade.ConcreteUpgrade;
-using EntropyHarvester.lib.BreakEternity;
 using EntropyHarvester.Pages.MainPage.Upgrades.Template;
-using EntropyHarvester.Pages.Models.ReusableControls;
-using Newtonsoft.Json;
-using System.Runtime.CompilerServices;
 
 namespace EntropyHarvester.Code.Prestige.ConcretePrestiges;
 
@@ -30,18 +26,6 @@ public class CellTreePrestige : PrestigeAmount
                                 ChildNode = new(state.GetGameAmountByKey(PreviousGenerationsUpgradeAmount.KEY), state, prestige)
                                 {
                                     ChildNode = new(state.GetGameAmountByKey(AdvGeneticCodeUpgradeAmount.KEY), state, prestige)
-                                    {
-                                        ChildNode = new(state.GetGameAmountByKey(PunnetSquareUpgradeAmount.KEY), state, prestige)
-                                        {
-                                            ChildNode = new(state.GetGameAmountByKey(GeneticArmsRaceUpgradeAmount.KEY), state, prestige)
-                                            {
-                                                ChildNode = new(state.GetGameAmountByKey(EpigeneticModificationUpgradeAmount.KEY), state, prestige)
-                                                {
-                                                    ChildNode = new(state.GetGameAmountByKey(PuncuatedEquilibriumUpgradeAmount.KEY), state, prestige)
-                                                }
-                                            }
-                                        }
-                                    }
                                 }
                             }
                         }
@@ -54,11 +38,8 @@ public class CellTreePrestige : PrestigeAmount
     public override string Key => KEY;
     public override string Name => "Protean Life";
     public override string Description => "The Origin of Life Started Slowly";
-    public override void InitGameState(GameStateContainer state)
-    {
-        IsVisible = true;
-    }
-
+    
+    public override void InitGameState(GameStateContainer state) => IsVisible = true;
     public override ResourceList CalculateCost(GameStateContainer state) => throw new NotImplementedException();
 
     public override ResourceList GetPrestigeResources(GameStateContainer state)

@@ -37,4 +37,14 @@ public class AdvGeneticCodeUpgradeAmount : UpgradeAmount
         UpgradeAmount speciationUpgrade = state.Upgrades[SpeciationUpgradeAmount.KEY];
         return (BigDouble.fromDouble(1.5) * (speciationUpgrade.Level > 0 ? speciationUpgrade.GetMultiplier(state) : BigDouble.dOne)).pow(Level);
     }
+
+    public override bool ButtonClicked(GameStateContainer state)
+    {
+        if (base.ButtonClicked(state))
+        {
+            state.Prestiges[ComplexLifePrestige.KEY].IsVisible = true;
+            return true;
+        }
+        return false;
+    }
 }

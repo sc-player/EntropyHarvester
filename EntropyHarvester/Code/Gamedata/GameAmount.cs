@@ -17,13 +17,14 @@ public abstract class GameAmount
     [JsonIgnore]
     public virtual PrestigeAmount? Prestige { get; }
 
-    public virtual bool IsVisible { get; set; } = true;
+    public virtual bool IsVisible { get; set; } = false;
 
     [JsonIgnore]
     public abstract bool IsChildrenVisible { get; }
 
     public abstract UpgradeTemplateModel.UpgradeState GetUpgradeBGState(GameStateContainer state);
     public abstract ResourceList CalculateCost(GameStateContainer state);
+
     public virtual bool ButtonClicked(GameStateContainer state)
     {
         if (state.Resources.CanSpendResources(CalculateCost(state)))
@@ -34,6 +35,7 @@ public abstract class GameAmount
         }
         return false;
     }
+
     public virtual void InitGameState(GameStateContainer state) { }
     public virtual bool ShowCost(GameStateContainer state) => true;
 

@@ -18,7 +18,7 @@ public abstract class ResourceAmount(BigDouble amount = default) : GameAmount
 
     public override bool IsChildrenVisible => Amount > 0;
 
-    public abstract void CalculateResourceGain(GameStateContainer state, double dt);
+    public virtual void CalculateResourceGain(GameStateContainer state, double dt) { }
 
     public virtual void Set(BigDouble amount, GameStateContainer state) => Amount = amount;
 
@@ -68,6 +68,7 @@ public abstract class ResourceAmount(BigDouble amount = default) : GameAmount
         EntropyAmount.KEY => new EntropyAmount(amount),
         SymbioteAmount.KEY => new SymbioteAmount(amount),
         HarvestedEntropyAmount.KEY => new HarvestedEntropyAmount(amount),
+        ProducerAmount.KEY => new ProducerAmount(amount),
         _ => throw new ArgumentOutOfRangeException(nameof(key)),
     };
 }

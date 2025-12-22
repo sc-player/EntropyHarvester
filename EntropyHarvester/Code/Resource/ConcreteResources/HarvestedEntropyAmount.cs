@@ -14,20 +14,9 @@ public class HarvestedEntropyAmount(BigDouble amount = default) : ResourceAmount
     public override string Key => KEY;
     public override double DecimalPlaces => 2;
     public override string Description => "Harvested Entropy";
-    public override bool IsVisible => false;
+    public override bool IsVisible { get; set; } = false;
 
-    public override void CalculateResourceGain(GameStateContainer state, double dt)
-    {
-        
-    }
+    protected override ResourceList CalculateResourceBought(GameStateContainer state) => throw new NotImplementedException();
 
-    protected override ResourceList CalculateResourceBought(GameStateContainer state)
-    {
-        throw new NotImplementedException();
-    }
-
-    public override ResourceList CalculateCost(GameStateContainer state)
-    {
-        throw new NotImplementedException();
-    }
+    public override ResourceList CalculateCost(GameStateContainer state) => throw new NotImplementedException();
 }

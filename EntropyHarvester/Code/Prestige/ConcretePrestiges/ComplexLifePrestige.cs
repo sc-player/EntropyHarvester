@@ -8,8 +8,18 @@ namespace EntropyHarvester.Code.Prestige.ConcretePrestiges;
 
 public class ComplexLifePrestige : PrestigeAmount
 {
-    public override UpgradeTemplateModel GetUpgrades(GameStateContainer state, PrestigeTemplateModel prestige) => 
-        new(state.GetGameAmountByKey(SpeciationUpgradeAmount.KEY), state, prestige);
+    public override UpgradeTemplateModel GetUpgrades(GameStateContainer state, PrestigeTemplateModel prestige) =>
+        new(state.GetGameAmountByKey(PunnetSquareUpgradeAmount.KEY), state, prestige) 
+        {
+            ChildNode = new(state.GetGameAmountByKey(GeneticArmsRaceUpgradeAmount.KEY), state, prestige)
+            {
+                ChildNode = new(state.GetGameAmountByKey(EpigeneticModificationUpgradeAmount.KEY), state, prestige)
+                {
+                    ChildNode = new(state.GetGameAmountByKey(PuncuatedEquilibriumUpgradeAmount.KEY), state, prestige)
+                }
+            },
+            LeftBranch = new(state.GetGameAmountByKey(ProducerAmount.KEY), state, prestige)
+        };
 
     public static string KEY => "Complex Life";
     public override string Key => KEY;
@@ -30,10 +40,6 @@ public class ComplexLifePrestige : PrestigeAmount
         GeneticDriftUpgradeAmount.KEY,
         PreviousGenerationsUpgradeAmount.KEY,
         AdvGeneticCodeUpgradeAmount.KEY,
-        PunnetSquareUpgradeAmount.KEY,
-        GeneticArmsRaceUpgradeAmount.KEY,
-        EpigeneticModificationUpgradeAmount.KEY,
-        PuncuatedEquilibriumUpgradeAmount.KEY
     ];
 
     public override UpgradeTemplateModel.UpgradeState GetUpgradeBGState(GameStateContainer state) => throw new NotImplementedException();

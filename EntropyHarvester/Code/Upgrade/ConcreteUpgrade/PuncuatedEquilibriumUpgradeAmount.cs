@@ -19,7 +19,7 @@ public class PuncuatedEquilibriumUpgradeAmount : UpgradeAmount
     [JsonIgnore]
     public override PrestigeAmount? Prestige => _prestige;
 
-    public override void InitGameState(GameStateContainer state) => _prestige = state.Prestiges[CellTreePrestige.KEY];
+    public override void InitGameState(GameStateContainer state) => _prestige = state.Prestiges[ComplexLifePrestige.KEY];
 
     public override BigDouble GetMaxLevel(GameStateContainer state) => BigDouble.fromDouble(1);
 
@@ -30,14 +30,4 @@ public class PuncuatedEquilibriumUpgradeAmount : UpgradeAmount
         });
 
     public override BigDouble GetMultiplier(GameStateContainer state) => BigDouble.fromDouble(Level > 0 ? 2 : 1);
-
-    public override bool ButtonClicked(GameStateContainer state)
-    {
-        if (base.ButtonClicked(state))
-        {
-            state.Prestiges[ComplexLifePrestige.KEY].IsVisible = true;
-            return true;
-        }
-        return false;
-    }
 }

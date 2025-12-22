@@ -10,11 +10,11 @@
     <Grid ColumnDefinitions="180, *">
         <nav:MainNavBar Grid.Column="0" x:Name="Nav" />
         <ScrollView Grid.Column="1" Orientation="Both">
-            <VerticalStackLayout Margin="20">
+            <VerticalStackLayout>
                 <Label Text="{Binding ResourceDisplayString}"
                        Style="{StaticResource Headline}"
                        TextColor="{StaticResource White}"
-                       Margin="10,0,40,0"
+                       Margin="0,30,0,40"
                        SemanticProperties.HeadingLevel="Level1" />
                 <upgrades:UpgradePage Grid.Column="1" x:Name="Upgrades" />
             </VerticalStackLayout>

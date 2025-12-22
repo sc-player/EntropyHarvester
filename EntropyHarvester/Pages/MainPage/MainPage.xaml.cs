@@ -6,9 +6,10 @@ using EntropyHarvester.Pages.Controls.SimulatePopup;
 
 namespace EntropyHarvester.Pages.MainPage;
 
+[QueryProperty(nameof(NewSave), "NewSave")]
 public partial class MainPage : ContentPage, IQueryAttributable
 {
-    public string? NewSaveName { get; set; }
+    public string? NewSave { get; set; }
     private static TimeSpan MIN_TIME_TO_SIMULATE => TimeSpan.FromMinutes(1);
 
     public readonly MainPageModel Model;
@@ -39,7 +40,7 @@ public partial class MainPage : ContentPage, IQueryAttributable
 
         SaveFile? lastFile = GameStateLoader.GetSaveFiles().FirstOrDefault();
 
-        string? fileName = lastFile?.SaveName ?? NewSaveName;
+        string? fileName = lastFile?.SaveName ?? NewSave;
 
         if (fileName == null)
         {
@@ -80,7 +81,7 @@ public partial class MainPage : ContentPage, IQueryAttributable
     {
         if (query.TryGetValue("NewSave", out object? q))
         {
-            NewSaveName = q as string;
+            NewSave = q as string;
         }
     }
 }

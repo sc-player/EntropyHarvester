@@ -22,6 +22,11 @@ public partial class UpgradeTemplate : ContentView
         UpdateColumns();
     }
 
+    private void OnButtonClicked(object? sender, EventArgs e)
+    {
+        AttachDrawableAndWireEvents();
+    }
+
     private void OnPresenterPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
         if (e.PropertyName == nameof(IsVisible))
@@ -94,7 +99,9 @@ public partial class UpgradeTemplate : ContentView
     protected void SetModel()
     {
         _model = BindingContext as UpgradeTemplateModel ?? _model;
+        _model?.OnButtonClicked += OnButtonClicked;
     }
+
     private void OnLoaded(object? sender, EventArgs e)
     {
         if (ConnectionsView is null)
@@ -120,7 +127,7 @@ public partial class UpgradeTemplate : ContentView
 
     private void AttachDrawableAndWireEvents()
     {
-        _drawable = new UpgradeDrawable(ParentNode, ChildNodes, _model.Prestige.NextPrestige);
+        _drawable = new UpgradeDrawable(ParentNode, ChildNodes, _model?.Prestige?.NextPrestige);
         ConnectionsView.Drawable = _drawable;
 
         if (ChildNodes?.BindingContext is UpgradeTemplateModel upgrade && upgrade is not null)
@@ -136,8 +143,9 @@ public partial class UpgradeTemplate : ContentView
         InvalidateConnections();
     }
 
-    private void InvalidateConnections() => MainThread.BeginInvokeOnMainThread(() =>
-    {
-        ConnectionsView?.Invalidate();
-    });
+    private void InvalidateConnections() => 
+        MainThread.BeginInvokeOnMainThread(() =>
+        {
+            ConnectionsView?.Invalidate();
+        });
 }
