@@ -22,6 +22,11 @@ public partial class UpgradeState(Dictionary<string, UpgradeAmount>? ItemsSerial
         { EpigeneticModificationUpgradeAmount.KEY, new EpigeneticModificationUpgradeAmount() },
         { PuncuatedEquilibriumUpgradeAmount.KEY, new PuncuatedEquilibriumUpgradeAmount() },
         { SpeciationUpgradeAmount.KEY, new SpeciationUpgradeAmount() },
+        { PollinationUpgradeAmount.KEY, new PollinationUpgradeAmount() },
+        { FloralAttractionUpgradeAmount.KEY, new FloralAttractionUpgradeAmount() },
+        { SeedingUpgradeAmount.KEY, new SeedingUpgradeAmount() },
+        { PermanentGenerationsUpgradeAmount.KEY, new PermanentGenerationsUpgradeAmount() },
+        { SeedingEfficiencyUpgradeAmount.KEY, new SeedingEfficiencyUpgradeAmount() },
     };
 
     public void SetUpgrades(IEnumerable<string> upgradeKeys)

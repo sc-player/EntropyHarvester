@@ -1,6 +1,7 @@
 ﻿using EntropyHarvester.Code.Gamedata;
 using EntropyHarvester.Code.Resource;
 using EntropyHarvester.Code.Resource.ConcreteResources;
+using EntropyHarvester.Code.Upgrade;
 using EntropyHarvester.Code.Upgrade.ConcreteUpgrade;
 using EntropyHarvester.Pages.MainPage.Upgrades.Template;
 
@@ -16,9 +17,22 @@ public class ComplexLifePrestige : PrestigeAmount
                 ChildNode = new(state.GetGameAmountByKey(EpigeneticModificationUpgradeAmount.KEY), state, prestige)
                 {
                     ChildNode = new(state.GetGameAmountByKey(PuncuatedEquilibriumUpgradeAmount.KEY), state, prestige)
+                    {
+                        ChildNode = new(state.GetGameAmountByKey(PermanentGenerationsUpgradeAmount.KEY), state, prestige)
+                    }
                 }
             },
             LeftBranch = new(state.GetGameAmountByKey(ProducerAmount.KEY), state, prestige)
+            {
+                ChildNode = new(state.GetGameAmountByKey(PollinationUpgradeAmount.KEY), state, prestige)
+                {
+                    ChildNode = new(state.GetGameAmountByKey(FloralAttractionUpgradeAmount.KEY), state, prestige)
+                    {
+                        ChildNode = new(state.GetGameAmountByKey(SeedingEfficiencyUpgradeAmount.KEY), state, prestige),
+                        LeftBranch = new(state.GetGameAmountByKey(SeedingUpgradeAmount.KEY), state, prestige)
+                    }
+                }
+            }
         };
 
     public static string KEY => "Complex Life";
@@ -33,14 +47,31 @@ public class ComplexLifePrestige : PrestigeAmount
 
     public override ResourceList CalculateCost(GameStateContainer state) => throw new NotImplementedException();
 
-    public override List<string> GetPrestigeUpgrades(GameStateContainer state) => [
-        SymbioteAutobuyerUpgradeAmount.KEY,
-        MetabolismUpgradeAmount.KEY,
-        BiologicalMembraneUpgradeAmount.KEY,
-        GeneticDriftUpgradeAmount.KEY,
-        PreviousGenerationsUpgradeAmount.KEY,
-        AdvGeneticCodeUpgradeAmount.KEY,
-    ];
+    public override ResourceList GetPrestigeResources(GameStateContainer state)
+    {
+        UpgradeAmount amt = state.Upgrades[PreviousGenerationsUpgradeAmount.KEY];
+        return new(new Dictionary<string, ResourceAmount>()
+        {
+            { PollinationAmount.KEY, new PollinationAmount() }
+        });
+    }
+
+    public override List<string> GetPrestigeUpgrades(GameStateContainer state)
+    {
+        List<string> res = [
+            SymbioteAutobuyerUpgradeAmount.KEY,
+            MetabolismUpgradeAmount.KEY,
+            BiologicalMembraneUpgradeAmount.KEY,
+            GeneticDriftUpgradeAmount.KEY,
+            AdvGeneticCodeUpgradeAmount.KEY,
+        ];
+
+        if (state.Upgrades[PermanentGenerationsUpgradeAmount.KEY].Level <= 0)
+        {
+            res.Add(PreviousGenerationsUpgradeAmount.KEY);
+        }
+        return res;
+    }
 
     public override UpgradeTemplateModel.UpgradeState GetUpgradeBGState(GameStateContainer state) => throw new NotImplementedException();
 }

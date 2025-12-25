@@ -29,5 +29,7 @@ public class GeneticArmsRaceUpgradeAmount : UpgradeAmount
             { EntropyAmount.KEY, new EntropyAmount(BigDouble.fromDouble(1e20)) }
         });
 
-    public override BigDouble GetMultiplier(GameStateContainer state) => BigDouble.dOne;
+    public override BigDouble GetMultiplier(GameStateContainer state) => BigDouble.dOne + (Level > 0 ? 
+        state.Resources[HarvestedEntropyAmount.KEY].Amount.log(BigDouble.fromDouble(5)) * BigDouble.fromBigDouble(10) : 
+        BigDouble.dZero);
 }

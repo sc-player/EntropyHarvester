@@ -1,4 +1,6 @@
 ﻿using EntropyHarvester.Code.Gamedata;
+using EntropyHarvester.Code.Upgrade;
+using EntropyHarvester.Code.Upgrade.ConcreteUpgrade;
 using EntropyHarvester.lib.BreakEternity;
 using Newtonsoft.Json;
 
@@ -13,16 +15,36 @@ public class ProducerAmount(BigDouble amount = default) : ResourceAmount(amount)
     public override string Key => KEY;
     public override double DecimalPlaces => 0;
     public override string Description => "";
+    private BigDouble _lastCurrentAvailableCalc = BigDouble.dZero;
 
-    public override ResourceList CalculateCost(GameStateContainer state) =>
-        new(new Dictionary<string, ResourceAmount>()
+    public override ResourceList CalculateCost(GameStateContainer state) => 
+        state.Upgrades[SeedingUpgradeAmount.KEY].Level > 0
+            ? new(new Dictionary<string, ResourceAmount>()
+            {
+                { PollinationAmount.KEY, new PollinationAmount(GetCurrentAvailToBuy(state).times(-500)) }
+            })
+            : new(new Dictionary<string, ResourceAmount>()
+            {
+                { SymbioteAmount.KEY, new SymbioteAmount(BigDouble.fromDouble(-1e6) * BigDouble.fromDouble(10).pow(Amount)) }
+            });
+
+    protected override ResourceList CalculateResourceBought(GameStateContainer state)
+    {
+        UpgradeAmount seedingEfficiency = state.Upgrades[SeedingEfficiencyUpgradeAmount.KEY];
+        return new(new Dictionary<string, ResourceAmount>()
         {
-            { SymbioteAmount.KEY, new SymbioteAmount(BigDouble.fromDouble(-1e6) * BigDouble.fromDouble(10).pow(Amount)) }
+            { Key, new ProducerAmount(_lastCurrentAvailableCalc
+                .plus(_lastCurrentAvailableCalc
+                    .div(seedingEfficiency.GetMultiplier(state))
+                    .floor())) }
         });
-    
-    protected override ResourceList CalculateResourceBought(GameStateContainer state) => 
-        new(new Dictionary<string, ResourceAmount>()
-        {
-            { Key, new ProducerAmount(BigDouble.dOne) }
-        });
+    }
+
+    private BigDouble GetCurrentAvailToBuy(GameStateContainer state)
+    {
+        _lastCurrentAvailableCalc = state.Resources[PollinationAmount.KEY].Amount.div(500).floor();
+        return state.Upgrades[SeedingUpgradeAmount.KEY].Level > 0
+            ? _lastCurrentAvailableCalc.max(1)
+            : BigDouble.dOne;
+    }
 }

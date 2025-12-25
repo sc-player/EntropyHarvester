@@ -75,7 +75,7 @@
               HorizontalOptions="Fill"
               VerticalOptions="Center"
               ColumnDefinitions="*,Auto,*"
-              ColumnSpacing="0"
+              ColumnSpacing="40"
               Grid.Row="1">
 
             <cntrls:LazyPresenter Item="{Binding LeftBranch}" 

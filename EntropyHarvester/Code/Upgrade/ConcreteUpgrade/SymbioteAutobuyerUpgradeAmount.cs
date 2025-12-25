@@ -23,9 +23,7 @@ public class SymbioteAutobuyerUpgradeAmount : UpgradeAmount
     public override void InitGameState(GameStateContainer state) => _prestige = state.Prestiges[CellTreePrestige.KEY];
 
     public override BigDouble GetMaxLevel(GameStateContainer state) =>
-        state.Upgrades[PuncuatedEquilibriumUpgradeAmount.KEY].Level > 0 ?
-            BigDouble.dInf :
-            BigDouble.fromDouble(25);
+        state.Upgrades[PuncuatedEquilibriumUpgradeAmount.KEY].GetMultiplier(state);
 
     public override ResourceList CalculateCost(GameStateContainer state) => 
         new(new Dictionary<string, ResourceAmount>()
@@ -33,5 +31,6 @@ public class SymbioteAutobuyerUpgradeAmount : UpgradeAmount
             { EntropyAmount.KEY, new EntropyAmount(-1.5e4).Multiplier(BigDouble.fromDouble(25).pow(Level)) }
         });
 
-    public override BigDouble GetMultiplier(GameStateContainer state) => Math.Pow(2, Level);
+    public override BigDouble GetMultiplier(GameStateContainer state) => 
+        BigDouble.fromDouble(2).plus(state.Upgrades[PollinationUpgradeAmount.KEY].GetMultiplier(state)).pow(Level);
 }

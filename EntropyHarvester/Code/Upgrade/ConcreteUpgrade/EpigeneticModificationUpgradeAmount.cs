@@ -23,14 +23,12 @@ public class EpigeneticModificationUpgradeAmount : UpgradeAmount
         _prestige = state.Prestiges[ComplexLifePrestige.KEY];
 
     public override BigDouble GetMaxLevel(GameStateContainer state) =>
-        state.Upgrades[PuncuatedEquilibriumUpgradeAmount.KEY].Level > 0 ?
-            BigDouble.dInf :
-            BigDouble.fromDouble(25);
+        state.Upgrades[PuncuatedEquilibriumUpgradeAmount.KEY].GetMultiplier(state);
 
     public override ResourceList CalculateCost(GameStateContainer state) => 
         new(new Dictionary<string, ResourceAmount>()
         {
-            { EntropyAmount.KEY, new EntropyAmount(BigDouble.fromDouble(1e25)).Multiplier(BigDouble.fromDouble(1e25).pow(Level)) }
+            { EntropyAmount.KEY, new EntropyAmount(BigDouble.fromDouble(1e33).pow(Level + 1)) }
         });
 
     public override BigDouble GetMultiplier(GameStateContainer state)

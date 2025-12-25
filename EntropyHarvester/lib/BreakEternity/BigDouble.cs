@@ -1835,12 +1835,12 @@ using UnityEngine;
                     return (sign * mag).ToString("N" + places);
                 }
 
-                return decPlaces(m, places) + "e" + decPlaces(e, places);
+                return decPlaces(m, places) + "e" + e;
             }
 
             if (layer == 1)
             {
-                return decPlaces(m, places) + "e" + decPlaces(e, places);
+                return decPlaces(m, places) + "e" + e;
             }
 
             //layer 2+

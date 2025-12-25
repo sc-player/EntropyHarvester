@@ -26,8 +26,9 @@ public class PuncuatedEquilibriumUpgradeAmount : UpgradeAmount
     public override ResourceList CalculateCost(GameStateContainer state) => 
         new(new Dictionary<string, ResourceAmount>()
         {
-            { EntropyAmount.KEY, new EntropyAmount(BigDouble.fromDouble(1e33)) }
+            { EntropyAmount.KEY, new EntropyAmount(BigDouble.fromDouble(1e50)) }
         });
 
-    public override BigDouble GetMultiplier(GameStateContainer state) => BigDouble.fromDouble(Level > 0 ? 2 : 1);
+    public override BigDouble GetMultiplier(GameStateContainer state) =>
+        Level > 0 ? BigDouble.dInf : BigDouble.fromDouble(30);
 }

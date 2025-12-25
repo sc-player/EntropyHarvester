@@ -30,9 +30,8 @@ public class PreviousGenerationsUpgradeAmount : UpgradeAmount
             { EntropyAmount.KEY, new EntropyAmount(BigDouble.fromDouble(3e6)) }
         });
 
-    public override BigDouble GetMultiplier(GameStateContainer state) => BigDouble.fromDouble(10) * (BigDouble.dOne + ( 
-        state.Upgrades[GeneticArmsRaceUpgradeAmount.KEY].IsMaxLevel(state) ?
-            state.Resources[HarvestedEntropyAmount.KEY].Amount.log(BigDouble.fromDouble(5)) * BigDouble.fromBigDouble(10) : BigDouble.dZero));
+    public override BigDouble GetMultiplier(GameStateContainer state) => 
+        BigDouble.fromDouble(10) * state.Upgrades[GeneticArmsRaceUpgradeAmount.KEY].GetMultiplier(state);
 
     public override bool ButtonClicked(GameStateContainer state)
     {

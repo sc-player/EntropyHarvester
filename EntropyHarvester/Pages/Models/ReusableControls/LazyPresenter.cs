@@ -56,21 +56,21 @@ public partial class LazyPresenter : ContentView
             if (Branch != BranchPosition.None)
             {
                 Border? parent = view.FindByName<Border>("ParentNode");
-                parent?.HorizontalOptions = Branch switch
-                {
-                    BranchPosition.Left => LayoutOptions.End,
-                    BranchPosition.Center => LayoutOptions.Center,
-                    BranchPosition.Right => LayoutOptions.Start,
-                    _ => throw new ArgumentOutOfRangeException(nameof(Branch))
-                };
+                //parent?.HorizontalOptions = Branch switch
+                //{
+                //    BranchPosition.Left => LayoutOptions.End,
+                //    BranchPosition.Center => LayoutOptions.Center,
+                //    BranchPosition.Right => LayoutOptions.Start,
+                //    _ => throw new ArgumentOutOfRangeException(nameof(Branch))
+                //};
                 Grid? grid = view.FindByName<Grid>("UpgradeTemplateGrid");
-                grid?.SetColumn(parent, Branch switch
-                {
-                    BranchPosition.Left => 2,
-                    BranchPosition.Center => 1,
-                    BranchPosition.Right => 0,
-                    _ => throw new ArgumentOutOfRangeException(nameof(Branch))
-                });
+                //grid?.SetColumn(parent, Branch switch
+                //{
+                //    BranchPosition.Left => 2,
+                //    BranchPosition.Center => 1,
+                //    BranchPosition.Right => 0,
+                //    _ => throw new ArgumentOutOfRangeException(nameof(Branch))
+                //});
             }
         }
         else if (created is Element element)

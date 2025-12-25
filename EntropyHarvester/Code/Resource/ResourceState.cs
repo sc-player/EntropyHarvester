@@ -18,6 +18,7 @@ public partial class ResourceState(Dictionary<string, ResourceAmount>? ItemsSeri
         { HarvestedEntropyAmount.KEY, new HarvestedEntropyAmount() },
         { SymbioteAmount.KEY, new SymbioteAmount() },
         { ProducerAmount.KEY, new ProducerAmount() },
+        { PollinationAmount.KEY, new PollinationAmount() },
     };
 
     public ResourceList ToResourceList() => new (Items);

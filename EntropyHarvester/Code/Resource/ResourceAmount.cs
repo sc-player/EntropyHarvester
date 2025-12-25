@@ -69,6 +69,7 @@ public abstract class ResourceAmount(BigDouble amount = default) : GameAmount
         SymbioteAmount.KEY => new SymbioteAmount(amount),
         HarvestedEntropyAmount.KEY => new HarvestedEntropyAmount(amount),
         ProducerAmount.KEY => new ProducerAmount(amount),
+        PollinationAmount.KEY => new PollinationAmount(amount),
         _ => throw new ArgumentOutOfRangeException(nameof(key)),
     };
 }

@@ -22,9 +22,7 @@ public class AdvGeneticCodeUpgradeAmount : UpgradeAmount
     public override void InitGameState(GameStateContainer state) => _prestige = state.Prestiges[CellTreePrestige.KEY];
 
     public override BigDouble GetMaxLevel(GameStateContainer state) => 
-        state.Upgrades[PuncuatedEquilibriumUpgradeAmount.KEY].Level > 0 ?
-            BigDouble.dInf :
-            BigDouble.fromDouble(25);
+        state.Upgrades[PuncuatedEquilibriumUpgradeAmount.KEY].GetMultiplier(state);
 
     public override ResourceList CalculateCost(GameStateContainer state) => 
         new(new Dictionary<string, ResourceAmount>()
