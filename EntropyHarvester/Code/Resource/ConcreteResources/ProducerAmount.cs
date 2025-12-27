@@ -16,6 +16,7 @@ public class ProducerAmount(BigDouble amount = default) : ResourceAmount(amount)
     public override double DecimalPlaces => 0;
     public override string Description => "";
     private BigDouble _lastCurrentAvailableCalc = BigDouble.dZero;
+    private BigDouble LastCurrentAvailable => _lastCurrentAvailableCalc.max(1);
 
     public override ResourceList CalculateCost(GameStateContainer state) => 
         state.Upgrades[SeedingUpgradeAmount.KEY].Level > 0
@@ -33,8 +34,8 @@ public class ProducerAmount(BigDouble amount = default) : ResourceAmount(amount)
         UpgradeAmount seedingEfficiency = state.Upgrades[SeedingEfficiencyUpgradeAmount.KEY];
         return new(new Dictionary<string, ResourceAmount>()
         {
-            { Key, new ProducerAmount(_lastCurrentAvailableCalc
-                .plus(_lastCurrentAvailableCalc
+            { Key, new ProducerAmount(LastCurrentAvailable
+                .plus(LastCurrentAvailable
                     .div(seedingEfficiency.GetMultiplier(state))
                     .floor())) }
         });
@@ -42,9 +43,9 @@ public class ProducerAmount(BigDouble amount = default) : ResourceAmount(amount)
 
     private BigDouble GetCurrentAvailToBuy(GameStateContainer state)
     {
-        _lastCurrentAvailableCalc = state.Resources[PollinationAmount.KEY].Amount.div(500).floor();
-        return state.Upgrades[SeedingUpgradeAmount.KEY].Level > 0
-            ? _lastCurrentAvailableCalc.max(1)
-            : BigDouble.dOne;
+        _lastCurrentAvailableCalc = state.Upgrades[SeedingUpgradeAmount.KEY].Level > 0 ?
+            state.Resources[PollinationAmount.KEY].Amount.div(500).floor() :
+            BigDouble.dOne;
+        return LastCurrentAvailable;
     }
 }

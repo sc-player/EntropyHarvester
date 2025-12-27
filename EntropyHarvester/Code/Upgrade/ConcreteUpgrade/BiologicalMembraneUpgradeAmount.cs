@@ -21,12 +21,13 @@ public class BiologicalMembraneUpgradeAmount : UpgradeAmount
 
     public override void InitGameState(GameStateContainer state) => _prestige = state.Prestiges[CellTreePrestige.KEY];
 
-    public override BigDouble GetMaxLevel(GameStateContainer state) => BigDouble.dOne;
+    public override BigDouble GetMaxLevel(GameStateContainer state) =>
+        state.Upgrades[PuncuatedEquilibriumUpgradeAmount.KEY].GetMultiplier(state);
 
     public override ResourceList CalculateCost(GameStateContainer state) => 
         new(new Dictionary<string, ResourceAmount>()
         {
-            { EntropyAmount.KEY, new EntropyAmount(BigDouble.fromDouble(1e75)) }
+            { EntropyAmount.KEY, new EntropyAmount(BigDouble.fromDouble(1e3)).Multiplier(BigDouble.fromDouble(10).pow(Level)) }
         });
 
     public override BigDouble GetMultiplier(GameStateContainer state) => Math.Pow(2, Level);

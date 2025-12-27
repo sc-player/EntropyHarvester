@@ -38,4 +38,17 @@ public abstract class UpgradeAmount : GameAmount
     public override UpgradeTemplateModel.UpgradeState GetUpgradeBGState(GameStateContainer state) => 
         IsMaxLevel(state) ? UpgradeTemplateModel.UpgradeState.MaxLevel :
             (state.Resources.CanSpendResources(CalculateCost(state)) ? UpgradeTemplateModel.UpgradeState.CanAfford : UpgradeTemplateModel.UpgradeState.CantAfford);
+
+    public override BigDouble BulkBuy(GameStateContainer state, BigDouble maxAmount)
+    {
+        for(BigDouble i = BigDouble.dZero; i < maxAmount; i += BigDouble.dOne)
+        {
+            if (!ButtonClicked(state))
+            {
+                return i;
+            }
+        }
+        return BigDouble.dZero;
+    }
+
 }

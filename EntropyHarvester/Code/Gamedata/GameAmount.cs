@@ -42,9 +42,14 @@ public abstract class GameAmount
     public virtual BigDouble BulkBuy(GameStateContainer state, BigDouble maxAmount)
     {
         ResourceList singleCost = CalculateCost(state);
-        ResourceList totalCost = CalculateCost(state).Multiplier(maxAmount); 
+        ResourceList totalCost = CalculateCost(state).Multiplier(maxAmount);
 
-        if (state.Resources.CanSpendResources(totalCost))
+        if(Prestige != null)
+        {
+            state.Resources.ChangeAmount(singleCost);
+            return BigDouble.dOne;
+        }
+        else if (state.Resources.CanSpendResources(totalCost))
         {
             state.Resources.ChangeAmount(totalCost);
             return maxAmount;

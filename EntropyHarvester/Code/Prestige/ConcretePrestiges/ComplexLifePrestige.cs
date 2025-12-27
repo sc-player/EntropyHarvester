@@ -1,4 +1,5 @@
-﻿using EntropyHarvester.Code.Gamedata;
+﻿using EntropyHarvester.Code.Autobuyer.ConcreteAutobuyers;
+using EntropyHarvester.Code.Gamedata;
 using EntropyHarvester.Code.Resource;
 using EntropyHarvester.Code.Resource.ConcreteResources;
 using EntropyHarvester.Code.Upgrade;
@@ -18,7 +19,10 @@ public class ComplexLifePrestige : PrestigeAmount
                 {
                     ChildNode = new(state.GetGameAmountByKey(PuncuatedEquilibriumUpgradeAmount.KEY), state, prestige)
                     {
-                        ChildNode = new(state.GetGameAmountByKey(PermanentGenerationsUpgradeAmount.KEY), state, prestige)
+                        ChildNode = new(state.GetGameAmountByKey(PermanentGenerationsUpgradeAmount.KEY), state, prestige) 
+                        {
+                            ChildNode = new(state.GetGameAmountByKey(BiologicalMembraneAutobuyerAmount.KEY), state, prestige),
+                        }
                     }
                 }
             },

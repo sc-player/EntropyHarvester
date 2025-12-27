@@ -12,7 +12,8 @@ public partial class AutobuyerState(Dictionary<string, AutobuyerAmount>? ItemsSe
     [JsonIgnore]
     public override Dictionary<string, AutobuyerAmount> BASE_ITEMS => new ()
     {
-        { SymbioteAutobuyerAmount.KEY, new SymbioteAutobuyerAmount() }
+        { SymbioteAutobuyerAmount.KEY, new SymbioteAutobuyerAmount() },
+        { BiologicalMembraneAutobuyerAmount.KEY, new BiologicalMembraneAutobuyerAmount() }
     };
 
     public void Tick(GameStateContainer state, double dt)
