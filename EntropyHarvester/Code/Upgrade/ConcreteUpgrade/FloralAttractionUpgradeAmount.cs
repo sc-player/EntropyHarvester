@@ -32,5 +32,5 @@ public class FloralAttractionUpgradeAmount : UpgradeAmount
         });
 
     public override BigDouble GetMultiplier(GameStateContainer state) => 
-        Level > 0 ? state.Resources[HarvestedEntropyAmount.KEY].Amount.log(5) : BigDouble.dZero;
+        Level > 0 ? state.Resources[HarvestedEntropyAmount.KEY].Amount.log(2) : BigDouble.dZero;
 }

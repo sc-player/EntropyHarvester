@@ -33,7 +33,10 @@ public class AdvGeneticCodeUpgradeAmount : UpgradeAmount
     public override BigDouble GetMultiplier(GameStateContainer state)
     {
         UpgradeAmount speciationUpgrade = state.Upgrades[SpeciationUpgradeAmount.KEY];
-        return (BigDouble.fromDouble(1.5) * (speciationUpgrade.Level > 0 ? speciationUpgrade.GetMultiplier(state) : BigDouble.dOne)).pow(Level);
+        UpgradeAmount ecologyUpgrade = state.Upgrades[EcologyUpgradeAmount.KEY];
+        return (BigDouble.fromDouble(1.5) * 
+            (speciationUpgrade.GetMultiplier(state)) *
+            (ecologyUpgrade.GetMultiplier(state))).pow(Level);
     }
 
     public override bool ButtonClicked(GameStateContainer state)

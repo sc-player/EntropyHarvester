@@ -27,7 +27,7 @@ public class PermanentGenerationsUpgradeAmount : UpgradeAmount
     public override ResourceList CalculateCost(GameStateContainer state) => 
         new(new Dictionary<string, ResourceAmount>()
         {
-            { EntropyAmount.KEY, new EntropyAmount(BigDouble.fromDouble(-1e100)) }
+            { EntropyAmount.KEY, new EntropyAmount(BigDouble.fromDouble(-1e90)) }
         });
 
     public override BigDouble GetMultiplier(GameStateContainer state) => 

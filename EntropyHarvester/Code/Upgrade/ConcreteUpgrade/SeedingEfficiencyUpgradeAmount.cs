@@ -27,7 +27,7 @@ public class SeedingEfficiencyUpgradeAmount : UpgradeAmount
     public override ResourceList CalculateCost(GameStateContainer state) => 
         new(new Dictionary<string, ResourceAmount>()
         {
-            { EntropyAmount.KEY, new EntropyAmount(BigDouble.fromDouble(1e60)) }
+            { EntropyAmount.KEY, new EntropyAmount(BigDouble.fromDouble(1e80)) }
         });
 
     public override BigDouble GetMultiplier(GameStateContainer state) => BigDouble.fromDouble(Level > 0 ? 2 : 10);

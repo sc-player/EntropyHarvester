@@ -32,6 +32,6 @@ public class SpeciationUpgradeAmount : UpgradeAmount
     public override BigDouble GetMultiplier(GameStateContainer state)
     {
         UpgradeAmount geneticDriftUpgrade = state.Upgrades[GeneticDriftUpgradeAmount.KEY];
-        return BigDouble.dOne + geneticDriftUpgrade.GetMultiplier(state).log2();
+        return BigDouble.dOne + (Level > 0 ? geneticDriftUpgrade.GetMultiplier(state).log2() : BigDouble.dZero);
     }
 }

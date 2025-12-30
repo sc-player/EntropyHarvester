@@ -12,22 +12,30 @@ public class PollinationAmount(BigDouble amount = default) : ResourceAmount(amou
     public override string Name => KEY;
     protected override string DisplayNamePlural => Name;
     public override string Key => KEY;
-    public override double DecimalPlaces => 2;
+    public override double DecimalPlaces => 0;
     public override string Description => KEY;
     public override bool IsVisible { get; set; } = false;
+
+    private BigDouble _extra;
 
     public override void CalculateResourceGain(GameStateContainer state, double dt)
     {
         Amount += state.Upgrades[PollinationUpgradeAmount.KEY].Level > 0 ?
-            state.Resources[ProducerAmount.KEY].Amount.times(dt) :
+            state.Resources[ProducerAmount.KEY].Amount.div(100).times(dt) :
             BigDouble.dZero;
 
-        BigDouble cap = BigDouble.fromDouble(5000) + 
-            state.Upgrades[FloralAttractionUpgradeAmount.KEY].GetMultiplier(state) * BigDouble.fromDouble(100);
+        BigDouble cap = BigDouble.fromDouble(50) + 
+            state.Upgrades[FloralAttractionUpgradeAmount.KEY].GetMultiplier(state);
 
-        if (Amount >= cap)
+        if (Amount > cap)
         {
+            _extra = Amount - cap;
             Amount = cap;
+            if (state.Upgrades[FloralSymbiosisUpgradeAmount.KEY].Level > 0 && _extra.floor() > 0)
+            {
+                state.Resources[ProducerAmount.KEY].Add(_extra.floor());
+                _extra -= _extra.floor();
+            }
         }
     }
 

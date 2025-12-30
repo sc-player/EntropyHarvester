@@ -9,15 +9,16 @@
 
     <Grid ColumnDefinitions="180, *">
         <nav:MainNavBar Grid.Column="0" x:Name="Nav" />
-        <ScrollView Grid.Column="1" Orientation="Both">
-            <VerticalStackLayout>
-                <Label Text="{Binding ResourceDisplayString}"
-                       Style="{StaticResource Headline}"
-                       TextColor="{StaticResource White}"
-                       Margin="0,30,0,40"
-                       SemanticProperties.HeadingLevel="Level1" />
-                <upgrades:UpgradePage Grid.Column="1" x:Name="Upgrades" />
-            </VerticalStackLayout>
-        </ScrollView>
+        <Grid Grid.Column="1" RowDefinitions="auto,*">
+            <Label Text="{Binding ResourceDisplayString}"
+                    Style="{StaticResource Headline}"
+                    TextColor="{StaticResource White}"
+                    Margin="0,30,0,25"
+                    SemanticProperties.HeadingLevel="Level1" 
+                    Grid.Row="0"/>
+            <ScrollView Orientation="Both" Grid.Row="1">
+                <upgrades:UpgradePage x:Name="Upgrades" />
+            </ScrollView>
+        </Grid>
     </Grid>
 </ContentPage>

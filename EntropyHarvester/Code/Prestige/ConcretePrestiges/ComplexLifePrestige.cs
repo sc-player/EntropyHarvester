@@ -21,7 +21,10 @@ public class ComplexLifePrestige : PrestigeAmount
                     {
                         ChildNode = new(state.GetGameAmountByKey(PermanentGenerationsUpgradeAmount.KEY), state, prestige) 
                         {
-                            ChildNode = new(state.GetGameAmountByKey(BiologicalMembraneAutobuyerAmount.KEY), state, prestige),
+                            ChildNode = new(state.GetGameAmountByKey(BiologicalMembraneAutobuyerAmount.KEY), state, prestige)
+                            {
+                                ChildNode = new(state.GetGameAmountByKey(GeneticDriftAutobuyerAmount.KEY), state, prestige)
+                            },
                         }
                     }
                 }
@@ -32,8 +35,17 @@ public class ComplexLifePrestige : PrestigeAmount
                 {
                     ChildNode = new(state.GetGameAmountByKey(FloralAttractionUpgradeAmount.KEY), state, prestige)
                     {
-                        ChildNode = new(state.GetGameAmountByKey(SeedingEfficiencyUpgradeAmount.KEY), state, prestige),
+                        ChildNode = new(state.GetGameAmountByKey(SeedingEfficiencyUpgradeAmount.KEY), state, prestige)
+                        {
+                            ChildNode = new(state.GetGameAmountByKey(FloralSymbiosisUpgradeAmount.KEY), state, prestige)
+                            {
+                                ChildNode = new(state.GetGameAmountByKey(MitochondriaUpgradeAmount.KEY), state, prestige)
+                            }
+                        },
                         LeftBranch = new(state.GetGameAmountByKey(SeedingUpgradeAmount.KEY), state, prestige)
+                        {
+                            ChildNode = new(state.GetGameAmountByKey(EcologyUpgradeAmount.KEY), state, prestige)
+                        }
                     }
                 }
             }

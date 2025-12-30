@@ -27,6 +27,9 @@ public partial class UpgradeState(Dictionary<string, UpgradeAmount>? ItemsSerial
         { SeedingUpgradeAmount.KEY, new SeedingUpgradeAmount() },
         { PermanentGenerationsUpgradeAmount.KEY, new PermanentGenerationsUpgradeAmount() },
         { SeedingEfficiencyUpgradeAmount.KEY, new SeedingEfficiencyUpgradeAmount() },
+        { EcologyUpgradeAmount.KEY, new EcologyUpgradeAmount() },
+        { FloralSymbiosisUpgradeAmount.KEY, new FloralSymbiosisUpgradeAmount()  },
+        { MitochondriaUpgradeAmount.KEY, new MitochondriaUpgradeAmount()  },
     };
 
     public void SetUpgrades(IEnumerable<string> upgradeKeys)

@@ -34,6 +34,6 @@ public class EpigeneticModificationUpgradeAmount : UpgradeAmount
     public override BigDouble GetMultiplier(GameStateContainer state)
     {
         ResourceAmount lifetimeEntropy = state.Resources[HarvestedEntropyAmount.KEY];
-        return Level > 0 ? lifetimeEntropy.Amount.log10().log(BigDouble.dOne + BigDouble.dOne/Level) : BigDouble.dOne;
+        return Level > 0 ? lifetimeEntropy.Amount.sqr().log(BigDouble.dOne + BigDouble.dOne/Level) : BigDouble.dOne;
     }
 }

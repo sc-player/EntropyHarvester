@@ -34,6 +34,8 @@ public class GeneticDriftUpgradeAmount : UpgradeAmount
     public override BigDouble GetMultiplier(GameStateContainer state)
     {
         BigDouble time = state.Prestiges[CellTreePrestige.KEY].TimeInPrestige;
-        return time > 0 || Level <= 0 ? BigDouble.fromDouble(1) + (time / time.pow(BigDouble.fromDouble(1) / (BigDouble.fromDouble(1) + Level))).div(BigDouble.fromDouble(10)) : BigDouble.fromDouble(1);
+        return time > 0 && Level > 0 ? 
+            Level + (time / time.pow(BigDouble.dOne / (BigDouble.dOne + Level))).div(BigDouble.dTwo) : 
+            BigDouble.dOne;
     }
 }

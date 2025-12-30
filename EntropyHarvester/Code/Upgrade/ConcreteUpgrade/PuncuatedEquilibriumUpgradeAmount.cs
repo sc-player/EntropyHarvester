@@ -21,14 +21,11 @@ public class PuncuatedEquilibriumUpgradeAmount : UpgradeAmount
 
     public override void InitGameState(GameStateContainer state) => _prestige = state.Prestiges[ComplexLifePrestige.KEY];
 
-    public override BigDouble GetMaxLevel(GameStateContainer state) => BigDouble.fromDouble(1);
-
     public override ResourceList CalculateCost(GameStateContainer state) => 
         new(new Dictionary<string, ResourceAmount>()
         {
-            { EntropyAmount.KEY, new EntropyAmount(BigDouble.fromDouble(1e50)) }
+            { EntropyAmount.KEY, new EntropyAmount(BigDouble.fromDouble(-1e50).pow(BigDouble.dTwo.times(Level))) }
         });
 
-    public override BigDouble GetMultiplier(GameStateContainer state) =>
-        Level > 0 ? BigDouble.dInf : BigDouble.fromDouble(30);
+    public override BigDouble GetMultiplier(GameStateContainer state) => BigDouble.fromDouble(30).plus(Level*10).times(Level+1);
 }

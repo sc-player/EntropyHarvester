@@ -22,7 +22,7 @@ public class ProducerAmount(BigDouble amount = default) : ResourceAmount(amount)
         state.Upgrades[SeedingUpgradeAmount.KEY].Level > 0
             ? new(new Dictionary<string, ResourceAmount>()
             {
-                { PollinationAmount.KEY, new PollinationAmount(GetCurrentAvailToBuy(state).times(-500)) }
+                { PollinationAmount.KEY, new PollinationAmount(GetCurrentAvailToBuy(state).neg()) }
             })
             : new(new Dictionary<string, ResourceAmount>()
             {
@@ -44,7 +44,7 @@ public class ProducerAmount(BigDouble amount = default) : ResourceAmount(amount)
     private BigDouble GetCurrentAvailToBuy(GameStateContainer state)
     {
         _lastCurrentAvailableCalc = state.Upgrades[SeedingUpgradeAmount.KEY].Level > 0 ?
-            state.Resources[PollinationAmount.KEY].Amount.div(500).floor() :
+            state.Resources[PollinationAmount.KEY].Amount.floor() :
             BigDouble.dOne;
         return LastCurrentAvailable;
     }
