@@ -1,6 +1,7 @@
 ﻿using EntropyHarvester.Code.Autobuyer.ConcreteAutobuyers;
 using EntropyHarvester.Code.Gamedata;
 using EntropyHarvester.Code.Interface;
+using EntropyHarvester.Code.Upgrade.ConcreteUpgrade;
 using Newtonsoft.Json;
 
 namespace EntropyHarvester.Code.Autobuyer;
@@ -14,7 +15,9 @@ public partial class AutobuyerState(Dictionary<string, AutobuyerAmount>? ItemsSe
     {
         { SymbioteAutobuyerAmount.KEY, new SymbioteAutobuyerAmount() },
         { BiologicalMembraneAutobuyerAmount.KEY, new BiologicalMembraneAutobuyerAmount() },
-        { GeneticDriftAutobuyerAmount.KEY, new GeneticDriftAutobuyerAmount() }
+        { GeneticDriftAutobuyerAmount.KEY, new GeneticDriftAutobuyerAmount() },
+        { NutrientAbsorptionAutobuyerAmount.KEY, new NutrientAbsorptionAutobuyerAmount() },
+        { AdvGeneticCodeAutobuyerAmount.KEY, new AdvGeneticCodeAutobuyerAmount() }
     };
 
     public void Tick(GameStateContainer state, double dt)

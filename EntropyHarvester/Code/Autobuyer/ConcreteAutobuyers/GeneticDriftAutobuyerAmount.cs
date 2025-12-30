@@ -16,9 +16,9 @@ public class GeneticDriftAutobuyerAmount : AutobuyerAmount
     public override string Description => "Autobuy Genetic Drift";
     public override string Key => KEY;
 
-    private GameAmount _amountToBuy = new SymbioteAmount();
+    private GameAmount? _amountToBuy;
     [JsonIgnore]
-    public override GameAmount AmountToBuy => _amountToBuy;
+    public override GameAmount AmountToBuy => _amountToBuy ?? throw new ArgumentNullException(nameof(_amountToBuy));
 
     private PrestigeAmount? _prestige;
     [JsonIgnore]

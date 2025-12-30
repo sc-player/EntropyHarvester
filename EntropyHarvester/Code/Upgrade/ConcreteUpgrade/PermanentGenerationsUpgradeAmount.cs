@@ -13,7 +13,7 @@ public class PermanentGenerationsUpgradeAmount : UpgradeAmount
     public const string KEY = "Permanent Generations";
     public override string Name => KEY;
     public override string Key => KEY;
-    public override string Description => "Previous Generations does not get reset on a complex life reset.";
+    public override string Description => "Previous Generations and Metabolism do not get reset on a complex life reset";
 
     private PrestigeAmount? _prestige;
 

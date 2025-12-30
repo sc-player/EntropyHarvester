@@ -37,4 +37,8 @@ public abstract partial class PrestigeAmount : GameAmount
 
         state.AutoBuyers.ResetAllAutoBuyers(state);
     }
+
+    public override ResourceList CalculateCost(GameStateContainer state) => throw new NotImplementedException();
+
+    public override UpgradeTemplateModel.UpgradeState GetUpgradeBGState(GameStateContainer state) => throw new NotImplementedException();
 }

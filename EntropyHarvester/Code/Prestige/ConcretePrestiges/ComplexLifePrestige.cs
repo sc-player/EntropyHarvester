@@ -44,7 +44,13 @@ public class ComplexLifePrestige : PrestigeAmount
                         },
                         LeftBranch = new(state.GetGameAmountByKey(SeedingUpgradeAmount.KEY), state, prestige)
                         {
-                            ChildNode = new(state.GetGameAmountByKey(EcologyUpgradeAmount.KEY), state, prestige)
+                            ChildNode = new(state.GetGameAmountByKey(EcologyUpgradeAmount.KEY), state, prestige) 
+                            { 
+                                ChildNode = new(state.GetGameAmountByKey(NutrientAbsorptionAutobuyerAmount.KEY), state, prestige)
+                                {
+                                    ChildNode = new(state.GetGameAmountByKey(AdvGeneticCodeAutobuyerAmount.KEY), state, prestige)
+                                }
+                            }
                         }
                     }
                 }
@@ -61,8 +67,6 @@ public class ComplexLifePrestige : PrestigeAmount
         PreviousPrestige = state.Prestiges[CellTreePrestige.KEY];
     }
 
-    public override ResourceList CalculateCost(GameStateContainer state) => throw new NotImplementedException();
-
     public override ResourceList GetPrestigeResources(GameStateContainer state)
     {
         UpgradeAmount amt = state.Upgrades[PreviousGenerationsUpgradeAmount.KEY];
@@ -76,7 +80,6 @@ public class ComplexLifePrestige : PrestigeAmount
     {
         List<string> res = [
             SymbioteAutobuyerUpgradeAmount.KEY,
-            MetabolismUpgradeAmount.KEY,
             BiologicalMembraneUpgradeAmount.KEY,
             GeneticDriftUpgradeAmount.KEY,
             AdvGeneticCodeUpgradeAmount.KEY,
@@ -85,9 +88,8 @@ public class ComplexLifePrestige : PrestigeAmount
         if (state.Upgrades[PermanentGenerationsUpgradeAmount.KEY].Level <= 0)
         {
             res.Add(PreviousGenerationsUpgradeAmount.KEY);
+            res.Add(MetabolismUpgradeAmount.KEY);
         }
         return res;
     }
-
-    public override UpgradeTemplateModel.UpgradeState GetUpgradeBGState(GameStateContainer state) => throw new NotImplementedException();
 }

@@ -40,7 +40,6 @@ public class CellTreePrestige : PrestigeAmount
     public override string Description => "The Origin of Life Started Slowly";
     
     public override void InitGameState(GameStateContainer state) => IsVisible = true;
-    public override ResourceList CalculateCost(GameStateContainer state) => throw new NotImplementedException();
 
     public override ResourceList GetPrestigeResources(GameStateContainer state)
     {
@@ -51,6 +50,4 @@ public class CellTreePrestige : PrestigeAmount
             { SymbioteAmount.KEY, new SymbioteAmount(amt.Level >= 1 ? amt.GetMultiplier(state) : 0) }
         });
     }
-
-    public override UpgradeTemplateModel.UpgradeState GetUpgradeBGState(GameStateContainer state) => throw new NotImplementedException();
 }
