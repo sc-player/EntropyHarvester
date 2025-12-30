@@ -34,16 +34,10 @@ public class MetabolismUpgradeAmount : UpgradeAmount
             { EntropyAmount.KEY, new EntropyAmount(-5000) }
         });
 
-    public override BigDouble GetMultiplier(GameStateContainer state)
-    {
-        if(Level <= 0)
-        {
-            return BigDouble.fromDouble(1);
-        }
-        IEnumerable<string> metabolismAutoBuyerKeys = state.AutoBuyers.Select(x => x.Key);
-        IEnumerable<string> metabolismUpgradeKeys = state.Upgrades.Select(x => x.Key);
-        int autobuyers = metabolismAutoBuyerKeys.Count(a => state.AutoBuyers[a].AutobuyerCreated);
-        int upgrades = metabolismUpgradeKeys.Sum(u => state.Upgrades[u].Level);
-        return BigDouble.fromDouble(1) + BigDouble.fromDouble(autobuyers + upgrades) * BigDouble.fromBigDouble(.25);
-    }
+    public override BigDouble GetMultiplier(GameStateContainer state) => 
+        Level > 0 ?
+            BigDouble.fromDouble(1) + (state.AutoBuyers.Count(a => a.AutobuyerCreated) +
+                    state.Upgrades.Select(u => u.Level).Sum()) *
+                BigDouble.fromBigDouble(.25) :
+            BigDouble.dOne;
 }

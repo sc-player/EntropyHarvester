@@ -39,15 +39,19 @@ public class CellTreePrestige : PrestigeAmount
     public override string Name => "Protean Life";
     public override string Description => "The Origin of Life Started Slowly";
     
+    public override string? NextPrestige => ComplexLifePrestige.KEY;
+
     public override void InitGameState(GameStateContainer state) => IsVisible = true;
 
     public override ResourceList GetPrestigeResources(GameStateContainer state)
     {
-        UpgradeAmount amt = state.Upgrades[PreviousGenerationsUpgradeAmount.KEY];
-        return new(new Dictionary<string, ResourceAmount>()
+        UpgradeAmount prevGenerations = state.Upgrades[PreviousGenerationsUpgradeAmount.KEY];
+        UpgradeAmount gradualism = state.Upgrades[GradualismUpgradeAmount.KEY];
+
+        return gradualism.Level > 0 ? new(new Dictionary<string, ResourceAmount>()) : new(new Dictionary<string, ResourceAmount>()
         {
             { EntropyAmount.KEY, new EntropyAmount(10) },
-            { SymbioteAmount.KEY, new SymbioteAmount(amt.Level >= 1 ? amt.GetMultiplier(state) : 0) }
+            { SymbioteAmount.KEY, new SymbioteAmount(prevGenerations.Level >= 1 ? prevGenerations.GetMultiplier(state) : 0) }
         });
     }
 }

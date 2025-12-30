@@ -466,12 +466,12 @@ using UnityEngine;
                         {
                             var exp = Math.Floor(Math.Log10(mag));
                             //handle special case 5e-324
-                            double man;
+                            double man = 0;
                             if (mag == 5e-324)
                             {
                                 man = 5;
                             }
-                            else
+                            else if(mag != 0)
                             {
                                 man = mag / powerOf10((int)exp);
                             }
@@ -3644,6 +3644,11 @@ using UnityEngine;
         public static BigDouble operator +(BigDouble left, BigDouble right)
         {
             return left.add(right);
+        }
+
+        public static BigDouble operator ++(BigDouble left)
+        {
+            return left.add(BigDouble.dOne);
         }
 
         public static BigDouble operator -(BigDouble left, BigDouble right)

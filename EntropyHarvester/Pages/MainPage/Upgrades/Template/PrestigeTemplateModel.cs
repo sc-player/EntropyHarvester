@@ -14,12 +14,17 @@ public partial class PrestigeTemplateModel : ObservableObject
 
     public PrestigeTemplateModel(GameStateContainer state, string key)
     {
+        PrestigeAmount thisPrestige = state.Prestiges[key];
         Key = key;
-        BaseUpgrade = state
-            .Prestiges[Key]
-            .GetUpgrades(state, this);
-        NextPrestige = state.Prestiges.FirstOrDefault(p => p.PreviousPrestige?.Key == Key);
+
+        BaseUpgrade = thisPrestige.GetUpgrades(state, this);
         BaseUpgrade.Enabled = true;
+
+        if (thisPrestige.NextPrestige is not null)
+        {
+            NextPrestige = state.Prestiges[thisPrestige.NextPrestige];
+        }
+
     }
 
     public void UpdateUpgradeTemplates()

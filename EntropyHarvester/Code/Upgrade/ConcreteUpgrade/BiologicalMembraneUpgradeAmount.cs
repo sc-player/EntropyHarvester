@@ -30,5 +30,5 @@ public class BiologicalMembraneUpgradeAmount : UpgradeAmount
             { EntropyAmount.KEY, new EntropyAmount(BigDouble.fromDouble(1e3)).Multiplier(BigDouble.fromDouble(10).pow(Level)) }
         });
 
-    public override BigDouble GetMultiplier(GameStateContainer state) => Math.Pow(2, Level);
+    public override BigDouble GetMultiplier(GameStateContainer state) => BigDouble.dTwo.pow(Level);
 }

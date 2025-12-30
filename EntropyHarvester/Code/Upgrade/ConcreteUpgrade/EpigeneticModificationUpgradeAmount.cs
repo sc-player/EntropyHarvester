@@ -28,7 +28,7 @@ public class EpigeneticModificationUpgradeAmount : UpgradeAmount
     public override ResourceList CalculateCost(GameStateContainer state) => 
         new(new Dictionary<string, ResourceAmount>()
         {
-            { EntropyAmount.KEY, new EntropyAmount(BigDouble.fromDouble(1e33).pow(Math.Floor(Math.Pow(Level, 1.5)) + 1)) }
+            { EntropyAmount.KEY, new EntropyAmount(BigDouble.fromDouble(1e33).pow(Level.pow(1.5).floor() + 1)) }
         });
 
     public override BigDouble GetMultiplier(GameStateContainer state) => 

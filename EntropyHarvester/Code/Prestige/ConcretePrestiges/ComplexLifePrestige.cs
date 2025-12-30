@@ -23,7 +23,10 @@ public class ComplexLifePrestige : PrestigeAmount
                         {
                             ChildNode = new(state.GetGameAmountByKey(BiologicalMembraneAutobuyerAmount.KEY), state, prestige)
                             {
-                                ChildNode = new(state.GetGameAmountByKey(GeneticDriftAutobuyerAmount.KEY), state, prestige)
+                                ChildNode = new(state.GetGameAmountByKey(GeneticDriftAutobuyerAmount.KEY), state, prestige) 
+                                { 
+                                    ChildNode = new(state.GetGameAmountByKey(GradualismUpgradeAmount.KEY), state, prestige)
+                                }
                             },
                         }
                     }
@@ -62,16 +65,13 @@ public class ComplexLifePrestige : PrestigeAmount
     public override string Name => "Complex Life";
     public override string Description => "Multi-cellular life is in full swing";
 
-    public override void InitGameState(GameStateContainer state)
-    {
-        PreviousPrestige = state.Prestiges[CellTreePrestige.KEY];
-    }
-
     public override ResourceList GetPrestigeResources(GameStateContainer state)
     {
         UpgradeAmount amt = state.Upgrades[PreviousGenerationsUpgradeAmount.KEY];
         return new(new Dictionary<string, ResourceAmount>()
         {
+            { EntropyAmount.KEY, new EntropyAmount(10) },
+            { SymbioteAmount.KEY, new SymbioteAmount(amt.Level >= 1 ? amt.GetMultiplier(state) : 0) },
             { PollinationAmount.KEY, new PollinationAmount() }
         });
     }

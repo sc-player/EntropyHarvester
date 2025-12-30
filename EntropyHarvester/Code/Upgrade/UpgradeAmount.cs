@@ -7,7 +7,7 @@ namespace EntropyHarvester.Code.Upgrade;
 
 public abstract class UpgradeAmount : GameAmount
 {
-    public int Level { get; set; }
+    public BigDouble Level { get; set; }
 
     public override bool IsChildrenVisible => Level > 0;
 
