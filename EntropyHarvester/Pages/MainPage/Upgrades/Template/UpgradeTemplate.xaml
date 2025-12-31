@@ -44,7 +44,10 @@
                 <RoundRectangle CornerRadius="10" />
             </Border.StrokeShape>
             <Border.GestureRecognizers>
-                <TapGestureRecognizer Command="{Binding TapCommand}" />
+                <PointerGestureRecognizer 
+                    PointerPressedCommand="{Binding StartCommand}" 
+                    PointerReleasedCommand="{Binding StopCommand}"
+                    PointerExitedCommand="{Binding StopCommand}"/>
             </Border.GestureRecognizers>
             <Grid>
                 <StackLayout VerticalOptions="Center" HorizontalOptions="Center">

@@ -41,7 +41,19 @@ public partial class UpgradeTemplateModel(GameAmount amount, GameStateContainer 
     [ObservableProperty]
     public partial Color BGColor { get; set; }
 
-    public Command TapCommand => new(ButtonClicked);
+    public Command StartCommand => new(StartClicking);
+
+    private void StartClicking(object obj)
+    {
+        _clicking = true;
+    }
+
+    public Command StopCommand => new(StopClicking);
+
+    private void StopClicking(object obj)
+    {
+        _clicking = false;
+    }
 
     private readonly GameAmount _amount = amount;
     private readonly GameStateContainer? _state = state;
@@ -60,6 +72,8 @@ public partial class UpgradeTemplateModel(GameAmount amount, GameStateContainer 
     public PrestigeTemplateModel Prestige { get; } = parent;
 
     public event EventHandler? OnButtonClicked;
+
+    private bool _clicking = false;
 
     private void ButtonClicked()
     {
@@ -85,6 +99,11 @@ public partial class UpgradeTemplateModel(GameAmount amount, GameStateContainer 
         if (_amount.IsChildrenVisible)
         {
             EnableChildren();
+        }
+
+        if (_clicking)
+        {
+            ButtonClicked();
         }
     }
 
