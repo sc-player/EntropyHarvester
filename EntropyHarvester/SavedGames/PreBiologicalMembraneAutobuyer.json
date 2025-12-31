@@ -1,0 +1,527 @@
+{
+  "$type": "EntropyHarvester.Code.Gamedata.GameStateContainer, EntropyHarvester",
+  "Resources": {
+    "$type": "EntropyHarvester.Code.Resource.ResourceState, EntropyHarvester",
+    "ItemsSerialize": {
+      "$type": "System.Collections.Generic.Dictionary`2[[System.String, System.Private.CoreLib],[EntropyHarvester.Code.Resource.ResourceAmount, EntropyHarvester]], System.Private.CoreLib",
+      "Entropy": {
+        "$type": "EntropyHarvester.Code.Resource.ConcreteResources.EntropyAmount, EntropyHarvester",
+        "Amount": {
+          "$type": "EntropyHarvester.lib.BreakEternity.BigDouble, EntropyHarvester",
+          "mag": 32.78638357536538,
+          "sign": 1.0,
+          "layer": 1.0,
+          "m": 6.114818563747317,
+          "e": 32.0,
+          "s": 1.0,
+          "mantissa": 6.114818563747317,
+          "exponent": 32.0
+        },
+        "IsVisible": true
+      },
+      "HarvestedEntropy": {
+        "$type": "EntropyHarvester.Code.Resource.ConcreteResources.HarvestedEntropyAmount, EntropyHarvester",
+        "IsVisible": false,
+        "Amount": {
+          "$type": "EntropyHarvester.lib.BreakEternity.BigDouble, EntropyHarvester",
+          "mag": 152.56894655587786,
+          "sign": 1.0,
+          "layer": 1.0,
+          "m": 3.706351087534058,
+          "e": 152.0,
+          "s": 1.0,
+          "mantissa": 3.706351087534058,
+          "exponent": 152.0
+        }
+      },
+      "Symbiote": {
+        "$type": "EntropyHarvester.Code.Resource.ConcreteResources.SymbioteAmount, EntropyHarvester",
+        "Amount": {
+          "$type": "EntropyHarvester.lib.BreakEternity.BigDouble, EntropyHarvester",
+          "mag": 22536.68153274468,
+          "sign": 1.0,
+          "layer": 0.0,
+          "m": 2.253668153274468,
+          "e": 4.0,
+          "s": 1.0,
+          "mantissa": 2.253668153274468,
+          "exponent": 4.0
+        },
+        "IsVisible": true
+      },
+      "Producer": {
+        "$type": "EntropyHarvester.Code.Resource.ConcreteResources.ProducerAmount, EntropyHarvester",
+        "Amount": {
+          "$type": "EntropyHarvester.lib.BreakEternity.BigDouble, EntropyHarvester",
+          "mag": 698.0,
+          "sign": 1.0,
+          "layer": 0.0,
+          "m": 6.98,
+          "e": 2.0,
+          "s": 1.0,
+          "mantissa": 6.98,
+          "exponent": 2.0
+        },
+        "IsVisible": true
+      },
+      "Pollination Charge": {
+        "$type": "EntropyHarvester.Code.Resource.ConcreteResources.PollinationAmount, EntropyHarvester",
+        "IsVisible": false,
+        "Amount": {
+          "$type": "EntropyHarvester.lib.BreakEternity.BigDouble, EntropyHarvester",
+          "mag": 14.040137380000003,
+          "sign": 1.0,
+          "layer": 0.0,
+          "m": 1.4040137380000002,
+          "e": 1.0,
+          "s": 1.0,
+          "mantissa": 1.4040137380000002,
+          "exponent": 1.0
+        }
+      }
+    },
+    "Count": 5,
+    "IsReadOnly": false
+  },
+  "AutoBuyers": {
+    "$type": "EntropyHarvester.Code.Autobuyer.AutobuyerState, EntropyHarvester",
+    "ItemsSerialize": {
+      "$type": "System.Collections.Generic.Dictionary`2[[System.String, System.Private.CoreLib],[EntropyHarvester.Code.Autobuyer.AutobuyerAmount, EntropyHarvester]], System.Private.CoreLib",
+      "Self Replicating Genetic Code": {
+        "$type": "EntropyHarvester.Code.Autobuyer.ConcreteAutobuyers.SymbioteAutobuyerAmount, EntropyHarvester",
+        "AutobuyerCreated": true,
+        "AutobuyerEnabled": true,
+        "TimeSinceLastBought": {
+          "$type": "EntropyHarvester.lib.BreakEternity.BigDouble, EntropyHarvester",
+          "mag": 0.0635215,
+          "sign": 1.0,
+          "layer": 0.0,
+          "m": 6.352149999999999,
+          "e": -2.0,
+          "s": 1.0,
+          "mantissa": 6.352149999999999,
+          "exponent": -2.0
+        },
+        "IsVisible": true
+      },
+      "Membrane Automation": {
+        "$type": "EntropyHarvester.Code.Autobuyer.ConcreteAutobuyers.BiologicalMembraneAutobuyerAmount, EntropyHarvester",
+        "AutobuyerCreated": true,
+        "AutobuyerEnabled": true,
+        "TimeSinceLastBought": {
+          "$type": "EntropyHarvester.lib.BreakEternity.BigDouble, EntropyHarvester",
+          "mag": 0.0645633,
+          "sign": 1.0,
+          "layer": 0.0,
+          "m": 6.45633,
+          "e": -2.0,
+          "s": 1.0,
+          "mantissa": 6.45633,
+          "exponent": -2.0
+        },
+        "IsVisible": true
+      },
+      "Genetic Drift Automation": {
+        "$type": "EntropyHarvester.Code.Autobuyer.ConcreteAutobuyers.GeneticDriftAutobuyerAmount, EntropyHarvester",
+        "AutobuyerCreated": false,
+        "AutobuyerEnabled": false,
+        "TimeSinceLastBought": {
+          "$type": "EntropyHarvester.lib.BreakEternity.BigDouble, EntropyHarvester",
+          "mag": 0.1792549,
+          "sign": 1.0,
+          "layer": 0.0,
+          "m": 1.792549,
+          "e": -1.0,
+          "s": 1.0,
+          "mantissa": 1.792549,
+          "exponent": -1.0
+        },
+        "IsVisible": true
+      },
+      "Nutrient Absorption Automation": {
+        "$type": "EntropyHarvester.Code.Autobuyer.ConcreteAutobuyers.NutrientAbsorptionAutobuyerAmount, EntropyHarvester",
+        "AutobuyerCreated": false,
+        "AutobuyerEnabled": false,
+        "TimeSinceLastBought": {
+          "$type": "EntropyHarvester.lib.BreakEternity.BigDouble, EntropyHarvester",
+          "mag": 0.1792549,
+          "sign": 1.0,
+          "layer": 0.0,
+          "m": 1.792549,
+          "e": -1.0,
+          "s": 1.0,
+          "mantissa": 1.792549,
+          "exponent": -1.0
+        },
+        "IsVisible": false
+      },
+      "Advanced Genetic Code Automation": {
+        "$type": "EntropyHarvester.Code.Autobuyer.ConcreteAutobuyers.AdvGeneticCodeAutobuyerAmount, EntropyHarvester",
+        "AutobuyerCreated": false,
+        "AutobuyerEnabled": false,
+        "TimeSinceLastBought": {
+          "$type": "EntropyHarvester.lib.BreakEternity.BigDouble, EntropyHarvester",
+          "mag": 0.1792549,
+          "sign": 1.0,
+          "layer": 0.0,
+          "m": 1.792549,
+          "e": -1.0,
+          "s": 1.0,
+          "mantissa": 1.792549,
+          "exponent": -1.0
+        },
+        "IsVisible": false
+      }
+    },
+    "Count": 5,
+    "IsReadOnly": false
+  },
+  "Upgrades": {
+    "$type": "EntropyHarvester.Code.Upgrade.UpgradeState, EntropyHarvester",
+    "ItemsSerialize": {
+      "$type": "System.Collections.Generic.Dictionary`2[[System.String, System.Private.CoreLib],[EntropyHarvester.Code.Upgrade.UpgradeAmount, EntropyHarvester]], System.Private.CoreLib",
+      "Nutrient Absorption": {
+        "$type": "EntropyHarvester.Code.Upgrade.ConcreteUpgrade.SymbioteAutobuyerUpgradeAmount, EntropyHarvester",
+        "Level": {
+          "$type": "EntropyHarvester.lib.BreakEternity.BigDouble, EntropyHarvester",
+          "mag": 0.0,
+          "sign": 0.0,
+          "layer": 0.0,
+          "m": 0.0,
+          "e": 0.0,
+          "s": 0.0,
+          "mantissa": 0.0,
+          "exponent": 0.0
+        },
+        "IsVisible": true
+      },
+      "Metabolism": {
+        "$type": "EntropyHarvester.Code.Upgrade.ConcreteUpgrade.MetabolismUpgradeAmount, EntropyHarvester",
+        "Level": {
+          "$type": "EntropyHarvester.lib.BreakEternity.BigDouble, EntropyHarvester",
+          "mag": 1.0,
+          "sign": 1.0,
+          "layer": 0.0,
+          "m": 1.0,
+          "e": 0.0,
+          "s": 1.0,
+          "mantissa": 1.0,
+          "exponent": 0.0
+        },
+        "IsVisible": true
+      },
+      "Biological Membrane": {
+        "$type": "EntropyHarvester.Code.Upgrade.ConcreteUpgrade.BiologicalMembraneUpgradeAmount, EntropyHarvester",
+        "Level": {
+          "$type": "EntropyHarvester.lib.BreakEternity.BigDouble, EntropyHarvester",
+          "mag": 19.0,
+          "sign": 1.0,
+          "layer": 0.0,
+          "m": 1.9,
+          "e": 1.0,
+          "s": 1.0,
+          "mantissa": 1.9,
+          "exponent": 1.0
+        },
+        "IsVisible": true
+      },
+      "Genetic Drift": {
+        "$type": "EntropyHarvester.Code.Upgrade.ConcreteUpgrade.GeneticDriftUpgradeAmount, EntropyHarvester",
+        "Level": {
+          "$type": "EntropyHarvester.lib.BreakEternity.BigDouble, EntropyHarvester",
+          "mag": 0.0,
+          "sign": 0.0,
+          "layer": 0.0,
+          "m": 0.0,
+          "e": 0.0,
+          "s": 0.0,
+          "mantissa": 0.0,
+          "exponent": 0.0
+        },
+        "IsVisible": true
+      },
+      "Previous Generations": {
+        "$type": "EntropyHarvester.Code.Upgrade.ConcreteUpgrade.PreviousGenerationsUpgradeAmount, EntropyHarvester",
+        "Level": {
+          "$type": "EntropyHarvester.lib.BreakEternity.BigDouble, EntropyHarvester",
+          "mag": 1.0,
+          "sign": 1.0,
+          "layer": 0.0,
+          "m": 1.0,
+          "e": 0.0,
+          "s": 1.0,
+          "mantissa": 1.0,
+          "exponent": 0.0
+        },
+        "IsVisible": true
+      },
+      "Advanced Genetic Code": {
+        "$type": "EntropyHarvester.Code.Upgrade.ConcreteUpgrade.AdvGeneticCodeUpgradeAmount, EntropyHarvester",
+        "Level": {
+          "$type": "EntropyHarvester.lib.BreakEternity.BigDouble, EntropyHarvester",
+          "mag": 0.0,
+          "sign": 0.0,
+          "layer": 0.0,
+          "m": 0.0,
+          "e": 0.0,
+          "s": 0.0,
+          "mantissa": 0.0,
+          "exponent": 0.0
+        },
+        "IsVisible": true
+      },
+      "Punnet Square": {
+        "$type": "EntropyHarvester.Code.Upgrade.ConcreteUpgrade.PunnetSquareUpgradeAmount, EntropyHarvester",
+        "Level": {
+          "$type": "EntropyHarvester.lib.BreakEternity.BigDouble, EntropyHarvester",
+          "mag": 1.0,
+          "sign": 1.0,
+          "layer": 0.0,
+          "m": 1.0,
+          "e": 0.0,
+          "s": 1.0,
+          "mantissa": 1.0,
+          "exponent": 0.0
+        },
+        "IsVisible": true
+      },
+      "Genetic Arms Race": {
+        "$type": "EntropyHarvester.Code.Upgrade.ConcreteUpgrade.GeneticArmsRaceUpgradeAmount, EntropyHarvester",
+        "Level": {
+          "$type": "EntropyHarvester.lib.BreakEternity.BigDouble, EntropyHarvester",
+          "mag": 1.0,
+          "sign": 1.0,
+          "layer": 0.0,
+          "m": 1.0,
+          "e": 0.0,
+          "s": 1.0,
+          "mantissa": 1.0,
+          "exponent": 0.0
+        },
+        "IsVisible": true
+      },
+      "Epigenetic Modification": {
+        "$type": "EntropyHarvester.Code.Upgrade.ConcreteUpgrade.EpigeneticModificationUpgradeAmount, EntropyHarvester",
+        "Level": {
+          "$type": "EntropyHarvester.lib.BreakEternity.BigDouble, EntropyHarvester",
+          "mag": 3.0,
+          "sign": 1.0,
+          "layer": 0.0,
+          "m": 3.0,
+          "e": 0.0,
+          "s": 1.0,
+          "mantissa": 3.0,
+          "exponent": 0.0
+        },
+        "IsVisible": true
+      },
+      "Punctuated Equilibrium": {
+        "$type": "EntropyHarvester.Code.Upgrade.ConcreteUpgrade.PuncuatedEquilibriumUpgradeAmount, EntropyHarvester",
+        "Level": {
+          "$type": "EntropyHarvester.lib.BreakEternity.BigDouble, EntropyHarvester",
+          "mag": 1.0,
+          "sign": 1.0,
+          "layer": 0.0,
+          "m": 1.0,
+          "e": 0.0,
+          "s": 1.0,
+          "mantissa": 1.0,
+          "exponent": 0.0
+        },
+        "IsVisible": true
+      },
+      "Speciation": {
+        "$type": "EntropyHarvester.Code.Upgrade.ConcreteUpgrade.SpeciationUpgradeAmount, EntropyHarvester",
+        "Level": {
+          "$type": "EntropyHarvester.lib.BreakEternity.BigDouble, EntropyHarvester",
+          "mag": 0.0,
+          "sign": 0.0,
+          "layer": 0.0,
+          "m": 0.0,
+          "e": 0.0,
+          "s": 0.0,
+          "mantissa": 0.0,
+          "exponent": 0.0
+        },
+        "IsVisible": true
+      },
+      "Pollination": {
+        "$type": "EntropyHarvester.Code.Upgrade.ConcreteUpgrade.PollinationUpgradeAmount, EntropyHarvester",
+        "Level": {
+          "$type": "EntropyHarvester.lib.BreakEternity.BigDouble, EntropyHarvester",
+          "mag": 1.0,
+          "sign": 1.0,
+          "layer": 0.0,
+          "m": 1.0,
+          "e": 0.0,
+          "s": 1.0,
+          "mantissa": 1.0,
+          "exponent": 0.0
+        },
+        "IsVisible": true
+      },
+      "Floral Attraction": {
+        "$type": "EntropyHarvester.Code.Upgrade.ConcreteUpgrade.FloralAttractionUpgradeAmount, EntropyHarvester",
+        "Level": {
+          "$type": "EntropyHarvester.lib.BreakEternity.BigDouble, EntropyHarvester",
+          "mag": 1.0,
+          "sign": 1.0,
+          "layer": 0.0,
+          "m": 1.0,
+          "e": 0.0,
+          "s": 1.0,
+          "mantissa": 1.0,
+          "exponent": 0.0
+        },
+        "IsVisible": true
+      },
+      "Seeding": {
+        "$type": "EntropyHarvester.Code.Upgrade.ConcreteUpgrade.SeedingUpgradeAmount, EntropyHarvester",
+        "Level": {
+          "$type": "EntropyHarvester.lib.BreakEternity.BigDouble, EntropyHarvester",
+          "mag": 1.0,
+          "sign": 1.0,
+          "layer": 0.0,
+          "m": 1.0,
+          "e": 0.0,
+          "s": 1.0,
+          "mantissa": 1.0,
+          "exponent": 0.0
+        },
+        "IsVisible": true
+      },
+      "Permanent Generations": {
+        "$type": "EntropyHarvester.Code.Upgrade.ConcreteUpgrade.PermanentGenerationsUpgradeAmount, EntropyHarvester",
+        "Level": {
+          "$type": "EntropyHarvester.lib.BreakEternity.BigDouble, EntropyHarvester",
+          "mag": 1.0,
+          "sign": 1.0,
+          "layer": 0.0,
+          "m": 1.0,
+          "e": 0.0,
+          "s": 1.0,
+          "mantissa": 1.0,
+          "exponent": 0.0
+        },
+        "IsVisible": true
+      },
+      "Seeding Efficiency": {
+        "$type": "EntropyHarvester.Code.Upgrade.ConcreteUpgrade.SeedingEfficiencyUpgradeAmount, EntropyHarvester",
+        "Level": {
+          "$type": "EntropyHarvester.lib.BreakEternity.BigDouble, EntropyHarvester",
+          "mag": 1.0,
+          "sign": 1.0,
+          "layer": 0.0,
+          "m": 1.0,
+          "e": 0.0,
+          "s": 1.0,
+          "mantissa": 1.0,
+          "exponent": 0.0
+        },
+        "IsVisible": true
+      },
+      "Ecology": {
+        "$type": "EntropyHarvester.Code.Upgrade.ConcreteUpgrade.EcologyUpgradeAmount, EntropyHarvester",
+        "Level": {
+          "$type": "EntropyHarvester.lib.BreakEternity.BigDouble, EntropyHarvester",
+          "mag": 0.0,
+          "sign": -1.0,
+          "layer": 0.0,
+          "m": -0.0,
+          "e": "-Infinity",
+          "s": -1.0,
+          "mantissa": -0.0,
+          "exponent": "-Infinity"
+        },
+        "IsVisible": true
+      },
+      "Floral Symbiosis": {
+        "$type": "EntropyHarvester.Code.Upgrade.ConcreteUpgrade.FloralSymbiosisUpgradeAmount, EntropyHarvester",
+        "Level": {
+          "$type": "EntropyHarvester.lib.BreakEternity.BigDouble, EntropyHarvester",
+          "mag": 0.0,
+          "sign": -1.0,
+          "layer": 0.0,
+          "m": -0.0,
+          "e": "-Infinity",
+          "s": -1.0,
+          "mantissa": -0.0,
+          "exponent": "-Infinity"
+        },
+        "IsVisible": true
+      },
+      "Mitochondria": {
+        "$type": "EntropyHarvester.Code.Upgrade.ConcreteUpgrade.MitochondriaUpgradeAmount, EntropyHarvester",
+        "Level": {
+          "$type": "EntropyHarvester.lib.BreakEternity.BigDouble, EntropyHarvester",
+          "mag": 0.0,
+          "sign": -1.0,
+          "layer": 0.0,
+          "m": -0.0,
+          "e": "-Infinity",
+          "s": -1.0,
+          "mantissa": -0.0,
+          "exponent": "-Infinity"
+        },
+        "IsVisible": false
+      },
+      "Gradualism": {
+        "$type": "EntropyHarvester.Code.Upgrade.ConcreteUpgrade.GradualismUpgradeAmount, EntropyHarvester",
+        "Level": {
+          "$type": "EntropyHarvester.lib.BreakEternity.BigDouble, EntropyHarvester",
+          "mag": 0.0,
+          "sign": -1.0,
+          "layer": 0.0,
+          "m": -0.0,
+          "e": "-Infinity",
+          "s": -1.0,
+          "mantissa": -0.0,
+          "exponent": "-Infinity"
+        },
+        "IsVisible": false
+      }
+    },
+    "Count": 20,
+    "IsReadOnly": false
+  },
+  "Prestiges": {
+    "$type": "EntropyHarvester.Code.Prestige.PrestigeState, EntropyHarvester",
+    "ItemsSerialize": {
+      "$type": "System.Collections.Generic.Dictionary`2[[System.String, System.Private.CoreLib],[EntropyHarvester.Code.Prestige.PrestigeAmount, EntropyHarvester]], System.Private.CoreLib",
+      "Cell Tree": {
+        "$type": "EntropyHarvester.Code.Prestige.ConcretePrestiges.CellTreePrestige, EntropyHarvester",
+        "TimeInPrestige": {
+          "$type": "EntropyHarvester.lib.BreakEternity.BigDouble, EntropyHarvester",
+          "mag": 0.0792549,
+          "sign": 1.0,
+          "layer": 0.0,
+          "m": 7.92549,
+          "e": -2.0,
+          "s": 1.0,
+          "mantissa": 7.92549,
+          "exponent": -2.0
+        },
+        "IsVisible": true
+      },
+      "Complex Life": {
+        "$type": "EntropyHarvester.Code.Prestige.ConcretePrestiges.ComplexLifePrestige, EntropyHarvester",
+        "TimeInPrestige": {
+          "$type": "EntropyHarvester.lib.BreakEternity.BigDouble, EntropyHarvester",
+          "mag": 2.0114809999999985,
+          "sign": 1.0,
+          "layer": 0.0,
+          "m": 2.0114809999999985,
+          "e": 0.0,
+          "s": 1.0,
+          "mantissa": 2.0114809999999985,
+          "exponent": 0.0
+        },
+        "IsVisible": true
+      }
+    },
+    "Count": 2,
+    "IsReadOnly": false
+  },
+  "Count": 32,
+  "IsReadOnly": false
+}
