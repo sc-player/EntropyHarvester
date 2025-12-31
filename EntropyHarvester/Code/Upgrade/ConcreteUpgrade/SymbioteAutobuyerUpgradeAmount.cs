@@ -28,7 +28,7 @@ public class SymbioteAutobuyerUpgradeAmount : UpgradeAmount
     public override ResourceList CalculateCost(GameStateContainer state) => 
         new(new Dictionary<string, ResourceAmount>()
         {
-            { EntropyAmount.KEY, new EntropyAmount(-1.5e4).Multiplier(BigDouble.fromDouble(25).pow(Level)) }
+            { EntropyAmount.KEY, new EntropyAmount(GetSoftCap(BigDouble.fromDouble(1.5e4) * BigDouble.fromDouble(25).pow(Level))) }
         });
 
     public override BigDouble GetMultiplier(GameStateContainer state) => 

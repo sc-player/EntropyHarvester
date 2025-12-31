@@ -51,4 +51,6 @@ public abstract class UpgradeAmount : GameAmount
         return BigDouble.dZero;
     }
 
+    protected BigDouble GetSoftCap(BigDouble amt) => 
+        Level > 200 ? amt.pow(BigDouble.dOne + (Level - 200) / 1000) : BigDouble.dOne;
 }

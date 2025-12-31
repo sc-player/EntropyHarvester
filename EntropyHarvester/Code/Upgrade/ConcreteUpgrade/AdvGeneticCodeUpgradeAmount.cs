@@ -27,7 +27,7 @@ public class AdvGeneticCodeUpgradeAmount : UpgradeAmount
     public override ResourceList CalculateCost(GameStateContainer state) => 
         new(new Dictionary<string, ResourceAmount>()
         {
-            { EntropyAmount.KEY, new EntropyAmount(BigDouble.fromDouble(1e7)).Multiplier(BigDouble.fromDouble(5e3).pow(Level)) }
+            { EntropyAmount.KEY, new EntropyAmount(GetSoftCap(BigDouble.fromDouble(1e7) * BigDouble.fromDouble(5e3).pow(Level))) }
         });
 
     public override BigDouble GetMultiplier(GameStateContainer state)

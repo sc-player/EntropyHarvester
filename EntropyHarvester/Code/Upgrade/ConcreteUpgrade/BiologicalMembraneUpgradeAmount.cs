@@ -27,7 +27,7 @@ public class BiologicalMembraneUpgradeAmount : UpgradeAmount
     public override ResourceList CalculateCost(GameStateContainer state) => 
         new(new Dictionary<string, ResourceAmount>()
         {
-            { EntropyAmount.KEY, new EntropyAmount(BigDouble.fromDouble(1e3)).Multiplier(BigDouble.fromDouble(10).pow(Level)) }
+            { EntropyAmount.KEY, new EntropyAmount(GetSoftCap(BigDouble.fromDouble(1e3) * BigDouble.fromDouble(10).pow(Level))) }
         });
 
     public override BigDouble GetMultiplier(GameStateContainer state) => BigDouble.dTwo.pow(Level);

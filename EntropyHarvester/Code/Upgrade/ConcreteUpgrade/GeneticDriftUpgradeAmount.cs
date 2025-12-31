@@ -28,7 +28,7 @@ public class GeneticDriftUpgradeAmount : UpgradeAmount
     public override ResourceList CalculateCost(GameStateContainer state) => 
         new(new Dictionary<string, ResourceAmount>()
         {
-            { EntropyAmount.KEY, new EntropyAmount(BigDouble.fromDouble(1e5)).Multiplier(BigDouble.fromDouble(1e3).pow(Level)) }
+            { EntropyAmount.KEY, new EntropyAmount(GetSoftCap(BigDouble.fromDouble(1e5) * BigDouble.fromDouble(1e3).pow(Level))) }
         });
 
     public override BigDouble GetMultiplier(GameStateContainer state)
