@@ -64,7 +64,7 @@ public partial class UpgradeTemplateModel(GameAmount amount, GameStateContainer 
     private readonly GameStateContainer? _state = state;
 
     [ObservableProperty]
-    public partial BigDouble Level { get; set; }
+    public partial double Level { get; set; }
     [ObservableProperty]
     public partial bool ShowLevel { get; set; }
 
@@ -97,9 +97,17 @@ public partial class UpgradeTemplateModel(GameAmount amount, GameStateContainer 
 
         BGColor = GetBGColor(_amount.GetUpgradeBGState(_state));
         CostDisplay = _amount.ShowCost(_state) ? _amount.CalculateCost(_state)?.Display() ?? "" : "";
-        Level = _amount is UpgradeAmount amt ? amt.Level : BigDouble.dOne;
-        ShowLevel = _amount is UpgradeAmount amount && !amount.IsMaxLevel(_state) && amount.Level > 0;
         _amount.IsVisible = Enabled;
+
+        if (_amount is UpgradeAmount amt)
+        {
+            Level = amt.Level.round().toDouble();
+            ShowLevel = !amt.IsMaxLevel(_state) && amt.Level > 0;
+        }
+        else
+        {
+            ShowLevel = false;
+        }
 
         if (_amount.IsChildrenVisible)
         {
