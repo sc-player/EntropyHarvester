@@ -29,7 +29,7 @@ public class PollinationAmount(BigDouble amount = default) : ResourceAmount(amou
 
         if (Amount > cap)
         {
-            _extra = Amount - cap;
+            _extra += Amount - cap;
             Amount = cap;
             if (state.Upgrades[FloralSymbiosisUpgradeAmount.KEY].Level > 0 && _extra.floor() > 0)
             {
