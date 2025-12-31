@@ -1,4 +1,5 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
+using EntropyHarvester.Code.Autobuyer;
 using EntropyHarvester.Code.Gamedata;
 using EntropyHarvester.Code.Prestige;
 using EntropyHarvester.Code.Upgrade;
@@ -45,15 +46,19 @@ public partial class UpgradeTemplateModel(GameAmount amount, GameStateContainer 
 
     private void StartClicking(object obj)
     {
-        _clicking = true;
+        if(_amount is AutobuyerAmount)
+        {
+            ButtonClicked();
+        }
+        else
+        {
+            _clicking = true;
+        }
     }
 
     public Command StopCommand => new(StopClicking);
 
-    private void StopClicking(object obj)
-    {
-        _clicking = false;
-    }
+    private void StopClicking(object obj) => _clicking = false;
 
     private readonly GameAmount _amount = amount;
     private readonly GameStateContainer? _state = state;
