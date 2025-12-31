@@ -29,5 +29,5 @@ public class PuncuatedEquilibriumUpgradeAmount : UpgradeAmount
             { EntropyAmount.KEY, new EntropyAmount(BigDouble.fromDouble(-1e50)) }
         });
 
-    public override BigDouble GetMultiplier(GameStateContainer state) =>  Level > 0 ? BigDouble.dInf : BigDouble.fromDouble(30);
+    public override BigDouble GetMultiplier(GameStateContainer state) =>  Level > 0 ? BigDouble.fromDouble(500) : BigDouble.fromDouble(30);
 }

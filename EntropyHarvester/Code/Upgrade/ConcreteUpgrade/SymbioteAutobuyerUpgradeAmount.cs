@@ -23,7 +23,7 @@ public class SymbioteAutobuyerUpgradeAmount : UpgradeAmount
     public override void InitGameState(GameStateContainer state) => _prestige = state.Prestiges[CellTreePrestige.KEY];
 
     public override BigDouble GetMaxLevel(GameStateContainer state) =>
-        state.Upgrades[PuncuatedEquilibriumUpgradeAmount.KEY].GetMultiplier(state);
+        state.Upgrades[PolymorphismUpgradeAmount.KEY].GetMultiplier(state);
 
     public override ResourceList CalculateCost(GameStateContainer state) => 
         new(new Dictionary<string, ResourceAmount>()
