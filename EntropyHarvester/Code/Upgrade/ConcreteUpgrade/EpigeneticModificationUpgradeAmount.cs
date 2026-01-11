@@ -22,8 +22,7 @@ public class EpigeneticModificationUpgradeAmount : UpgradeAmount
     public override void InitGameState(GameStateContainer state) => 
         _prestige = state.Prestiges[ComplexLifePrestige.KEY];
 
-    public override BigDouble GetMaxLevel(GameStateContainer state) =>
-        state.Upgrades[PolymorphismUpgradeAmount.KEY].GetMultiplier(state);
+    public override BigDouble GetMaxLevel(GameStateContainer state) => BigDouble.fromDouble(25);
 
     public override ResourceList CalculateCost(GameStateContainer state) => 
         new(new Dictionary<string, ResourceAmount>()

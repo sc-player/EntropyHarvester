@@ -114,22 +114,22 @@
       },
       "Punnet Square": {
         "$type": "EntropyHarvester.Code.Upgrade.ConcreteUpgrade.PunnetSquareUpgradeAmount, EntropyHarvester",
-        "Level": 1,
+        "Level": 0,
         "IsVisible": true
       },
       "Genetic Arms Race": {
         "$type": "EntropyHarvester.Code.Upgrade.ConcreteUpgrade.GeneticArmsRaceUpgradeAmount, EntropyHarvester",
-        "Level": 1,
+        "Level": 0,
         "IsVisible": true
       },
       "Epigenetic Modification": {
         "$type": "EntropyHarvester.Code.Upgrade.ConcreteUpgrade.EpigeneticModificationUpgradeAmount, EntropyHarvester",
-        "Level": 1,
+        "Level": 0,
         "IsVisible": true
       },
       "Punctuated Equilibrium": {
         "$type": "EntropyHarvester.Code.Upgrade.ConcreteUpgrade.PuncuatedEquilibriumUpgradeAmount, EntropyHarvester",
-        "Level": 1,
+        "Level": 0,
         "IsVisible": true
       },
       "Speciation": {

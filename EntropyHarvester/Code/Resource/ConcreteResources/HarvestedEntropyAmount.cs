@@ -10,7 +10,6 @@ public class HarvestedEntropyAmount(BigDouble amount = default) : ResourceAmount
 {
     public const string KEY = "HarvestedEntropy";
     public override string Name => KEY;
-    protected override string DisplayNamePlural => Name;
     public override string Key => KEY;
     public override double DecimalPlaces => 2;
     public override string Description => "Harvested Entropy";

@@ -10,19 +10,20 @@ namespace EntropyHarvester.Code.Resource.ConcreteResources;
 public class ProducerAmount(BigDouble amount = default) : ResourceAmount(amount)
 {
     public const string KEY = "Producer";
+
     public override string Name => KEY;
     protected override string DisplayNamePlural => Name + "s";
     public override string Key => KEY;
     public override double DecimalPlaces => 0;
     public override string Description => "";
-    private BigDouble _lastCurrentAvailableCalc = BigDouble.dZero;
-    private BigDouble LastCurrentAvailable => _lastCurrentAvailableCalc.max(1);
+
+    private BigDouble _lastCurrentAvailableCalc = BigDouble.dOne;
 
     public override ResourceList CalculateCost(GameStateContainer state) => 
         state.Upgrades[SeedingUpgradeAmount.KEY].Level > 0
             ? new(new Dictionary<string, ResourceAmount>()
             {
-                { PollinationAmount.KEY, new PollinationAmount(GetCurrentAvailToBuy(state).neg()) }
+                { PollinationAmount.KEY, new PollinationAmount(-GetCurrentAvailToBuy(state)) }
             })
             : new(new Dictionary<string, ResourceAmount>()
             {
@@ -31,13 +32,9 @@ public class ProducerAmount(BigDouble amount = default) : ResourceAmount(amount)
 
     protected override ResourceList CalculateResourceBought(GameStateContainer state)
     {
-        UpgradeAmount seedingEfficiency = state.Upgrades[SeedingEfficiencyUpgradeAmount.KEY];
         return new(new Dictionary<string, ResourceAmount>()
         {
-            { Key, new ProducerAmount(LastCurrentAvailable
-                .plus(LastCurrentAvailable
-                    .div(seedingEfficiency.GetMultiplier(state))
-                    .floor())) }
+            { Key, new ProducerAmount(_lastCurrentAvailableCalc.pow(state.Upgrades[SeedingEfficiencyUpgradeAmount.KEY].GetMultiplier(state)).floor()) }
         });
     }
 
@@ -46,6 +43,6 @@ public class ProducerAmount(BigDouble amount = default) : ResourceAmount(amount)
         _lastCurrentAvailableCalc = state.Upgrades[SeedingUpgradeAmount.KEY].Level > 0 ?
             state.Resources[PollinationAmount.KEY].Amount.floor() :
             BigDouble.dOne;
-        return LastCurrentAvailable;
+        return _lastCurrentAvailableCalc.max(1);
     }
 }

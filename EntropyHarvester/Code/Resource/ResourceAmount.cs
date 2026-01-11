@@ -11,7 +11,7 @@ public abstract class ResourceAmount(BigDouble amount = default) : GameAmount
     public  BigDouble Amount { get; protected set; } = amount == default ? BigDouble.dZero : amount;
 
     [JsonIgnore]
-    protected abstract string DisplayNamePlural { get; }
+    protected virtual string DisplayNamePlural => Name;
 
     [JsonIgnore]
     public abstract double DecimalPlaces { get; }

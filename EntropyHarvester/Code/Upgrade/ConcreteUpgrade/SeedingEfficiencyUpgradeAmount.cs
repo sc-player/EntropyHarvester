@@ -30,5 +30,5 @@ public class SeedingEfficiencyUpgradeAmount : UpgradeAmount
             { EntropyAmount.KEY, new EntropyAmount(BigDouble.fromDouble(1e80)) }
         });
 
-    public override BigDouble GetMultiplier(GameStateContainer state) => BigDouble.fromDouble(Level > 0 ? 2 : 10);
+    public override BigDouble GetMultiplier(GameStateContainer state) => BigDouble.fromDouble(Level > 0 ? 1.02 : 1.01);
 }

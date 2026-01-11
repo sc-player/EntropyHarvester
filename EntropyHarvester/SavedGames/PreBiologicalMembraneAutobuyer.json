@@ -69,13 +69,13 @@
         "IsVisible": false,
         "Amount": {
           "$type": "EntropyHarvester.lib.BreakEternity.BigDouble, EntropyHarvester",
-          "mag": 14.040137380000003,
+          "mag": 1,
           "sign": 1.0,
           "layer": 0.0,
-          "m": 1.4040137380000002,
+          "m": 1,
           "e": 1.0,
           "s": 1.0,
-          "mantissa": 1.4040137380000002,
+          "mantissa": 1.0,
           "exponent": 1.0
         }
       }

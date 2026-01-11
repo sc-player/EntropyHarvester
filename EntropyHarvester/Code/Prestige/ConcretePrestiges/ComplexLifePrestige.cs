@@ -45,6 +45,9 @@ public class ComplexLifePrestige : PrestigeAmount
                                 ChildNode = new(state.GetGameAmountByKey(MitochondriaUpgradeAmount.KEY), state, prestige)
                                 {
                                     ChildNode = new(state.GetGameAmountByKey(PolymorphismUpgradeAmount.KEY), state, prestige)
+                                    {
+                                        ChildNode = new(state.GetGameAmountByKey(SymbioteProducerUpgradeAmount.KEY), state, prestige)
+                                    }
                                 }
                             }
                         },

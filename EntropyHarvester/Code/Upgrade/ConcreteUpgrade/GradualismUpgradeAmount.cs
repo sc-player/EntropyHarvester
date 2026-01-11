@@ -28,7 +28,7 @@ public class GradualismUpgradeAmount : UpgradeAmount
     public override ResourceList CalculateCost(GameStateContainer state) => 
         new(new Dictionary<string, ResourceAmount>()
         {
-            { EntropyAmount.KEY, new EntropyAmount(BigDouble.fromMantissaExponent(-1, 1000)) }
+            { EntropyAmount.KEY, new EntropyAmount(BigDouble.fromMantissaExponent(-1, 700)) }
         });
 
     public override BigDouble GetMultiplier(GameStateContainer state) => Level > 0 ? BigDouble.dOne : BigDouble.dZero;

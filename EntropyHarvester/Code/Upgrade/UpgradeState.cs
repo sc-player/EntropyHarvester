@@ -32,6 +32,7 @@ public partial class UpgradeState(Dictionary<string, UpgradeAmount>? ItemsSerial
         { MitochondriaUpgradeAmount.KEY, new MitochondriaUpgradeAmount()  },
         { GradualismUpgradeAmount.KEY, new GradualismUpgradeAmount()  },
         { PolymorphismUpgradeAmount.KEY, new PolymorphismUpgradeAmount()  },
+        { SymbioteProducerUpgradeAmount.KEY, new SymbioteProducerUpgradeAmount()  },
     };
 
     public void SetUpgrades(IEnumerable<string> upgradeKeys)

@@ -25,7 +25,7 @@ public class SymbioteAmount(BigDouble amount = default) : ResourceAmount(amount)
 
         if (Amount >= 1e4)
         {
-            cost.ChangeAmount(-(Amount.pow(1.3) / 1e4 - 100));
+            cost.ChangeAmount(-(Amount.pow(1.2) / 1e4 - 3.69));
         }
 
         return new(new Dictionary<string, ResourceAmount>()

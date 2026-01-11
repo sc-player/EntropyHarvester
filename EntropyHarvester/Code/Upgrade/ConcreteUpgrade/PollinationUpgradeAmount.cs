@@ -30,5 +30,5 @@ public class PollinationUpgradeAmount : UpgradeAmount
         });
 
     public override BigDouble GetMultiplier(GameStateContainer state) =>
-        state.Resources[PollinationAmount.KEY].Amount.div(500).floor().times(.1);
+        state.Resources[PollinationAmount.KEY].Amount.div(10).floor().times(.1);
 }

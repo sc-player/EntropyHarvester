@@ -1,4 +1,5 @@
 ﻿using EntropyHarvester.Code.Gamedata;
+using EntropyHarvester.Code.Upgrade;
 using EntropyHarvester.Code.Upgrade.ConcreteUpgrade;
 using EntropyHarvester.lib.BreakEternity;
 using Newtonsoft.Json;
@@ -10,32 +11,37 @@ public class PollinationAmount(BigDouble amount = default) : ResourceAmount(amou
 {
     public const string KEY = "Pollination Charge";
     public override string Name => KEY;
-    protected override string DisplayNamePlural => Name;
     public override string Key => KEY;
     public override double DecimalPlaces => 0;
     public override string Description => KEY;
     public override bool IsVisible { get; set; } = false;
 
-    private BigDouble _extra;
+    private BigDouble _extra = 0;
 
     public override void CalculateResourceGain(GameStateContainer state, double dt)
     {
-        Amount += state.Upgrades[PollinationUpgradeAmount.KEY].Level > 0 ?
-            state.Resources[ProducerAmount.KEY].Amount.div(100).times(dt) :
-            BigDouble.dZero;
+        if(state.Upgrades[PollinationUpgradeAmount.KEY].Level <= 0)
+        {
+            return;
+        }
 
-        BigDouble cap = BigDouble.fromDouble(50) + 
+        Amount += state.Resources[ProducerAmount.KEY].Amount.times(dt) / 60;
+
+        BigDouble cap = BigDouble.fromDouble(50) +
             state.Upgrades[FloralAttractionUpgradeAmount.KEY].GetMultiplier(state);
 
         if (Amount > cap)
         {
-            _extra += Amount - cap;
-            Amount = cap;
-            if (state.Upgrades[FloralSymbiosisUpgradeAmount.KEY].Level > 0 && _extra.floor() > 0)
+            if (state.Upgrades[FloralSymbiosisUpgradeAmount.KEY].Level > 0)
             {
-                state.Resources[ProducerAmount.KEY].Add(_extra.floor());
-                _extra -= _extra.floor();
+                _extra += Amount - cap;
+                if (_extra.floor() > 0)
+                {
+                    state.Resources[ProducerAmount.KEY].Add(_extra.pow(state.Upgrades[SeedingEfficiencyUpgradeAmount.KEY].GetMultiplier(state)).floor());
+                    _extra -= _extra.floor();
+                }
             }
+            Amount = cap;
         }
     }
 

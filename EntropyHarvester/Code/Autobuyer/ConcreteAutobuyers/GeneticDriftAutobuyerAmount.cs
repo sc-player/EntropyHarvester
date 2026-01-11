@@ -34,7 +34,7 @@ public class GeneticDriftAutobuyerAmount : AutobuyerAmount
         state.Upgrades[GeneticDriftUpgradeAmount.KEY].CalculateCost(state) :
         new(new Dictionary<string, ResourceAmount>()
         {
-            { EntropyAmount.KEY, new EntropyAmount(-1e175) }
+            { EntropyAmount.KEY, new EntropyAmount(1e250) }
         });
 
     public override BigDouble CalculateRate(GameStateContainer state) => BigDouble.fromDouble(.1);

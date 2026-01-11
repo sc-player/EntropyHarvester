@@ -10,7 +10,6 @@ public class EntropyAmount(BigDouble amount = default) : ResourceAmount(amount)
 {
     public const string KEY = "Entropy";
     public override string Name => KEY;
-    protected override string DisplayNamePlural => Name;
     public override string Key => KEY;
     public override double DecimalPlaces => 2;
     public override string Description => "Entropy";
